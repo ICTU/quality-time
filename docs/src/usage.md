@@ -235,7 +235,7 @@ The first parameter is the “Metric type”. The metric type determines what ge
 If you change the type of a metric that has sources configured, sources that do not support the new metric type will not be removed, but of course they can't provide the data needed by the metric and you'll see an error message.
 ```
 
-Metrics can have zero or more arbitrary "{index}`Tags <Tag>`". Most metric have a default tag, but you can remove it and/or add more if you like. For each tag, the report dashboard at the top of the page shows a summary of the metrics with that tag:
+Metrics can have zero or more arbitrary “{index}`Tags <Tag>`“. Most metric have a default tag, but you can remove it and/or add more if you like. For each tag, the report dashboard at the top of the page shows a summary of the metrics with that tag:
 
 ```{image} screenshots/dashboard_tags.png
 :alt: Screenshot of dashboard cards showing pie charts for different tags
@@ -249,13 +249,13 @@ Metrics can have zero or more arbitrary "{index}`Tags <Tag>`". Most metric have 
 
 Bulk rename and removal of tags is possible via the report title. Expand the report title and navigate to the 'Tags' tab.
 
-The "Metric {index}`scale <Scale>`“ field determines what scale to use to measure the metric. Most metrics support either the ”Count“ scale, the ”Percentage“ scale, or both. For example, with the duplicated lines metric, setting the metric scale to ”Percentage" means that the percentage of lines that are duplicated is shown instead of the count of duplicated lines.
+The “Metric {index}`scale <Scale>`“ field determines what scale to use to measure the metric. Most metrics support either the ”Count“ scale, the ”Percentage“ scale, or both. For example, with the duplicated lines metric, setting the metric scale to ”Percentage” means that the percentage of lines that are duplicated is shown instead of the count of duplicated lines.
 
-The "Metric {index}`direction <Direction>`“ determines whether lower measurement values are considered to be better or worse. Usually, the default direction is correct. An example of a metric where you might want to change the direction is the ”tests" metric. When used to measure the number of tests, more tests is better. But, when used to measure the number of failing tests, fewer is better.
+The “Metric {index}`direction <Direction>`“ determines whether lower measurement values are considered to be better or worse. Usually, the default direction is correct. An example of a metric where you might want to change the direction is the ”tests” metric. When used to measure the number of tests, more tests is better. But, when used to measure the number of failing tests, fewer is better.
 
-The "Metric {index}`unit <Unit>`" derives its default value from the metric type. Override as needed.
+The “Metric {index}`unit <Unit>`” derives its default value from the metric type. Override as needed.
 
-The "Metric {index}`target <Target>`“ determines at what value a measurement is below or above target. In the example below only measurement values of 0 are on target. The ”Metric near target" determines when the measurement value is sufficiently close to the target to no longer require immediate action. Metrics near their target are yellow.
+The “Metric {index}`target <Target>`“ determines at what value a measurement is below or above target. In the example below only measurement values of 0 are on target. The ”Metric near target” determines when the measurement value is sufficiently close to the target to no longer require immediate action. Metrics near their target are yellow.
 
 If you don't want to evaluate the metric against targets, but only want to track its measurement value, you can set the “Evaluate metric targets?” field to “No”. The metric status will always be “Informative”, unless the source data is missing. Vice versa, if a metric is “Informative” by default you can set the “Evaluate metric targets?” field to “Yes” to have the metric be evaluated against targets.
 
@@ -278,7 +278,7 @@ If a metric doesn't meet the target value, but your team isn't able to fix the s
 
 To accept technical debt, navigate to the “Technical debt” tab of the metric and set the “Accept technical debt?” field to “Yes”. Enter the value you're accepting for the time being in the “Metric debt target” field. If you want to pay off the debt before a certain date, this can be registered in the “Technical debt end date” field.
 
-The "{index}`Issue identifiers`" field can be used to enter the identifier of one or more issues in an issue tracker system. This can be used to track progress on resolving technical debt. See the [Issue tracker](#issue-tracker) section below on how to configure the issue tracker.
+The “{index}`Issue identifiers`” field can be used to enter the identifier of one or more issues in an issue tracker system. This can be used to track progress on resolving technical debt. See the [Issue tracker](#issue-tracker) section below on how to configure the issue tracker.
 
 The “Create new issue” button can be used to create a new issue in the configured issue tracker. *Quality-time* will use the issue tracker's API to create a new issue and will add the new issue's id to the tracked issue identifiers. The created issue is opened in a new browser tab for further editing. You may have to allow *Quality-time* to open popup windows in your browser.
 
@@ -295,7 +295,7 @@ If any of these situations apply, the technical debt target is ignored and the m
 Also, when the technical debt target is ignored, the target value is shown with a grey background in the target column and has a popup explaining *why* the accepted technical debt target is being ignored.
 ```
 
-The "{index}`Comment <pair: Comment;Metric>`" field can be used to capture the rationale for accepting technical debt, or any other information. HTML and URLs are supported.
+The “{index}`Comment <pair: Comment;Metric>`” field can be used to capture the rationale for accepting technical debt, or any other information. HTML and URLs are supported.
 
 #### Reordering metrics
 
@@ -470,7 +470,7 @@ To manually download a PDF version of a report, navigate to the report and click
 The exported PDF report has the same metric table rows and columns hidden as in the user interface, and has the same metrics expanded as in the user interface. The exported PDF report also has the same date as the report visible in the user interface. Dates in the exported PDF are formatted according to the locale of the user's browser (but only English and Dutch are currently supported, see [https://github.com/ICTU/quality-time/issues/10710](https://github.com/ICTU/quality-time/issues/10710).
 
 ```{tip}
-It is also possible to download a PDF version of the reports overview. Navigate to the reports overview and click the "Download as PDF" button in the menu bar to create and download the PDF report.
+It is also possible to download a PDF version of the reports overview. Navigate to the reports overview and click the “Download as PDF” button in the menu bar to create and download the PDF report.
 ```
 
 ```{seealso}
@@ -519,6 +519,8 @@ As the CSV contains no source credentials, the “Export as CSV” button is ava
 To track work being done on metrics, for example to resolve technical debt, it's possible to add (identifiers of) issues to metrics. *Quality-time* uses these issue identifiers to check the status of the issue with an issue tracker. For this to work, an issue tracker needs to be added to the report. Expand the report header and configure the issue tracker in the issue tracker tab. Currently, only Jira can be used as issue tracker. Please consider submitting a pull request if you need support for other issue trackers such as Azure DevOps Server or GitLab.
 
 Multiple issues can be linked to one metric. At most one issue tracker can be configured per report.
+
+The popup over an issue shows details of the issue, such as its creation date, due date, release, sprint, and story points. Use the “Visible issue details” section of the settings menu to also show these details in the issue cards. *Quality-time* reads the story points from the Jira field named “Story Points” by default. If your Jira uses a different field for story points, such as “Story point estimate” in team-managed Jira Cloud projects, enter its name or id in the “Story points field” of the issue tracker tab.
 
 *Quality-time* fills the summary, description, labels, and epic link of new issues, but no other fields. Creating issues fails if the issue type for new issues has other mandatory fields. If Jira reports such fields as mandatory for the selected issue type, *Quality-time* shows a warning in the issue tracker tab, listing the mandatory fields. Fields can also be made mandatory in ways that Jira doesn't report, for example by a workflow validator. *Quality-time* can't warn about those fields, but if creating an issue fails, the error message lists the missing fields. In both cases, select an issue type without mandatory fields.
 
