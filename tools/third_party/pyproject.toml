@@ -13,14 +13,14 @@ dependencies = [
     "archunitpython==1.8.1",
     "bandit==1.9.4",
     "codespell==2.4.3",
-    "coverage==7.17.3",
+    "coverage==7.17.5",
     "fixit==2.2.1",
     "mypy==2.4.1",
     "pip-audit==2.10.1",
     "pyproject-fmt==2.31.2",
     "ruff==0.17.6",
     "troml==0.4.1",
-    "ty==0.0.107",
+    "ty==0.0.108",
     "unittest-xml-reporting==4.0.0", # Needed to generate JUnit XML output for Sonarcloud.io
     "vulture==2.16",
 ]
@@ -32,13 +32,13 @@ just = [
 # Tools that are run on the repository as a whole, instead of per component, are in a group so that they are not
 # installed in the components' environments, where their dependencies would needlessly constrain the resolution.
 project-wide = [
-    "compose-lint==1.6.1",
+    "compose-lint==1.7.1",
     "yamllint==1.38.0",
-    "zizmor==1.32.0",      # Static analysis tool for GitHub Actions
+    "zizmor==1.33.1",      # Static analysis tool for GitHub Actions
 ]
 # Update-time is only run on the repository as a whole, and pins its dependencies, so it also gets its own group.
 update-time = [
-    "update-time==0.0.62",
+    "update-time==0.0.63",
 ]
 uv = [
     "uv==0.13.9",

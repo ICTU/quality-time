@@ -266,7 +266,7 @@ uv run --script src/release.py release
 
 If all preconditions are met, the release script will bump the version numbers, update the change history, commit the changes, push the commit, tag the commit, and push the tag to GitHub.
 The [GitHub Actions release workflow](https://github.com/ICTU/quality-time/actions/workflows/release.yml) will then build the Docker images and push them to [Docker Hub](https://hub.docker.com/search?type=image&q=ictu/quality-time).
-It will also create an {index}`Software Bill of Materials (SBOM) <Software Bill of Materials (SBOM)>` for the release, which can be found under the "Artifacts" header of the workflow run.
+It will also create an {index}`Software Bill of Materials (SBOM) <Software Bill of Materials (SBOM)>` for the release, which can be found under the “Artifacts” header of the workflow run.
 
 The Docker images are `quality-time_database`, `quality-time_renderer`, `quality-time_api_server`, `quality-time_collector`, `quality-time_notifier`, `quality-time_proxy`, `quality-time_testldap`, and `quality-time_frontend`. The images are tagged with the version number. We don't use the `latest` tag.
 
@@ -414,7 +414,7 @@ To reduce duplication, `SourceCollector` has several abstract subclasses. The cl
 
 - `SourceCollector`
   - `UnmergedBranchesSourceCollector`: for sources that collect data for the number of unmerged branches metric
-  - `TimeCollector`: for sources that collect time since or until a certain moment in time
+  - `TimeCollector`: for sources that collect time since or until a certain moment
     - `TimePassedCollector`: for source-up-to-dateness
       - `JenkinsPluginSourceUpToDatenessCollector`: for getting the source-up-to-dateness from Jenkins plugins
     - `TimeRemainingCollector`: for sources that time remaining until a future date

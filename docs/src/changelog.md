@@ -71,7 +71,7 @@ Release yanked: release pipeline did not run to completion due to out of date lo
 
 ### Fixed
 
-- Expanding a metric with many measurements, for example a 'test cases' metric with multiple test reports as source, could take a long time or fail with "Loading measurements failed". The database would scan the measurements of all metrics instead of only those of the expanded metric, and the API-server would run out of memory because it included the sources of all measurements of the metric in its response, while the frontend only needs the sources of the latest measurement. Fixes [#14721](https://github.com/ICTU/quality-time/issues/14721).
+- Expanding a metric with many measurements, for example a 'test cases' metric with multiple test reports as source, could take a long time or fail with “Loading measurements failed”. The database would scan the measurements of all metrics instead of only those of the expanded metric, and the API-server would run out of memory because it included the sources of all measurements of the metric in its response, while the frontend only needs the sources of the latest measurement. Fixes [#14721](https://github.com/ICTU/quality-time/issues/14721).
 
 ## v5.60.0 - 2026-09-28
 
@@ -82,7 +82,7 @@ Release yanked: release pipeline did not run to completion due to out of date lo
 ### Fixed
 
 - When using Dependency-Track as source, the collector would retrieve one hundred items per page, and retrieve the pages one after the other. Measuring a project with many components or findings could therefore need so many requests it would time out. The collector now retrieves a thousand items per page, and retrieves the pages concurrently, at most five at a time. Prepares for [#8687](https://github.com/ICTU/quality-time/issues/8687).
-- The tooltip of the measurement value would report measurement entities as excluded from the measurement value even when their status end date had passed. As the measurement value does include such entities again, the tooltip could for example claim that "The measurement value excludes 3 violations" while it excluded none of them. Fixes [#14624](https://github.com/ICTU/quality-time/issues/14624).
+- The tooltip of the measurement value would report measurement entities as excluded from the measurement value even when their status end date had passed. As the measurement value does include such entities again, the tooltip could for example claim that “The measurement value excludes 3 violations” while it excluded none of them. Fixes [#14624](https://github.com/ICTU/quality-time/issues/14624).
 
 ## v5.59.0 - 2026-08-28
 
@@ -103,7 +103,7 @@ Release yanked: release pipeline did not run to completion due to out of date lo
 
 - When clicking the 'Reset settings' button while not time traveling, a spinner would appear and never disappear. This bug was introduced in v5.55.0. Fixes [#14553](https://github.com/ICTU/quality-time/issues/14553).
 - Fix several bugs in the dashboards: when dragging a card, other cards would be moved around and could end up hidden behind each other (this bug was introduced in v5.48.2), cards could be dragged by users without the 'edit report' permission (this bug was introduced in v5.48.0), and dragging a card while other cards were hidden, for example because their tags were hidden, would make the dashboard forget the position of the hidden cards. Fixes [#14557](https://github.com/ICTU/quality-time/issues/14557).
-- The [deployment instructions on how to move *Quality-time*](deployment.md#moving-quality-time) did not work. The instructions still assumed that the database container image contains the MongoDB Database Tools, which were removed in v5.57.0, and that the database can be reached from outside the Docker network. In addition, the instructions did not specify the authentication database, causing `mongodump` and `mongorestore` to fail with "Authentication failed". The instructions now cover both Docker-composition and Kubernetes deployments. Fixes [#14086](https://github.com/ICTU/quality-time/issues/14086).
+- The [deployment instructions on how to move *Quality-time*](deployment.md#moving-quality-time) did not work. The instructions still assumed that the database container image contains the MongoDB Database Tools, which were removed in v5.57.0, and that the database can be reached from outside the Docker network. In addition, the instructions did not specify the authentication database, causing `mongodump` and `mongorestore` to fail with “Authentication failed”. The instructions now cover both Docker-composition and Kubernetes deployments. Fixes [#14086](https://github.com/ICTU/quality-time/issues/14086).
 
 ## v5.58.0 - 2026-08-21
 
@@ -136,7 +136,7 @@ Release yanked: release pipeline did not run to completion due to out of date lo
   - Remove npm and the package manager from the renderer container image to reduce its attack surface.
   - Run the renderer container as a non-login system user, consistent with the other components.
   - Remove the unused MongoDB database tools (`mongodump`, `mongorestore`, `mongoexport`, `mongostat`, and so on) from the database container image to reduce its attack surface. Backups continue to work as documented, using a separate Mongo container.
-  - Use the default non-root `mongodb` user (UID 999) so that `gosu` can be removed from the database container image to reduce its attack surface. The database image also supports running as a UID >= 1000 or an arbitrary UID (for example on OpenShift); see the "Customizing" section in the Helm chart README.
+  - Use the default non-root `mongodb` user (UID 999) so that `gosu` can be removed from the database container image to reduce its attack surface. The database image also supports running as a UID >= 1000 or an arbitrary UID (for example on OpenShift); see the “Customizing” section in the Helm chart README.
 
 ### Fixed
 
@@ -149,17 +149,17 @@ Release yanked: release pipeline did not run to completion due to out of date lo
 
 ### Added
 
-- Add an "Export as CSV" button to the report header to export the report to a CSV file, mirroring the report as currently displayed (sort order, visible columns, hidden tags, and date(s)). Closes [#13324](https://github.com/ICTU/quality-time/issues/13324).
+- Add an “Export as CSV” button to the report header to export the report to a CSV file, mirroring the report as currently displayed (sort order, visible columns, hidden tags, and date(s)). Closes [#13324](https://github.com/ICTU/quality-time/issues/13324).
 
 ### Changed
 
-- Rename the "Export report" button in the report header to "Export as JSON", to distinguish it from the new "Export as CSV" button. Closes [#13324](https://github.com/ICTU/quality-time/issues/13324).
+- Rename the “Export report” button in the report header to “Export as JSON”, to distinguish it from the new “Export as CSV” button. Closes [#13324](https://github.com/ICTU/quality-time/issues/13324).
 
 ## v5.55.1 - 2026-06-04
 
 ### Fixed
 
-- Rename the merge requests parameter "Minimum number of upvotes" to "Required number of upvotes" to make the purpose of the parameter clearer. Fixes [#13016](https://github.com/ICTU/quality-time/issues/13016).
+- Rename the merge requests parameter “Minimum number of upvotes” to “Required number of upvotes” to make the purpose of the parameter clearer. Fixes [#13016](https://github.com/ICTU/quality-time/issues/13016).
 - If an LDAP server does not return the user password attribute when Quality-time tries to authenticate a user, attempt an LDAP bind instead of throwing an exception. Fixes [#13305](https://github.com/ICTU/quality-time/issues/13305).
 
 ## v5.55.0 - 2026-05-21
@@ -173,13 +173,13 @@ Release yanked: release pipeline did not run to completion due to out of date lo
 
 ### Removed
 
-- Remove the feature to mass edit source parameters of sources with the same type in a metric, in a subject, or in all reports. This prepares for the introduction of source locations as objects separate from sources. Source location parameters (URLs and credentials) can still be changed for sources with the same type in a report via the "Sources" tab in the report title. Closes [#13153](https://github.com/ICTU/quality-time/issues/13153).
-- Removed the "v"-prefix from the Helm chart version number to comply with SemVerV2 enforced by the Helm linter. Closes [#13246](https://github.com/ICTU/quality-time/issues/13246).
+- Remove the feature to mass edit source parameters of sources with the same type in a metric, in a subject, or in all reports. This prepares for the introduction of source locations as objects separate from sources. Source location parameters (URLs and credentials) can still be changed for sources with the same type in a report via the “Sources” tab in the report title. Closes [#13153](https://github.com/ICTU/quality-time/issues/13153).
+- Removed the “v”-prefix from the Helm chart version number to comply with SemVerV2 enforced by the Helm linter. Closes [#13246](https://github.com/ICTU/quality-time/issues/13246).
 
 ### Fixed
 
 - The documentation on importing reports was claiming that a report with credentials can only be re-imported into the same *Quality-time* instance. This is no longer true since v5.52.0. Fixes [#13080](https://github.com/ICTU/quality-time/issues/13080).
-- When a metric had multiple sources where one source was created by copying another, the copied source's entity user data (such as suppressed violation statuses) was overwritten with the original source's user data on every measurement, causing suppressed violations to revert to "unconfirmed". Fixes [#13275](https://github.com/ICTU/quality-time/issues/13275).
+- When a metric had multiple sources where one source was created by copying another, the copied source's entity user data (such as suppressed violation statuses) was overwritten with the original source's user data on every measurement, causing suppressed violations to revert to “unconfirmed”. Fixes [#13275](https://github.com/ICTU/quality-time/issues/13275).
 
 ### Deprecated
 
@@ -204,11 +204,11 @@ Release yanked: release pipeline did not run to completion due to out of date lo
 - Don't insert line breaks between comparison operators (<= or >=) and target values to save space. Closes [#4613](https://github.com/ICTU/quality-time/issues/4613).
 - Keep track of the measurement entity sort column and direction per metric in the URL, so that the sort order is preserved when collapsing and re-expanding a metric and when exporting the report as PDF. Closes [#6644](https://github.com/ICTU/quality-time/issues/6644).
 - When copying or moving subjects, metrics, or sources, allow for filtering the dropdown lists. Closes [#10689](https://github.com/ICTU/quality-time/issues/10689).
-- Add a "today" button to the technical debt end date and the calendar source date pickers. Closes [#10956](https://github.com/ICTU/quality-time/issues/10956).
+- Add a “today” button to the technical debt end date and the calendar source date pickers. Closes [#10956](https://github.com/ICTU/quality-time/issues/10956).
 - Add Grafana k6 summary.json reports as source for the 'tests' metric. Closes [#11173](https://github.com/ICTU/quality-time/issues/11173).
 - Allow for using Grafana k6 summary.json reports as source for the 'source up-to-dateness' metric. Closes [#11174](https://github.com/ICTU/quality-time/issues/11174).
 - Allow for using Grafana k6 summary.json reports as source for the 'source version' metric. Closes [#11373](https://github.com/ICTU/quality-time/issues/11373).
-- Add a link to the [Quality-time wiki](https://github.com/ICTU/quality-time/wiki) under "User documentation". Closes [#11945](https://github.com/ICTU/quality-time/issues/11945).
+- Add a link to the [Quality-time wiki](https://github.com/ICTU/quality-time/wiki) under “User documentation”. Closes [#11945](https://github.com/ICTU/quality-time/issues/11945).
 
 ### Changed
 
@@ -218,7 +218,7 @@ Release yanked: release pipeline did not run to completion due to out of date lo
 
 ### Fixed
 
-- Deactivate the "set next date" button of calendar sources if the user is not logged in. Fixes [#12955](https://github.com/ICTU/quality-time/issues/12955).
+- Deactivate the “set next date” button of calendar sources if the user is not logged in. Fixes [#12955](https://github.com/ICTU/quality-time/issues/12955).
 
 ### Added
 
@@ -236,7 +236,7 @@ Release yanked: release pipeline did not run to completion due to out of date lo
 ### Added
 
 - Document what data is preserved when copying or moving subjects, metrics, and sources. Closes [#6337](https://github.com/ICTU/quality-time/issues/6337).
-- Allow for exporting a report as JSON via the UI, using the "Export report" button in the report header. Note that measurements are not included. Closes [#11907](https://github.com/ICTU/quality-time/issues/11907).
+- Allow for exporting a report as JSON via the UI, using the “Export report” button in the report header. Note that measurements are not included. Closes [#11907](https://github.com/ICTU/quality-time/issues/11907).
 - Add a parameter to exclude idle time from GitLab pipeline duration. Closes [#12127](https://github.com/ICTU/quality-time/issues/12127).
 - When measuring violations with Axe-core, Axe HTML reporter or Axe CSV as source, allow for specifying regular expressions to remove variable parts of URLs. Closes [#12881](https://github.com/ICTU/quality-time/issues/12881).
 
@@ -323,7 +323,7 @@ Release yanked: release pipeline did not run to completion due to out of date lo
 ### Fixed
 
 - When measuring security warnings using SonarQube as source, security violations can be filtered by directory but security hotspots can not, as SonarQube does not support filtering hotspots by directory. Note this in the parameter help. Fixes [#12340](https://github.com/ICTU/quality-time/issues/12340).
-- When using SonarQube as source, don't show the "directories to include" parameter for metrics where SonarQube does not support filtering by directory. Fixes [#12341](https://github.com/ICTU/quality-time/issues/12341).
+- When using SonarQube as source, don't show the “directories to include” parameter for metrics where SonarQube does not support filtering by directory. Fixes [#12341](https://github.com/ICTU/quality-time/issues/12341).
 - The notifier would fail to notify about metrics without a unit, such as the version metric. Fixes [#12412](https://github.com/ICTU/quality-time/issues/12412).
 
 ## v5.48.0 - 2025-12-12
@@ -412,7 +412,7 @@ Release yanked: release pipeline did not run to completion due to out of date lo
 
 - When measuring security warnings or dependencies with Dependency-Track as source, throw an error if no projects match instead of reporting zero warnings or dependencies. Fixes [#11898](https://github.com/ICTU/quality-time/issues/11898).
 - Fix landing URL for SonarQube security hotspots. Fixes [#12059](https://github.com/ICTU/quality-time/issues/12059).
-- Make the "Issues" dashboard card consistent with other dashboard cards by putting the number of unknown issues on the first line and giving it a total number of issues. Fixes [#12080](https://github.com/ICTU/quality-time/issues/12080).
+- Make the “Issues” dashboard card consistent with other dashboard cards by putting the number of unknown issues on the first line and giving it a total number of issues. Fixes [#12080](https://github.com/ICTU/quality-time/issues/12080).
 - Don't crash the UI when expanding the title of a subject with a nested subject type. Fixes [#12105](https://github.com/ICTU/quality-time/issues/12105).
 
 ## v5.44.0 - 2025-10-03
@@ -421,7 +421,7 @@ Release yanked: release pipeline did not run to completion due to out of date lo
 
 - Fix broken links in the documentation. Fixes [#12033](https://github.com/ICTU/quality-time/issues/12033).
 - Disable issue tracker fields until the user picks an issue tracker type. Fixes [#12039](https://github.com/ICTU/quality-time/issues/12039).
-- The "Visible tags" menu in the settings panel of a report would show tags not used in the current report. Fixes [#12061](https://github.com/ICTU/quality-time/issues/12061).
+- The “Visible tags” menu in the settings panel of a report would show tags not used in the current report. Fixes [#12061](https://github.com/ICTU/quality-time/issues/12061).
 
 ### Changed
 
@@ -449,7 +449,7 @@ Release yanked: release pipeline did not run to completion due to out of date lo
 ### Fixed
 
 - When copying a metric, also copy the status, status end date, and status rationale of the measurement entities. Fixes [#7403](https://github.com/ICTU/quality-time/issues/7403).
-- When measuring failed jobs with GitLab as source, the measurement details show the failed jobs including the date of the most recent failed build. However, the column header would read "Date of most recent build", which would be incorrect if there have been successful builds after the failed build. Column header now reads "Date of most recent failed build". Fixes [#11973](https://github.com/ICTU/quality-time/issues/11973).
+- When measuring failed jobs with GitLab as source, the measurement details show the failed jobs including the date of the most recent failed build. However, the column header would read “Date of most recent build”, which would be incorrect if there have been successful builds after the failed build. Column header now reads “Date of most recent failed build”. Fixes [#11973](https://github.com/ICTU/quality-time/issues/11973).
 - Add a warning to the reference manual about GitLab not downloading artifacts from unsuccessful pipelines. Fixes [#11976](https://github.com/ICTU/quality-time/issues/11976).
 - Jira sources with only the API-version different would be considered equal in the report source overview. Fixes [#11986](https://github.com/ICTU/quality-time/issues/11986).
 - In the report source overview, don't consider sources different if one has no name (so the default name is used) and the other has a name equal to the default name. Fixes [#11987](https://github.com/ICTU/quality-time/issues/11987).
@@ -548,7 +548,7 @@ Release yanked: release pipeline did not run to completion due to out of date lo
 
 - The shadow of tables and cards would be too wide in the PDF-exports. Fixes [#11569](https://github.com/ICTU/quality-time/issues/11569).
 - The dashboard and subject tables would be too wide in the PDF-exports. Lower the PDF scale to make them narrower. Fixes [#11570](https://github.com/ICTU/quality-time/issues/11570).
-- When the "Action required" and "Issues" cards become narrower, truncate the labels so that the counts column remains visible. Fixes [#11571](https://github.com/ICTU/quality-time/issues/11571).
+- When the “Action required” and “Issues” cards become narrower, truncate the labels so that the counts column remains visible. Fixes [#11571](https://github.com/ICTU/quality-time/issues/11571).
 
 ### Added
 
@@ -582,12 +582,12 @@ Release yanked: release pipeline did not run to completion due to out of date lo
 
 ### Fixed
 
-- Links to metrics created with the "Share metric" button would not always scroll to the metric. Fixes [#11372](https://github.com/ICTU/quality-time/issues/11372).
+- Links to metrics created with the “Share metric” button would not always scroll to the metric. Fixes [#11372](https://github.com/ICTU/quality-time/issues/11372).
 - When displaying multiple dates, measurement values would not get a status background color. Fixes [#11375](https://github.com/ICTU/quality-time/issues/11375).
 
 ### Changed
 
-- Fetch the SonarQube "Source version" metric data via the new Web API v2 version endpoint. Closes [#7539](https://github.com/ICTU/quality-time/issues/7539).
+- Fetch the SonarQube “Source version” metric data via the new Web API v2 version endpoint. Closes [#7539](https://github.com/ICTU/quality-time/issues/7539).
 
 ## v5.32.0 - 2025-06-05
 
@@ -607,7 +607,7 @@ Release yanked: release pipeline did not run to completion due to out of date lo
 
 ### Fixed
 
-- Measuring source up-to-dateness of files stored in GitLab >= v17.7 would fail with Quality-time reporting a connection error (status code 404 and message "Not found"). Fixes [#11209](https://github.com/ICTU/quality-time/issues/11209).
+- Measuring source up-to-dateness of files stored in GitLab >= v17.7 would fail with Quality-time reporting a connection error (status code 404 and message “Not found”). Fixes [#11209](https://github.com/ICTU/quality-time/issues/11209).
 
 ### Changed
 
@@ -625,7 +625,7 @@ Release yanked: release pipeline did not run to completion due to out of date lo
 
 ### Changed
 
-- Changed the "software version" metric to be "informative" by default. Closes [#10847](https://github.com/ICTU/quality-time/issues/10847).
+- Changed the “software version” metric to be “informative” by default. Closes [#10847](https://github.com/ICTU/quality-time/issues/10847).
 
 ### Fixed
 
@@ -662,7 +662,7 @@ Release yanked: release pipeline did not run to completion due to out of date lo
 
 ### Fixed
 
-- Quality-time would complain that it "Could not fetch measurements" when expanding a metric. Fixes [#11012](https://github.com/ICTU/quality-time/issues/11012).
+- Quality-time would complain that it “Could not fetch measurements” when expanding a metric. Fixes [#11012](https://github.com/ICTU/quality-time/issues/11012).
 
 ## v5.26.1 - 2025-03-19
 
@@ -684,7 +684,7 @@ Release yanked: release pipeline did not run to completion due to out of date lo
 ### Added
 
 - Allow for measuring merge requests using Bitbucket as source. Closes [#10661](https://github.com/ICTU/quality-time/issues/10661).
-- When reading JUnit XML files, in addition to the "name" and "classname" attributes, also use the "hostname" attribute to differentiate test cases. Closes [#10878](https://github.com/ICTU/quality-time/issues/10878).
+- When reading JUnit XML files, in addition to the “name” and “classname” attributes, also use the “hostname” attribute to differentiate test cases. Closes [#10878](https://github.com/ICTU/quality-time/issues/10878).
 
 ### Fixed
 
@@ -724,15 +724,15 @@ Release yanked: release pipeline did not run to completion due to out of date lo
 ### Added
 
 - When measuring CI-pipeline duration with GitLab as source, allow for filtering by pipeline description. Closes [#10426](https://github.com/ICTU/quality-time/issues/10426).
-- Support the new SonarQube impact severity levels "blocker" and "info", introduced in SonarQube v10.8. Closes [#10708](https://github.com/ICTU/quality-time/issues/10708).
-- After clicking "Add metric", give focus to the filter field automatically. Closes [#10743](https://github.com/ICTU/quality-time/issues/10743).
+- Support the new SonarQube impact severity levels “blocker” and “info”, introduced in SonarQube v10.8. Closes [#10708](https://github.com/ICTU/quality-time/issues/10708).
+- After clicking “Add metric”, give focus to the filter field automatically. Closes [#10743](https://github.com/ICTU/quality-time/issues/10743).
 
 ### Fixed
 
 - Fix accessibility issues found by the application test. Fixes [#6354](https://github.com/ICTU/quality-time/issues/6354).
 - When adding multiple sources to one metric, the source names would not be comma-separated in the sources column. Fixes [#10735](https://github.com/ICTU/quality-time/issues/10735).
 - The comment field of a metric's technical debt tab would be editable even though the user was not logged in or when the user was time traveling. Note that the server would not save any changes made as it also checks for correct permissions. Fixes [#10739](https://github.com/ICTU/quality-time/issues/10739).
-- When changing technical debt with the option "Yes, and also set technical debt target and end date" or "No, and also clear technical debt target and end date", the technical end date value would not be refreshed in the UI. Fixes [#10761](https://github.com/ICTU/quality-time/issues/10761).
+- When changing technical debt with the option “Yes, and also set technical debt target and end date” or “No, and also clear technical debt target and end date”, the technical end date value would not be refreshed in the UI. Fixes [#10761](https://github.com/ICTU/quality-time/issues/10761).
 - The status end date of measurement entities would not be refreshed in the UI when changing the status. Fixes [#10762](https://github.com/ICTU/quality-time/issues/10762).
 - When measuring branch or line coverage with JaCoCo XML as source, the coverage would be calculated incorrectly. Fixes [#10787](https://github.com/ICTU/quality-time/issues/10787).
 
@@ -828,7 +828,7 @@ If your currently installed *Quality-time* version is not v5.17.1, please first 
 
 - When calculating how much time is left until the technical debt end date, include the technical debt end date itself in the calculation. Fixes [#10063](https://github.com/ICTU/quality-time/issues/10063).
 - Fix cut off borders of popups in the dashboard. Fixes [#10175](https://github.com/ICTU/quality-time/issues/10175).
-- Correctly sort subjects in the "Add subject" dropdown menu. Fixes [#10176](https://github.com/ICTU/quality-time/issues/10176).
+- Correctly sort subjects in the “Add subject” dropdown menu. Fixes [#10176](https://github.com/ICTU/quality-time/issues/10176).
 - Don't trim long comments as they can contain HTML, but instead overflow the table cell. Fixes [#10183](https://github.com/ICTU/quality-time/issues/10183).
 - Don't crash the notifier component when a metric has no scale attribute. Fixes [#10228](https://github.com/ICTU/quality-time/issues/10228).
 
@@ -844,9 +844,9 @@ If your currently installed *Quality-time* version is not v5.17.0, please first 
 
 ### Fixed
 
-- Don't include the confusing "TypeError" in toaster messages when fetching measurements fails. Fixes [#9576](https://github.com/ICTU/quality-time/issues/9576).
+- Don't include the confusing “TypeError” in toaster messages when fetching measurements fails. Fixes [#9576](https://github.com/ICTU/quality-time/issues/9576).
 - In the reference manual, sort supported metrics alphabetically. Fixes [#9855](https://github.com/ICTU/quality-time/issues/9855).
-- Correctly sort metrics in the "Add metric" dropdown menu. Fixes [#9857](https://github.com/ICTU/quality-time/issues/9857).
+- Correctly sort metrics in the “Add metric” dropdown menu. Fixes [#9857](https://github.com/ICTU/quality-time/issues/9857).
 - The donut charts would be misaligned after resizing the window. Fixes [#9863](https://github.com/ICTU/quality-time/issues/9863).
 - The warning message shown for unsupported measurement details was incorrect for metrics with a version scale. Fixes [#9973](https://github.com/ICTU/quality-time/issues/9973).
 - The metric summary cards with pie chart wouldn't erase the center label when re-rendering, causing the label to be visible multiple times. Fixes [#10098](https://github.com/ICTU/quality-time/issues/10098).
@@ -903,7 +903,7 @@ If your currently installed *Quality-time* version is not v5.15.0, please first 
 ### Fixed
 
 - Don't interpret version number parameters as regular expressions. Fixes [#8739](https://github.com/ICTU/quality-time/issues/8739).
-- When filtering metrics by clicking on the "Action required" card or the "Issues" card, update the donut charts in the other cards. Fixes [#9245](https://github.com/ICTU/quality-time/issues/9245).
+- When filtering metrics by clicking on the “Action required” card or the “Issues” card, update the donut charts in the other cards. Fixes [#9245](https://github.com/ICTU/quality-time/issues/9245).
 - Don't fail on parsing npm outdated output with multiple dependents per dependency. Fixes [#9566](https://github.com/ICTU/quality-time/issues/9566).
 - Don't fail when measuring the number of 'missing metrics' in a subject with a composite subject type. Fixes [#9574](https://github.com/ICTU/quality-time/issues/9574).
 - Don't stop retrieving data from Dependency-Track after the first page. Fixes [#9751](https://github.com/ICTU/quality-time/issues/9751).
@@ -911,7 +911,7 @@ If your currently installed *Quality-time* version is not v5.15.0, please first 
 ### Added
 
 - Allow for configuring Jenkins as source for the metric 'CI-pipeline duration' (GitLab CI was already supported, Azure DevOps will follow later). Partially implements [#6423](https://github.com/ICTU/quality-time/issues/6423).
-- Show the number of ignored measurement entities (entities marked as "False positive, "Won't fix" or "Will be fixed") in the measurement value popup. Closes [#7626](https://github.com/ICTU/quality-time/issues/7626).
+- Show the number of ignored measurement entities (entities marked as “False positive, ”Won't fix“ or ”Will be fixed") in the measurement value popup. Closes [#7626](https://github.com/ICTU/quality-time/issues/7626).
 - Add GitHub as possible source for the 'merge requests' metric. Patch contributed by Tobias Termeczky (the/experts). Closes [#9323](https://github.com/ICTU/quality-time/issues/9323).
 - Support schema version 2 of the Trivy JSON format. Closes [#9711](https://github.com/ICTU/quality-time/issues/9711).
 
@@ -931,7 +931,7 @@ If your currently installed *Quality-time* version is not v5.14.0, please first 
 
 ### Fixed
 
-- When using GitLab as source for the "job runs within time period" metric, the source URL would point to the main GitLab landing page instead of the job overview of the configured project. Fixes [#9213](https://github.com/ICTU/quality-time/issues/9213).
+- When using GitLab as source for the “job runs within time period” metric, the source URL would point to the main GitLab landing page instead of the job overview of the configured project. Fixes [#9213](https://github.com/ICTU/quality-time/issues/9213).
 
 ### Added
 
@@ -952,12 +952,12 @@ If your currently installed *Quality-time* version is not v5.13.0, please first 
 
 ### Fixed
 
-- In the measurement entity status menu, the description of the menu items would say "undefined days" if the desired response time for the status had not been changed from its default value. Fixes [#8284](https://github.com/ICTU/quality-time/issues/8284).
-- In the dropdown of the "Add metric" button, keep the two checkboxes next to each other regardless of the width of the menu. Fixes [#8745](https://github.com/ICTU/quality-time/issues/8745).
+- In the measurement entity status menu, the description of the menu items would say “undefined days” if the desired response time for the status had not been changed from its default value. Fixes [#8284](https://github.com/ICTU/quality-time/issues/8284).
+- In the dropdown of the “Add metric” button, keep the two checkboxes next to each other regardless of the width of the menu. Fixes [#8745](https://github.com/ICTU/quality-time/issues/8745).
 - The icon of the trend graph tab would not be shown. Fixes [#8822](https://github.com/ICTU/quality-time/issues/8822).
 - Some headers in the proxy config were being ignored. Fixes [#8929](https://github.com/ICTU/quality-time/issues/8929).
 - Closing the Chromium browser in the renderer component after creating a PDF would not stop all browser child processes. Fixed by starting Chromium only once and reusing it, instead of starting a new browser for each render. Fixes [#8979](https://github.com/ICTU/quality-time/issues/8979).
-- Don't hide the measurement entity status rationale when the status of the measurement entity is "Unconfirmed". Fixes [#9134](https://github.com/ICTU/quality-time/issues/9134).
+- Don't hide the measurement entity status rationale when the status of the measurement entity is “Unconfirmed”. Fixes [#9134](https://github.com/ICTU/quality-time/issues/9134).
 - Open links in the footer in a new browser tab or window. Fixes [#9136](https://github.com/ICTU/quality-time/issues/9136).
 - If a metric has the percentage scale, include the percentage sign (%) in the summary and description of issues created from *Quality-time*. Fixes [#9137](https://github.com/ICTU/quality-time/issues/9137).
 
@@ -967,12 +967,12 @@ If your currently installed *Quality-time* version is not v5.13.0, please first 
 - Group digits in numbers. Closes [#8076](https://github.com/ICTU/quality-time/issues/8076).
 - Added a [versioning policy](versioning.md) to the documentation. Closes [#8748](https://github.com/ICTU/quality-time/issues/8748).
 - Allow for specifying supported source versions in the data model. Show the supported source version in the UI and the reference documentation. Closes [#8786](https://github.com/ICTU/quality-time/issues/8786).
-- Show a card in the dashboard with the number of metrics that require action (red, yellow, and white metrics). The card can be hidden via the Settings panel. Clicking the card or setting "Visible metrics" to "Metrics requiring action" in the Settings panel hides metrics that do not require action. Closes [#8938](https://github.com/ICTU/quality-time/issues/8938).
+- Show a card in the dashboard with the number of metrics that require action (red, yellow, and white metrics). The card can be hidden via the Settings panel. Clicking the card or setting “Visible metrics” to “Metrics requiring action” in the Settings panel hides metrics that do not require action. Closes [#8938](https://github.com/ICTU/quality-time/issues/8938).
 - Provide multi-platform builds in order to support a wider variety of (Kubernetes) deployments. Closes [#9025](https://github.com/ICTU/quality-time/issues/9025).
 
 ### Changed
 
-- Rename the "CI-environment" subject type to "Development environment". Prepares for [#3130](https://github.com/ICTU/quality-time/issues/3130).
+- Rename the “CI-environment” subject type to “Development environment”. Prepares for [#3130](https://github.com/ICTU/quality-time/issues/3130).
 - Migrate to the new SonarQube issue structure introduced in SonarQube 10.2. Closes [#8354](https://github.com/ICTU/quality-time/issues/8354). Where possible, SonarQube parameters and parameter values are migrated automatically:
   - The 'severities' parameter is changed into 'impact severities' and the severity values are changed ('blocker' and 'critical' become 'high', 'major' becomes 'medium', and 'minor' and 'info' become 'low'). If a report contained separate metrics for e.g. 'blocker' and 'critical' violations before the upgrade to this version of *Quality-time*, then these metrics will both measure the number of issue with 'high' impact after the upgrade. Since these metrics probably still differ in other aspects (comments, tags, linked issues, etc.) it is up to the user to resolve this manually.
   - The 'types' parameter is changed into 'impacted software qualities' and the types are changed ('code smell' becomes 'maintainability', 'vulnerability' becomes 'security', and 'bug' becomes 'reliability').
@@ -996,7 +996,7 @@ If your currently installed *Quality-time* version is v4.10.0 or older, please r
 
 ### Fixed
 
-- When creating an issue fails, show the reason in the toaster message instead of "undefined". Fixes [#8567](https://github.com/ICTU/quality-time/issues/8567).
+- When creating an issue fails, show the reason in the toaster message instead of “undefined”. Fixes [#8567](https://github.com/ICTU/quality-time/issues/8567).
 - Hiding metrics without issues would not hide metrics with deleted issues. Fixes [#8699](https://github.com/ICTU/quality-time/issues/8699).
 - The spinner indicating that the latest measurement of a metric is not up-to-date with the latest source configuration would not disappear if the measurement value made with the latest source configuration was equal to the measurement value made with the previous source configuration. Fixes [#8702](https://github.com/ICTU/quality-time/issues/8702).
 - The spinner indicating that the latest measurement of a metric is not up-to-date with the latest source configuration would not appear on the first edit of a metric after upgrading to v5.12.0. Fixes [#8736](https://github.com/ICTU/quality-time/issues/8736).
@@ -1024,7 +1024,7 @@ If your currently installed *Quality-time* version is v4.10.0 or older, please r
 - Explain the difference between security warnings and violations in a new FAQ section of the documentation. Closes [#7797](https://github.com/ICTU/quality-time/issues/7797).
 - When adding a metric to a subject, add an option to hide metric types already used. Closes [#7992](https://github.com/ICTU/quality-time/issues/7992).
 - When adding a metric to a subject, add an option to choose from all metric types in addition to the metric types officially supported by the subject type. Closes [#8176](https://github.com/ICTU/quality-time/issues/8176).
-- When a report has a configured issue tracker, show a card in the dashboard with the number of issues per issue status (open, in progress, done). The card can be hidden via the Settings panel. Clicking the card or setting "Visible metrics" to "Metrics with issues" in the Settings panel hides metrics without issues. Closes [#8222](https://github.com/ICTU/quality-time/issues/8222).
+- When a report has a configured issue tracker, show a card in the dashboard with the number of issues per issue status (open, in progress, done). The card can be hidden via the Settings panel. Clicking the card or setting “Visible metrics” to “Metrics with issues” in the Settings panel hides metrics without issues. Closes [#8222](https://github.com/ICTU/quality-time/issues/8222).
 - Allow specifying partial database connection parameters, instead of only the full URL. Closes [#8668](https://github.com/ICTU/quality-time/issues/8668).
 
 ### Changed
@@ -1054,7 +1054,7 @@ If your currently installed *Quality-time* version is v4.10.0 or older, please r
 ### Fixed
 
 - The delete button for reports was not positioned correctly. Fixes [#8338](https://github.com/ICTU/quality-time/issues/8338).
-- The "Missing metrics" and "Metrics" metrics were broken due to the change to the API in [#5791](https://github.com/ICTU/quality-time/issues/5791). Fixes [#8357](https://github.com/ICTU/quality-time/issues/8357).
+- The “Missing metrics” and “Metrics” metrics were broken due to the change to the API in [#5791](https://github.com/ICTU/quality-time/issues/5791). Fixes [#8357](https://github.com/ICTU/quality-time/issues/8357).
 - The time ago or to go, shown in the labels of date fields, would be incorrect. Fixes [#8440](https://github.com/ICTU/quality-time/issues/8440).
 - When measuring failed CI-jobs with GitLab as source, don't download all jobs and then filter them by failure status (canceled, failed, and/or skipped), but rather pass the failure states to the GitLab API endpoint so the filtering is done by GitLab. Fixes [#8444](https://github.com/ICTU/quality-time/issues/8444).
 
@@ -1083,7 +1083,7 @@ If your currently installed *Quality-time* version is v4.10.0 or older, please r
 ### Changed
 
 - Make internal endpoints explicitly internal instead of versioned, see the [API-documentation](api.md) for external API endpoints. Closes [#5791](https://github.com/ICTU/quality-time/issues/5791).
-- Group source parameters so they are easier to distinguish. Groups are "Source location and credentials", "Source filters", and "Manual source data". Note that not all parameter groups are displayed for each source as the applicability of parameters depends on the combination of metric and source type. Closes [#7489](https://github.com/ICTU/quality-time/issues/7489).
+- Group source parameters so they are easier to distinguish. Groups are “Source location and credentials”, “Source filters”, and “Manual source data”. Note that not all parameter groups are displayed for each source as the applicability of parameters depends on the combination of metric and source type. Closes [#7489](https://github.com/ICTU/quality-time/issues/7489).
 - Change the default user session duration to 120 hours. Closes [#8177](https://github.com/ICTU/quality-time/issues/8177).
 
 ## v5.8.0 - 2024-02-16
@@ -1227,7 +1227,7 @@ If your currently installed *Quality-time* version is v4.10.0 or older, please r
 
 ### Fixed
 
-- The "Reset all settings" button did not reset filtered tags. Fixes [#6947](https://github.com/ICTU/quality-time/issues/6947).
+- The “Reset all settings” button did not reset filtered tags. Fixes [#6947](https://github.com/ICTU/quality-time/issues/6947).
 
 ### Added
 
@@ -1253,7 +1253,7 @@ If your currently installed *Quality-time* version is v4.10.0 or older, please r
 - When changing the metric type, don't remove tags the user added to the metric. Fixes [#6524](https://github.com/ICTU/quality-time/issues/6524).
 - When time traveling, *Quality-time* would show measurements as being outdated. While technically correct, this doesn't constitute an issue that needs to be fixed and shouldn't be flagged as a problem. Fixes [#6555](https://github.com/ICTU/quality-time/issues/6555).
 - Don't make the vertical axis of trend graphs 200 high when the maximum value is 100 (for example, when displaying metrics with a percentage scale). Fixes [#6621](https://github.com/ICTU/quality-time/issues/6621).
-- Clicking "Reset all settings" in the Settings panel would result in a type error in the user interface. Fixes [#6759](https://github.com/ICTU/quality-time/issues/6759).
+- Clicking “Reset all settings” in the Settings panel would result in a type error in the user interface. Fixes [#6759](https://github.com/ICTU/quality-time/issues/6759).
 
 ### Added
 
@@ -1278,7 +1278,7 @@ If your currently installed *Quality-time* version is v4.10.0 or older, please r
 ### Fixed
 
 - When measuring velocity using Jira as source, the number of sprints to base velocity on can be changed via a parameter. Add help text to the parameter to explain how velocity is calculated. Fixes [#6349](https://github.com/ICTU/quality-time/issues/6349).
-- When measuring average issue lead time, users can configure how far back *Quality-time* should look for selecting issues. Add a tool tip to this look-back parameter explaining which issues are selected: "Issues are selected if they are completed and have been updated within the number of days configured". Fixes [#6350](https://github.com/ICTU/quality-time/issues/6350).
+- When measuring average issue lead time, users can configure how far back *Quality-time* should look for selecting issues. Add a tool tip to this look-back parameter explaining which issues are selected: “Issues are selected if they are completed and have been updated within the number of days configured”. Fixes [#6350](https://github.com/ICTU/quality-time/issues/6350).
 - Jira issue statuses were not collected. Fixes [#6435](https://github.com/ICTU/quality-time/issues/6435).
 - Jira issues created from *Quality-time* would have an incorrect unit in the issue title and description. Fixes [#6437](https://github.com/ICTU/quality-time/issues/6437).
 
@@ -1346,7 +1346,7 @@ If your currently installed *Quality-time* version is v4.0.0 or older, please re
 
 ### Fixed
 
-- Fix a regression introduced in *Quality-time* v4.9.0 that causes all SonarQube security hotspots to be shown as part of the security warnings metric, instead of only the hotspots with status "to review". Fixes [#5953](https://github.com/ICTU/quality-time/issues/5953).
+- Fix a regression introduced in *Quality-time* v4.9.0 that causes all SonarQube security hotspots to be shown as part of the security warnings metric, instead of only the hotspots with status “to review”. Fixes [#5953](https://github.com/ICTU/quality-time/issues/5953).
 
 ### Added
 
@@ -1415,7 +1415,7 @@ If your currently installed *Quality-time* version is v4.0.0 or older, please re
 ### Fixed
 
 - Chrome would not show all historic data when displaying multiple dates. Fixes [#4832](https://github.com/ICTU/quality-time/issues/4832).
-- Make the "reset all settings" button also reset the report date. Fixes [#4960](https://github.com/ICTU/quality-time/issues/4960).
+- Make the “reset all settings” button also reset the report date. Fixes [#4960](https://github.com/ICTU/quality-time/issues/4960).
 - Break long words and URLs in the comments column, if necessary. Fixes [#5118](https://github.com/ICTU/quality-time/issues/5118).
 - Fixed typo's in description of metrics and sources: changed all instances of 'amount' where it should have been 'number'.
 - Add the shared code components to the developer documentation. Fixes [#5130](https://github.com/ICTU/quality-time/issues/5130).
@@ -1434,7 +1434,7 @@ If your currently installed *Quality-time* version is v4.0.0 or older, please re
 ### Changed
 
 - The default log level of the notifier, internal server, and external server components is now WARNING (was INFO). The default log level of the collector is unchanged and still WARNING.
-- The metric "Lead time for changes" has been renamed to "Average issue lead time". Existing metric configurations are automatically updated. Closes [#3500](https://github.com/ICTU/quality-time/issues/3500).
+- The metric “Lead time for changes” has been renamed to “Average issue lead time”. Existing metric configurations are automatically updated. Closes [#3500](https://github.com/ICTU/quality-time/issues/3500).
 
 ## v4.6.1 - 2022-11-07
 
@@ -1461,8 +1461,8 @@ If your currently installed *Quality-time* version is v4.0.0 or older, please re
 
 ### Added
 
-- Date pickers have a "today" button now. Closes [#378](https://github.com/ICTU/quality-time/issues/378).
-- New metric "Lead time for changes", to keep track of the average lead time of changes completed in a certain time period in Jira and/or Azure DevOps. Closes [#3501](https://github.com/ICTU/quality-time/issues/3501).
+- Date pickers have a “today” button now. Closes [#378](https://github.com/ICTU/quality-time/issues/378).
+- New metric “Lead time for changes”, to keep track of the average lead time of changes completed in a certain time period in Jira and/or Azure DevOps. Closes [#3501](https://github.com/ICTU/quality-time/issues/3501).
 - When displaying multiple dates, also show the metric deadline overrun. The deadline overrun is the number of days a metric was not addressed within the desired response time. Closes [#4538](https://github.com/ICTU/quality-time/issues/4538).
 - Create an SBOM for every *Quality-time* release. Closes [#4584](https://github.com/ICTU/quality-time/issues/4584).
 - When adding an issue tracker to a report, allow for configuring an epic to use as parent issue for issues created from *Quality-time*. Closes [#4614](https://github.com/ICTU/quality-time/issues/4614).
@@ -1486,7 +1486,7 @@ If your currently installed *Quality-time* version is v4.0.0 or older, please re
 
 ### Added
 
-- New metric "Job runs within time period", to keep track of deployment frequency in Jenkins, GitLab and/or Azure DevOps. Closes [#3498](https://github.com/ICTU/quality-time/issues/3498).
+- New metric “Job runs within time period”, to keep track of deployment frequency in Jenkins, GitLab and/or Azure DevOps. Closes [#3498](https://github.com/ICTU/quality-time/issues/3498).
 - Retrieve the possible projects and issue types for issue trackers from the configured issue tracker and present them via dropdown menus so the user can't enter non-existing projects or issue types. Closes [#4586](https://github.com/ICTU/quality-time/issues/4586).
 
 ## v4.4.0 - 2022-09-16
@@ -1500,7 +1500,7 @@ If your currently installed *Quality-time* version is v4.0.0 or older, please re
 - When changing the type of a metric with configured sources, don't remove the sources that support both the old and the new metric type. Fixes [#4443](https://github.com/ICTU/quality-time/issues/4443).
 - The button in the settings panel to 'Reset all settings' didn't work. Fixes [#4527](https://github.com/ICTU/quality-time/issues/4527).
 - Due to a small change to the loading spinner, *Quality-time* would no longer wait for the spinner to disappear before converting a report to PDF, causing the PDF to be empty for big reports. Fixes [#4542](https://github.com/ICTU/quality-time/issues/4542).
-- Clicking the *Quality-time* logo should navigate to the home page, but this did not work if the user traveled to a point in time where the report did not exist yet. Fixes [#4526](https://github.com/ICTU/quality-time/issues/4526).
+- Clicking the *Quality-time* logo should navigate to the home page, but this did not work if the user traveled to a time where the report did not exist yet. Fixes [#4526](https://github.com/ICTU/quality-time/issues/4526).
 - Measurements of metrics with expired technical debt would not be merged in the database when unchanged, causing the number of measurements to grow much faster than normal, which in turn led to performance issues. To clean up the database, the unmerged measurements in the database are merged by a migration script that runs when the internal server component starts up. Before updating and removing measurements, the affected measurements are copied to two separate backup collections in the database, called `backup_updated_measurements` and `backup_deleted_measurements`. The log of the internal server component shows, per metric and in total, how many measurements will have been updated and deleted. The migration script can safely be run multiple times. Depending on the number of measurements in the database, the migration script takes a few seconds to a few minutes to run. Fixes [#4554](https://github.com/ICTU/quality-time/issues/4554) and closes [#4556](https://github.com/ICTU/quality-time/issues/4556).
 
 ### Added
@@ -1513,7 +1513,7 @@ If your currently installed *Quality-time* version is v4.0.0 or older, please re
 
 ### Changed
 
-- Move the contents of the "Notes on specific metrics" and "Notes on specific sources" from the user manual to the reference manual. Closes [#4446](https://github.com/ICTU/quality-time/issues/4446).
+- Move the contents of the “Notes on specific metrics” and “Notes on specific sources” from the user manual to the reference manual. Closes [#4446](https://github.com/ICTU/quality-time/issues/4446).
 
 ## v4.3.0 - 2022-08-24
 
@@ -1561,7 +1561,7 @@ If your currently installed *Quality-time* version is v4.0.0 or older, please re
 
 ### Changed
 
-- As the "Collapse all metrics" button isn't a setting, move it from the settings panel to the menu bar. Closes [#3382](https://github.com/ICTU/quality-time/issues/3382).
+- As the “Collapse all metrics” button isn't a setting, move it from the settings panel to the menu bar. Closes [#3382](https://github.com/ICTU/quality-time/issues/3382).
 - Set the feature compatibility of the database to MongoDB 5.0 to prepare for the upcoming 6.0 release of MongoDB. Closes [#4041](https://github.com/ICTU/quality-time/issues/4041).
 - Move the metric parameters for technical debt, issues, and comments to a separate technical debt tab so that the metric configuration tab is less crowded with parameters. Closes [#4165](https://github.com/ICTU/quality-time/issues/4165).
 
@@ -1573,18 +1573,18 @@ If your currently installed *Quality-time* version is v4.0.0 or older, please re
 
 ### Fixed
 
-- Trend graphs would show yellow background areas as grey for metrics with the "more is better" direction. Fixes [#1380](https://github.com/ICTU/quality-time/issues/1380).
+- Trend graphs would show yellow background areas as grey for metrics with the “more is better” direction. Fixes [#1380](https://github.com/ICTU/quality-time/issues/1380).
 - If for some reason measurements are not updated, the only way to detect this in the UI was to check the last measurement attempt in the popup of measurement values. Fixed by coloring measurement values red when the last measurement attempt is more than one hour ago. Fixes [#4075](https://github.com/ICTU/quality-time/issues/4075).
 - When using SonarQube as source for the 'suppressed violations' metric, the source URL SonarQube would direct users to a SonarQube page with only part of the information. Unfortunately, SonarQube does not allow for creating a filter that shows a combination of suppressed issues and suppressions in the source code. Partially fixed by sending users to a page with all issues. Fixes [#4080](https://github.com/ICTU/quality-time/issues/4080).
 - When showing multiple dates, the most recent measurement of one of the metrics would sometimes be shown as unknown despite not being unknown at all.
 
 ### Changed
 
-- Updated the link to the SIG-TÜViT "Evaluation Criteria for Trusted Product Maintainability" to the 2022 version. Closes [#4065](https://github.com/ICTU/quality-time/issues/4065).
+- Updated the link to the SIG-TÜViT “Evaluation Criteria for Trusted Product Maintainability” to the 2022 version. Closes [#4065](https://github.com/ICTU/quality-time/issues/4065).
 
 ### Added
 
-- Allow for turning off evaluation of metric targets, making the metric "informative". Informative metrics are shown with an i (for information) icon on a blue background in the user interface, regardless of their measurement value (unless the source data could not be read or parsed, then they are shown as status unknown/white like all metrics). Closes [#2051](https://github.com/ICTU/quality-time/issues/2051).
+- Allow for turning off evaluation of metric targets, making the metric “informative”. Informative metrics are shown with an i (for information) icon on a blue background in the user interface, regardless of their measurement value (unless the source data could not be read or parsed, then they are shown as status unknown/white like all metrics). Closes [#2051](https://github.com/ICTU/quality-time/issues/2051).
 - Allow for creating issues from *Quality-time*. If an issue tracker is configured (note: including project key and issue type), users can create an issue for a metric by clicking the 'Create new issue' button in the metric configuration tab. *Quality-time* will use the issue tracker's API to create a new issue and will add the new issue's id to the tracked issue ids. The created issue is opened in a new browser tab for further editing. You may have to allow *Quality-time* to open popup windows in your browser. Closes [#2931](https://github.com/ICTU/quality-time/issues/2931).
 - Add a 'software version' metric that can be used to measure the version of the software analysed by sources. Sources currently supporting the 'software version' metric are: Performancetest-runner and SonarQube. Closes [#3981](https://github.com/ICTU/quality-time/issues/3981).
 - Add subjects to the reference documentation. Closes [#4043](https://github.com/ICTU/quality-time/issues/4043).
@@ -1682,7 +1682,7 @@ If the proxy does not have the default name/port `www:80`, the renderer needs to
 ### Fixed
 
 - Adding values to input fields in the user interface that allow for multiple values didn't work. Fixes [#3801](https://github.com/ICTU/quality-time/issues/3801).
-- The detail information of the 'metrics' metric with *Quality-time* as source would show "NaN" (not a number) as the value of the measurements and targets of the measured metrics. Fixes [#3811](https://github.com/ICTU/quality-time/issues/3811).
+- The detail information of the 'metrics' metric with *Quality-time* as source would show “NaN” (not a number) as the value of the measurements and targets of the measured metrics. Fixes [#3811](https://github.com/ICTU/quality-time/issues/3811).
 - Optional Jira parameters to specify a Jira field name or id were mandatory in practice due to the bug fix for issue [#3714](https://github.com/ICTU/quality-time/issues/3714). Fixes [#3845](https://github.com/ICTU/quality-time/issues/3845).
 
 ### Changed
@@ -1705,7 +1705,7 @@ Background information: *Quality-time* uses MongoDB as database component. A Mon
 
 - When using Axe CVS as source for the accessibility violations metric, the "nested-interactive" violation type would be ignored by *Quality-time*. Fixes [#3628](https://github.com/ICTU/quality-time/issues/3628).
 - When using Gatling as source for the source version metric, the source version would not be found, when the version number was not present on the first line of the simulation.log. Fixes [#3661](https://github.com/ICTU/quality-time/issues/3661).
-- The data model for SonarQube contained some rules, which no longer exist. These were kept for backwards compatibility but now cause the SonarQube web interface to "freeze". These rules are removed. Fixes [#3706](https://github.com/ICTU/quality-time/issues/3706).
+- The data model for SonarQube contained some rules, which no longer exist. These were kept for backwards compatibility but now cause the SonarQube web interface to “freeze”. These rules are removed. Fixes [#3706](https://github.com/ICTU/quality-time/issues/3706).
 - When measuring 'manual test duration', show an error if the manual test duration field name or id does not exist in Jira, instead of silently ignoring the issue and reporting zero minutes. Fixes [#3714](https://github.com/ICTU/quality-time/issues/3714).
 - When showing a historic report in combination with measurements at multiple dates, *Quality-time* would use the latest report to decide which metrics to retrieve the measurements for, instead of the report at the date shown. Fixes [#3722](https://github.com/ICTU/quality-time/issues/3722).
 - When measuring 'performancetest scalability' with the Performancetest-runner as source, don't consider a trend breakpoint of 100% to be an error. Fixes [#3787](https://github.com/ICTU/quality-time/issues/3787).
@@ -1713,14 +1713,14 @@ Background information: *Quality-time* uses MongoDB as database component. A Mon
 ### Changed
 
 - Don't render minutes as hours:minutes in the GUI, but as an integer, to prevent confusion about what each number represents (hours, minutes, seconds?). Closes [#3577](https://github.com/ICTU/quality-time/issues/3577).
-- In the settings panel under the "Sort column" setting, clicking the same column multiple times now alternates between ascending and descending sort order. This makes the setting consistent with how column headers behave. It also removes the need for a separate "Sort direction" setting in the settings panel. Closes [#3646](https://github.com/ICTU/quality-time/issues/3646).
+- In the settings panel under the “Sort column” setting, clicking the same column multiple times now alternates between ascending and descending sort order. This makes the setting consistent with how column headers behave. It also removes the need for a separate “Sort direction” setting in the settings panel. Closes [#3646](https://github.com/ICTU/quality-time/issues/3646).
 - The database component was upgraded to MongoDB 5.0.7. **Note that to upgrade to this version of *Quality-time* your previous version needs to be at least version 3.32.0**. Closes [#3647](https://github.com/ICTU/quality-time/issues/3647).
 - The proxy component now uses Nginx 1.21.6 instead of Caddy. Closes [#3687](https://github.com/ICTU/quality-time/issues/3687).
 
 ### Removed
 
 - The deprecated (since version 3.24.0) API endpoints `/api/v3/reports` and `/api/v3/tag_report` have been removed. Closes [#1416](https://github.com/ICTU/quality-time/issues/1416).
-- The Axe CSV "violation type" parameter that could be used to select which violation types to count has been removed to help fix [#3628](https://github.com/ICTU/quality-time/issues/3628). The parameter was already impractical to ignore certain violation types because it would require the user to select all violation types except the ones to be ignored. Also, if Axe adds new violation types, *Quality-time* would need to be updated to prevent it from ignoring the new violation types.
+- The Axe CSV “violation type” parameter that could be used to select which violation types to count has been removed to help fix [#3628](https://github.com/ICTU/quality-time/issues/3628). The parameter was already impractical to ignore certain violation types because it would require the user to select all violation types except the ones to be ignored. Also, if Axe adds new violation types, *Quality-time* would need to be updated to prevent it from ignoring the new violation types.
 
 ### Added
 
@@ -1794,7 +1794,7 @@ Background information: *Quality-time* uses MongoDB as database component. A Mon
 
 ### Fixed
 
-- The dropdown menu for determining the scope of parameter changes (Apply change to source/metric/etc.) would not appear when clicking the "Apply change to" part of the label. Fixes [#3112](https://github.com/ICTU/quality-time/issues/3112).
+- The dropdown menu for determining the scope of parameter changes (Apply change to source/metric/etc.) would not appear when clicking the “Apply change to” part of the label. Fixes [#3112](https://github.com/ICTU/quality-time/issues/3112).
 - OWASP ZAP uses a non-standard versioning scheme (D-year-month-day) for its weekly versions, be prepared. Fixes [#3117](https://github.com/ICTU/quality-time/issues/3117).
 - Show a more informative error message if no merge request information can be retrieved from GitLab for the 'merge requests' metric. Fixes [#3166](https://github.com/ICTU/quality-time/issues/3166).
 - The hamburger submenus were only partially clickable. Also make the hamburger menu popup on hover for better discoverability. Fixes [#3181](https://github.com/ICTU/quality-time/issues/3181).
@@ -1917,7 +1917,7 @@ Background information: *Quality-time* uses MongoDB as database component. A Mon
 ### Fixed
 
 - Don't use the UUIDs generated by OpenVAS to compare OpenVAS security warnings because they are not stable across OpenVAS scans. Fixes [#2544](https://github.com/ICTU/quality-time/issues/2544).
-- Don't mention the admin user in the "Trying it out" section of the documentation as [the admin user currently doesn't exist in the osixia/docker-openldap image](https://github.com/osixia/docker-openldap/issues/555). Fixes [#2565](https://github.com/ICTU/quality-time/issues/2565).
+- Don't mention the admin user in the “Trying it out” section of the documentation as [the admin user currently doesn't exist in the osixia/docker-openldap image](https://github.com/osixia/docker-openldap/issues/555). Fixes [#2565](https://github.com/ICTU/quality-time/issues/2565).
 
 ### Added
 
@@ -1933,7 +1933,7 @@ Background information: *Quality-time* uses MongoDB as database component. A Mon
 
 ### Fixed
 
-- In addition to "low", "medium", "high", and "critical", the OWASP Dependency-Check may report vulnerabilities with severity "moderate". Allow for using this severity for filtering vulnerabilities. Fixes [#2337](https://github.com/ICTU/quality-time/issues/2337).
+- In addition to “low”, “medium”, “high”, and “critical”, the OWASP Dependency-Check may report vulnerabilities with severity “moderate”. Allow for using this severity for filtering vulnerabilities. Fixes [#2337](https://github.com/ICTU/quality-time/issues/2337).
 - When measuring 'missing metrics', count missing metric types per subject instead of per report. Fixes [#2352](https://github.com/ICTU/quality-time/issues/2352).
 - Add subject name to metrics in MS Teams notifications, so it's clear which metric changed status when different subjects have metrics with the same name. Fixes [#2353](https://github.com/ICTU/quality-time/issues/2353).
 - After copying a metric, subject, or report, the same item could not be copied again. Fixes [#2364](https://github.com/ICTU/quality-time/issues/2364).
@@ -2097,7 +2097,7 @@ Background information: *Quality-time* uses MongoDB as database component. A Mon
 
 - When measuring failed jobs with GitLab as source, *Quality-time* would get the 100 most recent jobs instead of the 100 most recent *failed* jobs. Fixes [#1813](https://github.com/ICTU/quality-time/issues/1813).
 - Make sure the notifier component does not crash when a metric has no recent measurements. Fixes [#1831](https://github.com/ICTU/quality-time/issues/1831).
-- Adding or removing the OWASP ZAP "Parts of URLs to ignore" parameter would fail. Fixes [#1846](https://github.com/ICTU/quality-time/issues/1846).
+- Adding or removing the OWASP ZAP “Parts of URLs to ignore” parameter would fail. Fixes [#1846](https://github.com/ICTU/quality-time/issues/1846).
 
 ## v3.17.0 - 2021-01-17
 
@@ -2174,7 +2174,7 @@ Background information: *Quality-time* uses MongoDB as database component. A Mon
 
 ### Fixed
 
-- In Microsoft Teams notifications, show missing values as "?" rather than "None". Fixes [#1637](https://github.com/ICTU/quality-time/issues/1637).
+- In Microsoft Teams notifications, show missing values as “?” rather than “None”. Fixes [#1637](https://github.com/ICTU/quality-time/issues/1637).
 - Turn on processing of DTDs (despite the fact that security tools complain that this is insecure) because otherwise some XML reports (notably OJAudit) can't be read. Fixes [#1655](https://github.com/ICTU/quality-time/issues/1655).
 - When using folders and/or files in GitLab as source for the 'source up-to-dateness' metric, *Quality-time* would use HEAD requests to get the ids of commits from GitLab. For issue [#1638](https://github.com/ICTU/quality-time/issues/1638), it was necessary to pass the private token as header instead of URL parameter. Unfortunately, this results in 403 (access forbidden) responses for HEAD requests. It's unclear why. Using GET requests instead does work, so we use that as a work-around. Fixes [#1656](https://github.com/ICTU/quality-time/issues/1656).
 
@@ -2267,7 +2267,7 @@ Background information: *Quality-time* uses MongoDB as database component. A Mon
 
 ### Fixed
 
-- The measurement value and target of metrics with unit minutes and their scale set to percentage were formatted incorrectly (e.g. "0:50%" instead of "50%"). Fixes [#1480](https://github.com/ICTU/quality-time/issues/1480).
+- The measurement value and target of metrics with unit minutes and their scale set to percentage were formatted incorrectly (e.g. “0:50%” instead of “50%”). Fixes [#1480](https://github.com/ICTU/quality-time/issues/1480).
 - The measurement value and target of metrics with unit minutes and their scale set to count were displayed as '`hours`:`minutes` minutes'. This would be confusing: e.g. '3:10 minutes' looks like 3 minutes and 10 seconds instead of 3 hours and 10 minutes. Fixed by changing 'minutes' to 'hours'. Fixes [#1484](https://github.com/ICTU/quality-time/issues/1484).
 - The security warnings in OWASP ZAP reports do not have unique keys. However, *Quality-time* needs security warnings to be uniquely identifiable to detect whether the list of warnings changes between measurements. Therefore, *Quality-time* generates keys for OWASP ZAP security warnings itself. Unfortunately, the key that *Quality-time* generated, was not guaranteed to be unique. Fixes [#1492](https://github.com/ICTU/quality-time/issues/1492).
 - Time travel was broken. Fixes [#1497](https://github.com/ICTU/quality-time/issues/1497).
@@ -2527,7 +2527,7 @@ Background information: *Quality-time* uses MongoDB as database component. A Mon
 
 ### Fixed
 
-- The metrics "violations" and "suppressed violations" show zero violations (green status) even though the component has no SonarQube analysis. Fixes [#1090](https://github.com/ICTU/quality-time/issues/1090).
+- The metrics “violations” and “suppressed violations” show zero violations (green status) even though the component has no SonarQube analysis. Fixes [#1090](https://github.com/ICTU/quality-time/issues/1090).
 
 ## v2.0.0 - 2020-03-08
 
@@ -2581,12 +2581,12 @@ Background information: *Quality-time* uses MongoDB as database component. A Mon
 
 ### Fixed
 
-- The new rendering component (see "Changed") shows the date in the correct format. Fixes [#1010](https://github.com/ICTU/quality-time/issues/1010).
+- The new rendering component (see “Changed”) shows the date in the correct format. Fixes [#1010](https://github.com/ICTU/quality-time/issues/1010).
 - Show tags added by users in the tag dropdown so they don't have to keep typing added tags. Fixes [#1041](https://github.com/ICTU/quality-time/issues/1041).
 
 ### Removed
 
-- Because the new rendering component (see "Changed") waits for network activity to stop before converting a report into PDF, the delay parameter is no longer needed.
+- Because the new rendering component (see “Changed”) waits for network activity to stop before converting a report into PDF, the delay parameter is no longer needed.
 
 ## v1.6.2 - 2020-02-19
 
@@ -2600,7 +2600,7 @@ Background information: *Quality-time* uses MongoDB as database component. A Mon
 
 ### Fixed
 
-- Don't refresh the change log when clicking the "Download report as PDF" button. Fixes [#1015](https://github.com/ICTU/quality-time/issues/1015).
+- Don't refresh the change log when clicking the “Download report as PDF” button. Fixes [#1015](https://github.com/ICTU/quality-time/issues/1015).
 - Make proxy port configurable. Fixes [#1018](https://github.com/ICTU/quality-time/issues/1018).
 - Changes made to violations, issues, warnings, etc., such as marking them as false positive, were only visible in the metric change log and not in the change logs of the report, subject, and source. Note: because a change needed to be made to the database format to fix this, changes made to violations, issues, warnings, etc. before this release are not visible in the change log. Fixes [#1019](https://github.com/ICTU/quality-time/issues/1019).
 - Anchore vulnerability keys are not always valid as JSON key, causing exceptions when the user tries to make changes to vulnerabilities. Hashing the keys prevents this issue. Fixes [#1023](https://github.com/ICTU/quality-time/issues/1023).
@@ -2683,7 +2683,7 @@ Background information: *Quality-time* uses MongoDB as database component. A Mon
 
 ### Changed
 
-- The "hide metrics not requiring action" buttons now hide metrics in all subjects of a report at once. Closes [#907](https://github.com/ICTU/quality-time/issues/907).
+- The “hide metrics not requiring action” buttons now hide metrics in all subjects of a report at once. Closes [#907](https://github.com/ICTU/quality-time/issues/907).
 - A new, simpler version of the API was introduced, version 2. Version 1 of the API is deprecated. See <http://quality-time.example.org/api/>, <http://quality-time.example.org/api/v1>, and <http://quality-time.example.org/api/v2>.
 
 ### Fixed
@@ -2723,7 +2723,7 @@ Background information: *Quality-time* uses MongoDB as database component. A Mon
 
 ### Changed
 
-- Show the five most recent changes in the change log table initially so that the buttons below the change log table don't disappear off screen. Each click on the "load more changes" button still loads ten more changes. Closes [#836](https://github.com/ICTU/quality-time/issues/836).
+- Show the five most recent changes in the change log table initially so that the buttons below the change log table don't disappear off screen. Each click on the “load more changes” button still loads ten more changes. Closes [#836](https://github.com/ICTU/quality-time/issues/836).
 
 ## v1.0.0 - 2019-11-28
 
@@ -2882,7 +2882,7 @@ Background information: *Quality-time* uses MongoDB as database component. A Mon
 ### Fixed
 
 - Because Checkmarx does not immediately return detail information, Checkmarx measurements would alternate between measurements with and without detail information, resulting in a lot of measurements in the database. Fixed by not collecting detail information from Checkmarx anymore. Fixes [#670](https://github.com/ICTU/quality-time/issues/670).
-- Sources that don't need to access the network ("Calendar", "Manual number", "Random number") would throw an exception. Fixes [#672](https://github.com/ICTU/quality-time/issues/672).
+- Sources that don't need to access the network (“Calendar”, “Manual number”, “Random number”) would throw an exception. Fixes [#672](https://github.com/ICTU/quality-time/issues/672).
 - NCover reports weren't parsed correctly. Fixes [#675](https://github.com/ICTU/quality-time/issues/675).
 
 ### Removed
@@ -2893,17 +2893,17 @@ Background information: *Quality-time* uses MongoDB as database component. A Mon
 
 ### Fixed
 
-- Allow for specifying which test results (skipped, failed, errored, and/or passed) to count when using SonarQube as source for the "Tests" metric. Fixes [#634](https://github.com/ICTU/quality-time/issues/634).
+- Allow for specifying which test results (skipped, failed, errored, and/or passed) to count when using SonarQube as source for the “Tests” metric. Fixes [#634](https://github.com/ICTU/quality-time/issues/634).
 - Store measurement values for each scale that a metric supports so that the graphs show correct information when the user changes the metric scale. Fixes [#637](https://github.com/ICTU/quality-time/issues/637).
 - Do not stop contacting sources after receiving a 401 (Unauthorized) or 403 (Forbidden). Fixes [#652](https://github.com/ICTU/quality-time/issues/652).
 
 ### Added
 
 - Add NCover coverage reports as source for the test coverage metrics. Closes [#636](https://github.com/ICTU/quality-time/issues/636).
-- Add Azure DevOps as source for the "Tests" metric. Requires Azure DevOps Server or Service 2019. Closes [#639](https://github.com/ICTU/quality-time/issues/639).
+- Add Azure DevOps as source for the “Tests” metric. Requires Azure DevOps Server or Service 2019. Closes [#639](https://github.com/ICTU/quality-time/issues/639).
 - Add Azure DevOps as source for the "Source up-to-dateness" metric. Closes [#640](https://github.com/ICTU/quality-time/issues/640).
-- Add Azure DevOps as source for the "Unmerged branches" metric. Closes [#641](https://github.com/ICTU/quality-time/issues/641).
-- Add percentage scale to the "Complex units", "Many parameters", "Long units", and "Suppressed violations" metrics. Closes [#645](https://github.com/ICTU/quality-time/issues/645).
+- Add Azure DevOps as source for the “Unmerged branches” metric. Closes [#641](https://github.com/ICTU/quality-time/issues/641).
+- Add percentage scale to the “Complex units”, “Many parameters”, “Long units”, and “Suppressed violations” metrics. Closes [#645](https://github.com/ICTU/quality-time/issues/645).
 
 ## v0.10.2 - 2019-09-26
 
@@ -2921,7 +2921,7 @@ Background information: *Quality-time* uses MongoDB as database component. A Mon
 
 ### Added
 
-- All metrics now have an explicit scale that's either fixed to "Count" or "Percentage", or that can be changed from "Count to "Percentage" and vice versa. Metrics whose scale can be changed: "Duplicated lines", "Metrics", "Test branch coverage", and "Test line coverage". Closes [#504](https://github.com/ICTU/quality-time/issues/504).
+- All metrics now have an explicit scale that's either fixed to “Count” or “Percentage”, or that can be changed from “Count to ”Percentage“ and vice versa. Metrics whose scale can be changed: ”Duplicated lines“, ”Metrics“, ”Test branch coverage“, and ”Test line coverage". Closes [#504](https://github.com/ICTU/quality-time/issues/504).
 - Added a 'landing URL' parameter to some sources so *Quality-time* can refer users to a human readable version of a machine readable report. For example, you can add an HTML version of a JaCoCo report to a JaCoCo XML report source. Closes [#554](https://github.com/ICTU/quality-time/issues/554).
 
 ## v0.9.1 - 2019-09-10
@@ -2935,7 +2935,7 @@ Background information: *Quality-time* uses MongoDB as database component. A Mon
 
 ### Added
 
-- The direction of metrics is now configurable. The direction of a metric determines whether smaller measurements are better, or bigger measurements are better. This means that the "number of tests" metric, with its direction reversed, can now also be used to measure the number of failing tests. The "failing tests" metric is deprecated. Closes [#552](https://github.com/ICTU/quality-time/issues/552).
+- The direction of metrics is now configurable. The direction of a metric determines whether smaller measurements are better, or bigger measurements are better. This means that the “number of tests” metric, with its direction reversed, can now also be used to measure the number of failing tests. The “failing tests” metric is deprecated. Closes [#552](https://github.com/ICTU/quality-time/issues/552).
 - Metrics can be reordered. Expand a metric to show the reordering buttons on the lower left-hand side of the metric details. The buttons allow one to move a metric to the top of the table, to the previous row, to the next row, and to the bottom of the table. Closes [#585](https://github.com/ICTU/quality-time/issues/585).
 
 ### Fixed
@@ -3005,9 +3005,9 @@ Background information: *Quality-time* uses MongoDB as database component. A Mon
 
 ### Fixed
 
-- When using OWASP ZAP reports as source for the security warnings metric, report on the number of "instances" instead of "alert items". Fixes [#467](https://github.com/ICTU/quality-time/issues/467).
+- When using OWASP ZAP reports as source for the security warnings metric, report on the number of “instances” instead of “alert items”. Fixes [#467](https://github.com/ICTU/quality-time/issues/467).
 - Don't wait 15 minutes before trying to access a requested Checkmarx SAST XML report, but try again after one minute. Partial fix for [#468](https://github.com/ICTU/quality-time/issues/468).
-- The Performancetest-runner now uses "scalability" instead of "ramp-up" as name for the scalability measurement. Closes [#480](https://github.com/ICTU/quality-time/issues/480).
+- The Performancetest-runner now uses “scalability” instead of “ramp-up” as name for the scalability measurement. Closes [#480](https://github.com/ICTU/quality-time/issues/480).
 - OJAudit XML files may contain duplicate violations (i.e. same message, same severity, same model, same location, same everything) which led to problems in the user interface. Fixed by merging multiple duplication violations and adding a count field to the violations. Fixes [#515](https://github.com/ICTU/quality-time/issues/515).
 - Use Jenkins job timestamp for the source up-to-dateness metric if the Jenkins test report doesn't contain timestamps in the test report itself. Fixes [#517](https://github.com/ICTU/quality-time/issues/517).
 - Stop sorting metrics when the user adds a new metric to prevent it from jumping around due to the sorting. Fixes [#518](https://github.com/ICTU/quality-time/issues/518).
@@ -3016,7 +3016,7 @@ Background information: *Quality-time* uses MongoDB as database component. A Mon
 
 ### Fixed
 
-- The Trello parameter "lists to ignore" was not displayed properly. Fixes [#471](https://github.com/ICTU/quality-time/issues/471).
+- The Trello parameter “lists to ignore” was not displayed properly. Fixes [#471](https://github.com/ICTU/quality-time/issues/471).
 - The number of issues would not be measured if the source was Jira. Fixes [#475](https://github.com/ICTU/quality-time/issues/475).
 
 ## v0.5.0 - 2019-07-16
@@ -3030,7 +3030,7 @@ Background information: *Quality-time* uses MongoDB as database component. A Mon
 ### Fixed
 
 - Add performance test stability and scalability metrics to the example report. Fixes [#447](https://github.com/ICTU/quality-time/issues/447).
-- Set up a new LDAP connection for each authentication in an attempt to prevent a "Broken pipe" between *Quality-time* and the LDAP server. Fixes [#469](https://github.com/ICTU/quality-time/issues/469).
+- Set up a new LDAP connection for each authentication in an attempt to prevent a “Broken pipe” between *Quality-time* and the LDAP server. Fixes [#469](https://github.com/ICTU/quality-time/issues/469).
 
 ## v0.4.1 - 2019-07-08
 
