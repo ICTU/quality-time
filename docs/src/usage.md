@@ -6,7 +6,7 @@ This user manual assumes *Quality-time* has been installed, is up and running, a
 
 ## {index}`Logging in` and {index}`out <Logging out>`
 
-You can view Quality reports without logging in, but to edit reports and metrics you need to log in. Click the "Login" button in the menu bar:
+You can view Quality reports without logging in, but to edit reports and metrics you need to log in. Click the “Login” button in the menu bar:
 
 ```{image} screenshots/menubar_logged_out.png
 :alt: Screenshot of the menubar when not logged in
@@ -41,7 +41,7 @@ You can either use your canonical LDAP name as username or your LDAP user id. Pl
 ```{index} Gravatar
 ```
 
-After hitting "Submit" you should be logged in. The menu bar shows your username. If you have a [Gravatar](https://gravatar.com), it will be displayed next to your username.
+After hitting “Submit” you should be logged in. The menu bar shows your username. If you have a [Gravatar](https://gravatar.com), it will be displayed next to your username.
 
 ```{image} screenshots/menubar_logged_in.png
 :alt: Screenshot of the menubar when logged in
@@ -53,7 +53,7 @@ After hitting "Submit" you should be logged in. The menu bar shows your username
 :class: only-dark
 ```
 
-Clicking your username and then "Logout" logs you out from *Quality-time*. If you don't log out manually, your user session will expire after 24 hours and you need to log in again to be able to edit reports.
+Clicking your username and then “Logout” logs you out from *Quality-time*. If you don't log out manually, your user session will expire after 24 hours and you need to log in again to be able to edit reports.
 
 ```{index} Permissions
 ```
@@ -93,13 +93,13 @@ You need to be logged in to be able to edit quality reports.
 
 #### Adding reports
 
-To add a new report, be sure to be logged in and click the "Add report" button on the home page. This will create a new empty report. Click the report card in the dashboard to navigate to it.
+To add a new report, be sure to be logged in and click the “Add report” button on the home page. This will create a new empty report. Click the report card in the dashboard to navigate to it.
 
 #### Editing reports
 
 To change the title or subtitle of a report, expand the report header and enter a new title and/or subtitle in their respective fields. For the desired reaction times, see the [Customizing quality reports](#customizing-quality-reports) section below. For the issue tracker, see the [Issue tracker](#issue-tracker) section below. For notifications, see the [Notifications](#notifications) section below.
 
-The "{index}`Comment <pair: Comment;Report>`" field can be used to describe the report, or any other information. HTML and URLs are supported. The entered comments are shown between the report title and the dashboard.
+The “{index}`Comment <pair: Comment;Report>`” field can be used to describe the report, or any other information. HTML and URLs are supported. The entered comments are shown between the report title and the dashboard.
 
 ```{image} screenshots/editing_report.png
 :alt: Screenshot of dialog to edit report title, subtitle, and comments
@@ -113,7 +113,7 @@ The "{index}`Comment <pair: Comment;Report>`" field can be used to describe the 
 
 #### Deleting reports
 
-To delete a report expand the report header and click the "Delete report" button. The report and all its subjects is deleted.
+To delete a report expand the report header and click the “Delete report” button. The report and all its subjects is deleted.
 
 ```{danger}
 Be careful, there's no way to undo your action via the user interface.
@@ -136,15 +136,15 @@ Be careful, there's no way to undo your action via the user interface.
 :class: only-dark
 ```
 
-Each quality report consists of "subjects". Subjects are the things being measured by *Quality-time*. A subject can for example be a software product or component, a software process, or a continuous integration pipeline.
+Each quality report consists of “subjects”. Subjects are the things being measured by *Quality-time*. A subject can for example be a software product or component, a software process, or a continuous integration pipeline.
 
 ```{seealso}
 See the [reference manual](reference.md) for the list of supported subject types.
 ```
 
-To add a new subject, be sure you are logged in and are on a report page. Click the "Add subject" button to select a subject type and add a new subject. The subject is added to the report dashboard.
+To add a new subject, be sure you are logged in and are on a report page. Click the “Add subject” button to select a subject type and add a new subject. The subject is added to the report dashboard.
 
-Alternatively, you can also copy an existing subject or move an existing subject to the report. Clicking the "Copy subject" or "Move subject" button shows a drop down menu with all of the subjects to choose from. Copying or moving a subject also copies or moves the metrics and sources of the subject.
+Alternatively, you can also copy an existing subject or move an existing subject to the report. Clicking the “Copy subject” or “Move subject” button shows a dropdown menu with all of the subjects to choose from. Copying or moving a subject also copies or moves the metrics and sources of the subject.
 
 ```{note}
 When *copying* a subject, the metrics and sources are copied but measurement history and changelog are *not* included. When *moving* a subject, the metrics, sources, measurement history, and changelog are all preserved.
@@ -152,7 +152,7 @@ When *copying* a subject, the metrics and sources are copied but measurement his
 
 #### Editing subjects
 
-To change the subject type and name expand the subject header if it's not already expanded. The subject type can be changed by means of the "Subject type" dropdown.
+To change the subject type and name expand the subject header if it's not already expanded. The subject type can be changed by means of the “Subject type” dropdown.
 
 ```{image} screenshots/editing_subject.png
 :alt: Screenshot of dialog to edit a subject showing fields for the subject type, subject title, subject subtitle and comments
@@ -170,11 +170,11 @@ Changing the subject type influences which types of metrics Quality-time offers 
 
 To change the title or subtitle of the subject, enter a new title and/or subtitle in their respective fields.
 
-The "{index}`Comment <pair: Comment;Subject>`" field can be used to describe the subject, or any other information. HTML and URLs are supported. The entered comments are shown between the subject title and the table with metrics.
+The “{index}`Comment <pair: Comment;Subject>`” field can be used to describe the subject, or any other information. HTML and URLs are supported. The entered comments are shown between the subject title and the table with metrics.
 
 #### Deleting subjects
 
-To delete a subject expand the subject header and click the "Delete subject" button. The subject and all its metrics is deleted.
+To delete a subject expand the subject header and click the “Delete subject” button. The subject and all its metrics is deleted.
 
 ```{danger}
 Be careful, there's no way to undo your action via the user interface.
@@ -201,7 +201,7 @@ To reorder subjects, expand the subject title and use the buttons on the lower l
 :class: only-dark
 ```
 
-To add a metric to a subject, hit the "Add metric" button to select a metric type and create a new metric. Only metric types that can measure the subject are listed.
+To add a metric to a subject, hit the “Add metric” button to select a metric type and create a new metric. Only metric types that can measure the subject are listed.
 
 ```{seealso}
 See the [reference manual](reference.md) for the list of supported metric types.
@@ -209,7 +209,7 @@ See the [reference manual](reference.md) for the list of supported metric types.
 
 *Quality-time* adds the selected metric to the report that you can next configure. It is immediately displayed in the metric table (and in the report dashboard) as white and with a question mark because *Quality-time* has no data on this metric yet.
 
-Alternatively, you can also copy an existing metric or move an existing metric to the subject. Clicking the "Copy metric" or "Move metric" button shows a drop down menu with all of the metrics to choose from. Copying or moving a metric also copies or moves the sources of the metric.
+Alternatively, you can also copy an existing metric or move an existing metric to the subject. Clicking the “Copy metric” or “Move metric” button shows a dropdown menu with all of the metrics to choose from. Copying or moving a metric also copies or moves the sources of the metric.
 
 ```{note}
 When *copying* a metric, the sources are copied but measurement history and changelog are *not* included. When *moving* a metric, the sources, measurement history, and changelog are all preserved.
@@ -229,7 +229,7 @@ After you've added a metric, the metric is visible in the subject's metric table
 :class: only-dark
 ```
 
-The first parameter is the "Metric type". The metric type determines what gets measured. By default, the name of the metric is equal to its type, "Violations" in the example above, but you can change the metric name using the "Metric name" field. When you change the metric type, the sources you can select in the "Sources" tab change accordingly.
+The first parameter is the “Metric type”. The metric type determines what gets measured. By default, the name of the metric is equal to its type, “Violations” in the example above, but you can change the metric name using the “Metric name” field. When you change the metric type, the sources you can select in the “Sources” tab change accordingly.
 
 ```{warning}
 If you change the type of a metric that has sources configured, sources that do not support the new metric type will not be removed, but of course they can't provide the data needed by the metric and you'll see an error message.
@@ -249,15 +249,15 @@ Metrics can have zero or more arbitrary "{index}`Tags <Tag>`". Most metric have 
 
 Bulk rename and removal of tags is possible via the report title. Expand the report title and navigate to the 'Tags' tab.
 
-The "Metric {index}`scale <Scale>`" field determines what scale to use to measure the metric. Most metrics support either the "Count" scale, the "Percentage" scale, or both. For example, with the duplicated lines metric, setting the metric scale to "Percentage" means that the percentage of lines that are duplicated is shown instead of the count of duplicated lines.
+The "Metric {index}`scale <Scale>`“ field determines what scale to use to measure the metric. Most metrics support either the ”Count“ scale, the ”Percentage“ scale, or both. For example, with the duplicated lines metric, setting the metric scale to ”Percentage" means that the percentage of lines that are duplicated is shown instead of the count of duplicated lines.
 
-The "Metric {index}`direction <Direction>`" determines whether lower measurement values are considered to be better or worse. Usually, the default direction is correct. An example of a metric where you might want to change the direction is the "tests" metric. When used to measure the number of tests, more tests is better. But, when used to measure the number of failing tests, fewer is better.
+The "Metric {index}`direction <Direction>`“ determines whether lower measurement values are considered to be better or worse. Usually, the default direction is correct. An example of a metric where you might want to change the direction is the ”tests" metric. When used to measure the number of tests, more tests is better. But, when used to measure the number of failing tests, fewer is better.
 
 The "Metric {index}`unit <Unit>`" derives its default value from the metric type. Override as needed.
 
-The "Metric {index}`target <Target>`" determines at what value a measurement is below or above target. In the example below only measurement values of 0 are on target. The "Metric near target" determines when the measurement value is sufficiently close to the target to no longer require immediate action. Metrics near their target are yellow.
+The "Metric {index}`target <Target>`“ determines at what value a measurement is below or above target. In the example below only measurement values of 0 are on target. The ”Metric near target" determines when the measurement value is sufficiently close to the target to no longer require immediate action. Metrics near their target are yellow.
 
-If you don't want to evaluate the metric against targets, but only want to track its measurement value, you can set the "Evaluate metric targets?" field to "No". The metric status will always be "Informative", unless the source data is missing. Vice versa, if a metric is "Informative" by default you can set the "Evaluate metric targets?" field to "Yes" to have the metric be evaluated against targets.
+If you don't want to evaluate the metric against targets, but only want to track its measurement value, you can set the “Evaluate metric targets?” field to “No”. The metric status will always be “Informative”, unless the source data is missing. Vice versa, if a metric is “Informative” by default you can set the “Evaluate metric targets?” field to “Yes” to have the metric be evaluated against targets.
 
 ```{index} Technical debt
 ```
@@ -276,11 +276,11 @@ If a metric doesn't meet the target value, but your team isn't able to fix the s
 :class: only-dark
 ```
 
-To accept technical debt, navigate to the "Technical debt" tab of the metric and set the "Accept technical debt?" field to "Yes". Enter the value you're accepting for the time being in the "Metric debt target" field. If you want to pay off the debt before a certain date, this can be registered in the "Technical debt end date" field.
+To accept technical debt, navigate to the “Technical debt” tab of the metric and set the “Accept technical debt?” field to “Yes”. Enter the value you're accepting for the time being in the “Metric debt target” field. If you want to pay off the debt before a certain date, this can be registered in the “Technical debt end date” field.
 
 The "{index}`Issue identifiers`" field can be used to enter the identifier of one or more issues in an issue tracker system. This can be used to track progress on resolving technical debt. See the [Issue tracker](#issue-tracker) section below on how to configure the issue tracker.
 
-The "Create new issue" button can be used to create a new issue in the configured issue tracker. *Quality-time* will use the issue tracker's API to create a new issue and will add the new issue's id to the tracked issue identifiers. The created issue is opened in a new browser tab for further editing. You may have to allow *Quality-time* to open popup windows in your browser.
+The “Create new issue” button can be used to create a new issue in the configured issue tracker. *Quality-time* will use the issue tracker's API to create a new issue and will add the new issue's id to the tracked issue identifiers. The created issue is opened in a new browser tab for further editing. You may have to allow *Quality-time* to open popup windows in your browser.
 
 ```{note}
 Metrics with accepted technical debt are displayed with a money icon and grey background as long as their measurement value is worse than their target and equal to or better than their technical debt target.
@@ -303,7 +303,7 @@ To reorder metrics, expand the metric in the metric table and use the buttons on
 
 #### Deleting metrics
 
-To delete a metric, expand the metric in the metric table and click the "Delete metric" button. The metric and its sources are deleted.
+To delete a metric, expand the metric in the metric table and click the “Delete metric” button. The metric and its sources are deleted.
 
 ```{danger}
 Be careful, there's no way to undo your action via the user interface.
@@ -326,13 +326,13 @@ Be careful, there's no way to undo your action via the user interface.
 :class: only-dark
 ```
 
-To add a source to a metric, expand the metric in the metric table and then click the "Sources" tab. In the "Sources" tab, click the "Add source" button and select a source type. Only sources that can support the metric type are listed.
+To add a source to a metric, expand the metric in the metric table and then click the “Sources” tab. In the “Sources” tab, click the “Add source” button and select a source type. Only sources that can support the metric type are listed.
 
 ```{seealso}
 See the [reference manual](reference.md) for the list of supported source types.
 ```
 
-Alternatively, you can also copy an existing source or move an existing source to the metric. Clicking the "Copy source" or "Move source" button shows a drop down menu with all of the sources to choose from.
+Alternatively, you can also copy an existing source or move an existing source to the metric. Clicking the “Copy source” or “Move source” button shows a dropdown menu with all of the sources to choose from.
 
 ```{note}
 When *copying* a source, the changelog is *not* included. When *moving* a source, the changelog is preserved.
@@ -342,9 +342,9 @@ If you add multiple sources for one metric the measurement values of each source
 
 #### Editing sources
 
-After you've added a source, you can change the source type using the "Source type" drop-down menu. The available source types depend on the metric type. E.g. OWASP Dependency-Check supports the security warnings metric type, but GitLab does not so GitLab is not shown.
+After you've added a source, you can change the source type using the “Source type” drop-down menu. The available source types depend on the metric type. E.g. OWASP Dependency-Check supports the security warnings metric type, but GitLab does not so GitLab is not shown.
 
-By default, the name of the source equals the source type but this can be overridden using the "Source name" field.
+By default, the name of the source equals the source type but this can be overridden using the “Source name” field.
 
 The parameters that sources need differ per source type. Most sources need a URL, and optionally take either a username and password or a token so that *Quality-time* can access the source. If a parameter is required, this is indicated with an asterix (*) as shown below.
 
@@ -358,11 +358,11 @@ The parameters that sources need differ per source type. Most sources need a URL
 :class: only-dark
 ```
 
-To change location parameters (URLs, usernames, passwords, etc.) of a source that is used multiple times in a report, expand the report title, and activate the "Sources" tab. Changes made to a source there are applied across the report.
+To change location parameters (URLs, usernames, passwords, etc.) of a source that is used multiple times in a report, expand the report title, and activate the “Sources” tab. Changes made to a source there are applied across the report.
 
 #### Deleting sources
 
-To delete the source of a metric, first expand the metric in the metric table. Then, select the "Sources" tab and click the "Delete source" button. The source is deleted and no longer used to measure the metric.
+To delete the source of a metric, first expand the metric in the metric table. Then, select the “Sources” tab and click the “Delete source” button. The source is deleted and no longer used to measure the metric.
 
 ```{danger}
 Be careful, there's no way to undo your action via the user interface.
@@ -379,7 +379,7 @@ To reorder sources, expand the metric in the metric table and click the sources 
 
 An entity is a measured entity, such as one single failed job in GitLab for a metric that measures failed GitLab jobs or a single violation in SonarQube for a metric that measures violations. What exactly an entity is, and what properties it has depends on what the metric in question is measuring.
 
-Not every metric will have entities. For example, the source up-to-dateness metric has "days" as unit. These are not shown as measurement entities. But, the issues metric does show the individual issues as measurement entities. To prevent performance issues and limit the storage capacity needed, Quality-time stores and shows at most 250 entities per metric.
+Not every metric will have entities. For example, the source up-to-dateness metric has “days” as unit. These are not shown as measurement entities. But, the issues metric does show the individual issues as measurement entities. To prevent performance issues and limit the storage capacity needed, Quality-time stores and shows at most 250 entities per metric.
 
 To add a source to a metric, expand the metric in the metric table and then click the tab with the source name. It will show a list of entities with all its details. If there are more than ten entities, the list is paginated and can be filtered. Use the buttons below the list to browse the pages and to change the number of entities shown per page. Type in the filter field below the list to only show the entities whose status, status rationale, or attributes contain the filter text. When exporting a report to PDF, all entities are included, regardless of the current page.
 
@@ -465,7 +465,7 @@ As *Quality-time* has to open the report in a (headless) browser and load all th
 The report title in the footer of the PDF will link to the online version of the same report.
 ```
 
-To manually download a PDF version of a report, navigate to the report and click the "Download report as PDF" button in the menu bar to create and download the PDF report.
+To manually download a PDF version of a report, navigate to the report and click the “Download report as PDF” button in the menu bar to create and download the PDF report.
 
 The exported PDF report has the same metric table rows and columns hidden as in the user interface, and has the same metrics expanded as in the user interface. The exported PDF report also has the same date as the report visible in the user interface. Dates in the exported PDF are formatted according to the locale of the user's browser (but only English and Dutch are currently supported, see [https://github.com/ICTU/quality-time/issues/10710](https://github.com/ICTU/quality-time/issues/10710).
 
@@ -487,9 +487,9 @@ See the [API-documentation](api.md#export-to-pdf) for exporting reports via the 
 
 *Quality-time* provides functionality for importing and exporting reports in JSON format. This functionality can be used to import template reports, to back up reports, or for transferring reports from one *Quality-time* instance to another one.
 
-To export a report, use the "Export as JSON" button in the report header. The exported JSON file contains the report configuration but does not include measurements. Source credentials in the exported report are encrypted using the public key of the exporting *Quality-time* instance. This means that an exported report *including its credentials* can only be re-imported into the same instance. To transfer a report including its credentials to a different *Quality-time* instance, use the [API](api.md#export-and-import-reports-as-json) to encrypt the credentials with the public key of the destination instance. It is possible to import a report in a Quality-time instance whose public key was not used to encrypt the credentials, but in that case the credentials will not be imported.
+To export a report, use the “Export as JSON” button in the report header. The exported JSON file contains the report configuration but does not include measurements. Source credentials in the exported report are encrypted using the public key of the exporting *Quality-time* instance. This means that an exported report *including its credentials* can only be re-imported into the same instance. To transfer a report including its credentials to a different *Quality-time* instance, use the [API](api.md#export-and-import-reports-as-json) to encrypt the credentials with the public key of the destination instance. It is possible to import a report in a Quality-time instance whose public key was not used to encrypt the credentials, but in that case the credentials will not be imported.
 
-To import a report, use the "Import report" button on the reports overview page to select a report in JSON format and import it.
+To import a report, use the “Import report” button on the reports overview page to select a report in JSON format and import it.
 
 The export and the import buttons are only available to logged-in users.
 
@@ -505,11 +505,11 @@ Both the import and the export functionality are also available via the [API](ap
 
 *Quality-time* reports can be downloaded as a CSV (comma-separated values) file, for example to import the report into a spreadsheet.
 
-To export a report as CSV, navigate to the report and click the "Export as CSV" button in the report header.
+To export a report as CSV, navigate to the report and click the “Export as CSV” button in the report header.
 
 The exported CSV mirrors the report as currently displayed: it contains the same subjects and metrics, honors the current sort order, hidden tags, and hidden or empty columns, and contains a column for each visible date (the same contract as the [PDF export](#export-reports-as-pdf)). The trend sparkline column is not included because it has no textual representation.
 
-As the CSV contains no source credentials, the "Export as CSV" button is available to all users, also when not logged in.
+As the CSV contains no source credentials, the “Export as CSV” button is available to all users, also when not logged in.
 
 ```{index} Issue tracker
 ```
@@ -541,7 +541,7 @@ DORA metrics are a set of four key metrics for measuring the performance of soft
 
 ## Notifications
 
-*Quality-time* can send notifications about metrics that change status and about metrics that need to be addressed soon to {index}`Microsoft Teams` channels and chats. To enable notifications for a report, expand the report header and paste a Microsoft Teams webhook. Create the webhook with the Workflows app in Microsoft Teams, using the "Send webhook alerts to a channel" or "Send webhook alerts to a chat" template, as described in [Send messages in Teams using incoming webhooks](https://support.microsoft.com/en-us/office/send-messages-in-teams-using-incoming-webhooks-323660ec-12ca-40b1-a1d3-a3df47e808c4). Webhooks created with the retired Office 365 Incoming Webhook connector also work, for as long as Microsoft will continue to support them.
+*Quality-time* can send notifications about metrics that change status and about metrics that need to be addressed soon to {index}`Microsoft Teams` channels and chats. To enable notifications for a report, expand the report header and paste a Microsoft Teams webhook. Create the webhook with the Workflows app in Microsoft Teams, using the “Send webhook alerts to a channel” or “Send webhook alerts to a chat” template, as described in [Send messages in Teams using incoming webhooks](https://support.microsoft.com/en-us/office/send-messages-in-teams-using-incoming-webhooks-323660ec-12ca-40b1-a1d3-a3df47e808c4). Webhooks created with the retired Office 365 Incoming Webhook connector also work, for as long as Microsoft will continue to support them.
 
 If a {index}`webhook <Webhook>` has been configured, *Quality-time* will check for changes in the status of metrics every minute. As soon as one or more metrics in the report change status, a notification will be sent to the Microsoft Teams channel or chat configured by the webhook.
 
