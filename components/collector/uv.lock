@@ -15,14 +15,14 @@ overrides = [{ name = "click", specifier = "==8.3.3" }]
 
 [[package]]
 name = "aiogqlc"
-version = "5.4.0"
+version = "6.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/59/e7/f54954d4a11bc58fa1be218e928f2afe27df983d5eaab50915ec605ba151/aiogqlc-5.4.0.tar.gz", hash = "sha256:71e0605e5bf2a57c371040b56f0dae0674fad28bda145e24d6d5562019cfd082", size = 153674, upload-time = "2025-10-18T00:48:24.958Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ff/02/e9c8ec1cce74bf891bfb40d514b7c0ca7d408dcce3651f1029e9cbe7aff2/aiogqlc-6.0.0.tar.gz", hash = "sha256:1feb2cf8878d3bc83ac13df579e90cc2e04435753e42d7a158af9cf6f9afe46f", size = 6684, upload-time = "2026-11-21T23:19:40.396Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/3f/4d/0fa7496cc3a1f63c148239cf3f58df8aa2526141db6959a0ea2904fca5f0/aiogqlc-5.4.0-py3-none-any.whl", hash = "sha256:cc0ac08f6c1af71b39518e3e3208069125081e2ab5b14cdf7b7e4611b3856cff", size = 7455, upload-time = "2025-10-18T00:48:23.685Z" },
+    { url = "https://files.pythonhosted.org/packages/16/53/ba6aec740fc5b7ce9454c2b1325756602e6bb2e56e63dbb5199bedb47d42/aiogqlc-6.0.0-py3-none-any.whl", hash = "sha256:3e83a9588adaeb86dda890fba37d148f662971eb2e65cea59ed8f0ca672192ed", size = 7811, upload-time = "2026-11-21T23:19:39.198Z" },
 ]
 
 [[package]]
@@ -464,7 +464,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "aiogqlc", specifier = "==5.4.0" },
+    { name = "aiogqlc", specifier = "==6.0.0" },
     { name = "aiohttp", specifier = "==3.14.5" },
     { name = "beautifulsoup4", specifier = "==4.15.0" },
     { name = "defusedxml", specifier = "==0.7.1" },
