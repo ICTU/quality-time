@@ -1262,7 +1262,7 @@ project-wide = [
     { name = "yamllint", specifier = "==1.38.0" },
     { name = "zizmor", specifier = "==1.32.0" },
 ]
-update-time = [{ name = "update-time", specifier = "==0.0.62" }]
+update-time = [{ name = "update-time", specifier = "==0.0.63" }]
 uv = [{ name = "uv", specifier = "==0.13.9" }]
 
 [[package]]
@@ -1377,7 +1377,7 @@ wheels = [
 
 [[package]]
 name = "update-time"
-version = "0.0.62"
+version = "0.0.63"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cvss" },
@@ -1387,9 +1387,9 @@ dependencies = [
     { name = "rich" },
     { name = "tomlkit" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/fe/c5/6e0d5d64314550848f967cc7afbde811e24832f2689b2dbe106a25835721/update_time-0.0.62.tar.gz", hash = "sha256:2a3445478e89037cd35b6df04168556ffb289a1f33d98e6764cc7a7c25690d3d", size = 309057, upload-time = "2026-11-18T15:10:19.537Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/db/12/6b247a77652d8dfd2a93bfb269225426f1bd010d30ae81015463d47fef06/update_time-0.0.63.tar.gz", hash = "sha256:11b60618104d3b3d69a34dce20a4ded81f99c8a9afe8db14161aeffea200688a", size = 309713, upload-time = "2026-11-20T18:42:54.329Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/9e/10/6b4afdc8a33f89682a53f1a0de6f93d542b7cc2029fa69ec131d2d3f3ff6/update_time-0.0.62-py3-none-any.whl", hash = "sha256:12898e102abbca85aaa884dfe6fd8e1e79a4ad25c19dc92cc4793a08a7d0eb34", size = 328809, upload-time = "2026-11-18T15:10:17.968Z" },
+    { url = "https://files.pythonhosted.org/packages/c9/27/c2390de245708c3f77f9ba269a8f342752bf6ea12b27d1f2c7ec79bc634f/update_time-0.0.63-py3-none-any.whl", hash = "sha256:0f4caf6a2c72ff22eb67e4c274acb4cf9b37adfe5c51674d83f064b4a732e024", size = 329425, upload-time = "2026-11-20T18:42:52.723Z" },
 ]
 
 [[package]]
