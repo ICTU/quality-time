@@ -16,9 +16,6 @@ dev = [
 ]
 
 [tool.uv]
-override-dependencies = [
-    "click==8.3.3" # PYSEC-2026-2132 (CVE-2026-7246); fixit pins click<8.2, see https://github.com/Instagram/Fixit/issues/570
-]
 sources.tools = { path = "../third_party", package = false }
 exclude-newer = "7 days"
 

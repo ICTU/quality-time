@@ -1,6 +1,6 @@
 {
     "devDependencies": {
-        "lockfile-lint": "^5.1.0",
+        "lockfile-lint": "^5.1.1",
         "markdownlint-cli": "^0.50.1"
     },
     "scripts": {
