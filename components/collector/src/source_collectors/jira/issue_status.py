@@ -22,11 +22,19 @@ class JiraIssueStatus(JiraBase):
     # UI. We do add the status name to the issue and display it in the UI, but the status is not interpreted.
 
     async def _api_url(self) -> URL:
-        """Override to get the issue, including the status field, from Jira."""
+        """Override to get the issue, including the status and story points fields, from Jira."""
+        await self._get_fields()  # Needed to map the story points field name to its id
         url = await super()._api_url()
         fields = "created,status,summary,updated,duedate,fixVersions,sprint"
+        if story_points_field_id := self.__story_points_field_id():
+            fields += f",{story_points_field_id}"
         # Capitalize the issue id because for some reason the URL is case sensitive and Jira ids are always full caps
         return url / f"rest/agile/1.0/issue/{self._issue_id.upper()}?fields={fields}"
+
+    def __story_points_field_id(self) -> str | None:
+        """Return the id of the story points field, if it exists."""
+        # Unlike the Jira metric collectors, don't fail if the field doesn't exist, as the story points are optional:
+        return self._field_ids.get(str(self._parameter("story_points_field")).lower())
 
     async def _landing_url(self, responses: SourceResponses) -> URL:
         """Override to add the issue to the landing URL."""
@@ -46,7 +54,8 @@ class JiraIssueStatus(JiraBase):
         summary = fields.get("summary")
         release = self.__parse_issue_release(fields)
         sprint = self.__parse_issue_sprint(fields)
-        issue = Issue(name, summary, created, updated, duedate, release, sprint)
+        story_points = self.__parse_issue_story_points(fields)
+        issue = Issue(name, summary, created, updated, duedate, release, sprint, story_points)
         return IssueStatus(self._issue_id, issue=issue, status_category=status_category)
 
     @staticmethod
@@ -62,3 +71,8 @@ class JiraIssueStatus(JiraBase):
         """Parse the sprint from the Jira issue fields."""
         jira_sprint = fields.get("sprint") or {}
         return IssueSprint(jira_sprint.get("name"), jira_sprint.get("state"), jira_sprint.get("endDate"))
+
+    def __parse_issue_story_points(self, fields) -> float | None:
+        """Parse the story points from the Jira issue fields."""
+        story_points = fields.get(field_id) if (field_id := self.__story_points_field_id()) else None
+        return None if story_points is None else float(story_points)
