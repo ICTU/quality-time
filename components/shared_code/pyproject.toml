@@ -13,9 +13,9 @@ classifiers = [
 ]
 dependencies = [
     "bottle==0.13.4",
-    "packaging==26.3",
+    "packaging==26.4",
     "pydantic==2.14.4",
-    "pymongo==4.20.1",
+    "pymongo==4.20.2",
     "python-dateutil==4.0.0",
 ]
 
@@ -34,9 +34,6 @@ packages.find.where = [
 package-data."*" = [ "*.png" ]
 
 [tool.uv]
-override-dependencies = [
-    "click==8.3.3" # PYSEC-2026-2132 (CVE-2026-7246); fixit pins click<8.2, see https://github.com/Instagram/Fixit/issues/570
-]
 sources.shared-test-code = { path = "../../tests/shared_test_code", package = true }
 sources.tools = { path = "../../tools/third_party", package = false }
 exclude-newer = "7 days"
