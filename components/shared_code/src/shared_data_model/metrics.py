@@ -568,6 +568,7 @@ also not when "Only include the most recent pipeline per branch" is "yes".
             "performancetest_runner",
             "quality_time",
             "robot_framework_jenkins_plugin",
+            "sarif_json",
             "sonarqube",
             "testng",
             "trivy_json",

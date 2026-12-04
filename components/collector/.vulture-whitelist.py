@@ -153,6 +153,7 @@ RobotFrameworkSourceUpToDateness  # unused class (src/source_collectors/robot_fr
 RobotFrameworkSourceVersion  # unused class (src/source_collectors/robot_framework/source_version.py:16)
 RobotFrameworkJenkinsPluginSourceUpToDateness  # unused class (src/source_collectors/robot_framework_jenkins_plugin/source_up_to_dateness.py:8)
 SARIFJSONSecurityWarnings  # unused class (src/source_collectors/sarif/security_warnings.py:6)
+SARIFJSONSourceUpToDateness  # unused class (src/source_collectors/sarif/source_up_to_dateness.py:16)
 SARIFJSONViolations  # unused class (src/source_collectors/sarif/violations.py:6)
 SnykSecurityWarnings  # unused class (src/source_collectors/snyk/security_warnings.py:15)
 SonarQubeCommentedOutCode  # unused class (src/source_collectors/sonarqube/commented_out_code.py:6)
