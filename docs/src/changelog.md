@@ -16,6 +16,7 @@ If your currently installed *Quality-time* version is not the penultimate versio
 
 - Show the number of story points of linked issues in the issue popups and, if so configured via the settings, in the issue cards. The Jira field that contains the story points can be configured in the issue tracker tab. Closes [#14924](https://github.com/ICTU/quality-time/issues/14924).
 - Allow for measuring source up-to-dateness with SARIF JSON reports as source. Closes [#15114](https://github.com/ICTU/quality-time/issues/15114).
+- Allow for measuring source version with SARIF JSON reports as source. *Quality-time* reports the version of the analysis tool that produced the report. If the report contains results of multiple tools, use the new “tool name” parameter to select the tool. Closes [#15124](https://github.com/ICTU/quality-time/issues/15124).
 
 ## v5.64.0 - 2026-11-26
 

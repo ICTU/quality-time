@@ -618,6 +618,7 @@ have 2.9.3 and the version available is 3.9.1, then the metric will turn red.
             "owasp_zap",
             "quality_time",
             "robot_framework",
+            "sarif_json",
             "sonarqube",
         ],
         tags=[Tag.CI],
