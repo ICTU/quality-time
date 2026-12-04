@@ -37,7 +37,7 @@
         "@testing-library/user-event": "^14.6.13",
         "@vitejs/plugin-react": "^6.3.0",
         "@vitest/coverage-v8": "^5.0.0",
-        "eslint": "^10.15.0",
+        "eslint": "^10.16.0",
         "eslint-config-prettier": "^10.1.9",
         "eslint-plugin-jest": "^29.17.2",
         "eslint-plugin-prettier": "^5.5.7",
