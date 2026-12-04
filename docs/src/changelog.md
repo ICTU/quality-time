@@ -15,6 +15,7 @@ If your currently installed *Quality-time* version is not the penultimate versio
 ### Added
 
 - Show the number of story points of linked issues in the issue popups and, if so configured via the settings, in the issue cards. The Jira field that contains the story points can be configured in the issue tracker tab. Closes [#14924](https://github.com/ICTU/quality-time/issues/14924).
+- Allow for measuring source up-to-dateness with SARIF JSON reports as source. Closes [#15114](https://github.com/ICTU/quality-time/issues/15114).
 
 ## v5.64.0 - 2026-11-26
 
