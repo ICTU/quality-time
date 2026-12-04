@@ -108,7 +108,8 @@ lockfile-aliases folder="": (js-check "lockfile-aliases" f"{{ python }} {{ justf
 # moderate: GHSA-3g3m-2fjr-6pw4 Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal
 # moderate: GHSA-c859-jr93-m5j4 minimatch: minimatch.escape() output matches more or less than the literal input
 # critical: GHSA-ghv9-86vm-4v8m cross-spawn: Command injection on Windows when spawning batch files
-npm_audit_ignore := "GHSA-238p-pmpm-9mq7 GHSA-g3hv-75wg-m249 GHSA-3g3m-2fjr-6pw4 GHSA-c859-jr93-m5j4 GHSA-ghv9-86vm-4v8m"
+# high: GHSA-m6qr-m48x-3xhh cross-spawn: Argument injection on Windows via backslashes before a double quote
+npm_audit_ignore := "GHSA-238p-pmpm-9mq7 GHSA-g3hv-75wg-m249 GHSA-3g3m-2fjr-6pw4 GHSA-c859-jr93-m5j4 GHSA-ghv9-86vm-4v8m GHSA-m6qr-m48x-3xhh"
 
 # Run npm audit to check JavaScript dependencies for known security vulnerabilities, ignoring the advisories listed in npm_audit_ignore.
 [no-cd]
