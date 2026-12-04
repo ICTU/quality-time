@@ -18,6 +18,10 @@ If your currently installed *Quality-time* version is not the penultimate versio
 - Allow for measuring source up-to-dateness with SARIF JSON reports as source. Closes [#15114](https://github.com/ICTU/quality-time/issues/15114).
 - Allow for measuring source version with SARIF JSON reports as source. *Quality-time* reports the version of the analysis tool that produced the report. If the report contains results of multiple tools, use the new “tool name” parameter to select the tool. Closes [#15124](https://github.com/ICTU/quality-time/issues/15124).
 
+### Fixed
+
+- The SARIF collector would fail with a `KeyError: 'rules'` when a SARIF file contained a run without rules, as written by Grype when a scan has no findings. The SARIF collector now also accepts results that refer to rules not described in the SARIF file, results with hierarchical rule ids, results without level, and rules without descriptions. Fixes [#15123](https://github.com/ICTU/quality-time/issues/15123).
+
 ## v5.64.0 - 2026-11-26
 
 ### Added
