@@ -143,6 +143,7 @@ from .robot_framework_jenkins_plugin.source_up_to_dateness import RobotFramework
 from .robot_framework_jenkins_plugin.tests import RobotFrameworkJenkinsPluginTests
 from .sarif.security_warnings import SARIFJSONSecurityWarnings
 from .sarif.source_up_to_dateness import SARIFJSONSourceUpToDateness
+from .sarif.source_version import SARIFJSONSourceVersion
 from .sarif.violations import SARIFJSONViolations
 from .snyk.security_warnings import SnykSecurityWarnings
 from .sonarqube.commented_out_code import SonarQubeCommentedOutCode

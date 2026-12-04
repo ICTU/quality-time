@@ -465,7 +465,10 @@ class VersionCollector(SourceCollector):
 
     async def _parse_source_response_version(self, response: Response) -> Version:
         """Parse the version from the source response, applying the version number pattern if configured."""
-        version_string = await self._parse_source_response_version_string(response)
+        return self._parse_version_string(await self._parse_source_response_version_string(response))
+
+    def _parse_version_string(self, version_string: str) -> Version:
+        """Parse the version string, applying the version number pattern if configured."""
         try:
             return Version(version_string)
         except InvalidVersion:
