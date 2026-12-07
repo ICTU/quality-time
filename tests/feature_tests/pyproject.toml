@@ -70,7 +70,7 @@ overrides = [
         "behave",
         "behave.model",
         "behave.runner",
-    ], ignore_missing_imports = true }
+    ], ignore_missing_imports = true },
 ]
 
 [tool.ty]

@@ -12,7 +12,7 @@ classifiers = [
     "Programming Language :: Python :: 3.16",
 ]
 dependencies = [
-    "bottle==0.13.4",
+    "bottle==0.13.5",
     "packaging==26.4",
     "pydantic==2.14.4",
     "pymongo==4.20.2",
