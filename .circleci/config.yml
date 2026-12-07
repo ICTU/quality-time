@@ -12,7 +12,7 @@ jobs:
           username: $DOCKERHUB_USERNAME
           password: $DOCKERHUB_PASSWORD
     resource_class: large
-    parallelism: 14
+    parallelism: 15
     steps:
       - checkout
       - run: |
@@ -32,7 +32,8 @@ jobs:
             10) component=tools/just;;
             11) component=tools/release;;
             12) component=tools/third_party;;
-            13) component=.;;
+            13) component=tools/third_party/project_wide;;
+            14) component=.;;
           esac
           cd $component
           mkdir -p build
@@ -61,6 +62,8 @@ jobs:
           path: tools/release/build
       - store_artifacts:
           path: tools/third_party/build
+      - store_artifacts:
+          path: tools/third_party/project_wide/build
 
   application_tests:
     machine:
