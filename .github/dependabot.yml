@@ -20,6 +20,16 @@ updates:
     open-pull-requests-limit: 10
 
   - package-ecosystem: uv
+    directory: "/tools/third_party/project_wide"
+    allow:
+      - dependency-type: "direct"
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 10
+
+  - package-ecosystem: uv
     directory: "/components/collector"
     allow:
       - dependency-type: "direct"

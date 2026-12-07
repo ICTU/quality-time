@@ -187,6 +187,7 @@ def main() -> None:
         "tools/just",
         "tools/release",
         "tools/third_party",
+        "tools/third_party/project_wide",
     ]:
         run(("uv", "lock"), cwd=str(REPO_ROOT / python_project_folder), check=True)  # noqa: S607
     run(("git", "add", "**/uv.lock"), cwd=str(REPO_ROOT), check=True)  # noqa: S607

@@ -44,6 +44,9 @@ jobs:
           - folder: tools/third_party
             name: tools-third_party
             language: python
+          - folder: tools/third_party/project_wide
+            name: tools-third_party-project_wide
+            language: python
           - folder: tests/application_tests
             name: tests-application_tests
             language: python

@@ -1523,12 +1523,6 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 just = [{ name = "rust-just", specifier = "==1.59.0" }]
-project-wide = [
-    { name = "compose-lint", specifier = "==1.10.0" },
-    { name = "yamllint", specifier = "==1.38.0" },
-    { name = "zizmor", specifier = "==1.33.1" },
-]
-update-time = [{ name = "update-time", specifier = "==0.0.63" }]
 uv = [{ name = "uv", specifier = "==0.13.10" }]
 
 [[package]]
