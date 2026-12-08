@@ -278,14 +278,14 @@ wheels = [
 
 [[package]]
 name = "compose-lint"
-version = "1.9.0"
+version = "1.9.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pyyaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/6d/57/fdfd35572e77a2222b03c0c4d26fe9b659c36970261dbbda6c6381dd1943/compose_lint-1.9.0.tar.gz", hash = "sha256:c83edbf18887d78a2e5319ad0a8a151d4c7f8cf2d51d1b34af583581498ffd85", size = 6965267, upload-time = "2026-11-28T03:14:48.686Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/2b/89/460ab2a7b23f1f304f3fa203d4f35300c76e55dde4f507ba3cf69ac08424/compose_lint-1.9.1.tar.gz", hash = "sha256:ccdd21ae6a426ca971af6fd5cd9a3a29abcbcee4ba049e89ebc2120a86659108", size = 6988276, upload-time = "2026-11-30T12:48:31.927Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d9/77/4d0093a4e6e4313d84fda117e4de5ed7241b50535a29caef4dfe0e433402/compose_lint-1.9.0-py3-none-any.whl", hash = "sha256:65d5a49162e2922d6cb70e85f97a245b7f34835d2b1ff997971d4126486b8db8", size = 492531, upload-time = "2026-11-28T03:14:47.02Z" },
+    { url = "https://files.pythonhosted.org/packages/93/81/0640531c1ceb62d86a81bc22f9367a4f588bb032918517a361724e0bc464/compose_lint-1.9.1-py3-none-any.whl", hash = "sha256:9d225c1e158f13d3a16e2086ed96308cd2b4851b44cbe5af421b4cbef5750034", size = 497422, upload-time = "2026-11-30T12:48:29.718Z" },
 ]
 
 [[package]]
@@ -1255,7 +1255,7 @@ requires-dist = [
 [package.metadata.requires-dev]
 just = [{ name = "rust-just", specifier = "==1.59.0" }]
 project-wide = [
-    { name = "compose-lint", specifier = "==1.9.0" },
+    { name = "compose-lint", specifier = "==1.9.1" },
     { name = "yamllint", specifier = "==1.38.0" },
     { name = "zizmor", specifier = "==1.33.1" },
 ]
