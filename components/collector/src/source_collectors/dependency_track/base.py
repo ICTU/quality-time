@@ -6,7 +6,7 @@ from collections import defaultdict
 from itertools import batched
 from math import ceil
 from operator import itemgetter
-from typing import TYPE_CHECKING, Any, Literal
+from typing import TYPE_CHECKING, Any, Literal, TypedDict
 
 import ijson  # type: ignore[import-untyped]  # ijson has no type information
 
@@ -22,6 +22,13 @@ if TYPE_CHECKING:
     from collections.abc import AsyncIterator, Awaitable, Callable, Iterable
 
     from .json_types import DependencyTrackProject
+
+
+class RootComponentAttributes(TypedDict):
+    """The root component entity attributes: the names and landing URLs of the root components, in the same order."""
+
+    root_component: list[str]
+    root_component_landing_url: list[str]
 
 
 class DependencyTrackComponentGraph:
@@ -209,13 +216,13 @@ class DependencyTrackBase(TokenAuthenticationSourceCollector):
 class DependencyTrackLatestVersionStatusBase(DependencyTrackBase):
     """Base class for Dependency-Track collectors that can be filtered by latest version status."""
 
-    def _root_component_attributes(self, uuid: str, graph: DependencyTrackComponentGraph) -> dict[str, str]:
+    def _root_component_attributes(self, uuid: str, graph: DependencyTrackComponentGraph) -> RootComponentAttributes:
         """Return the root component entity attributes for the component with the specified UUID."""
         roots = graph.root_components(uuid)
-        attributes = {"root_component": ", ".join(roots.values())}
-        if len(roots) == 1:  # Entity attributes support at most one URL, so only link if there's exactly one root
-            attributes["root_component_landing_url"] = self._landing_url_of_component(next(iter(roots)))
-        return attributes
+        return {
+            "root_component": list(roots.values()),
+            "root_component_landing_url": [self._landing_url_of_component(root) for root in roots],
+        }
 
     def _include_entity(self, entity: Entity) -> bool:
         """Return whether to include the entity in the measurement."""

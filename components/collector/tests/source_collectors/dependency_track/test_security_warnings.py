@@ -51,8 +51,8 @@ class DependencyTrackSecurityWarningsTest(DependencyTrackTestCase):
         self,
         description: str = "description",
         severity: str = "Unassigned",
-        **attributes: str,
-    ) -> list[dict[str, str]]:
+        **attributes: object,
+    ) -> list[dict[str, object]]:
         """Create the expected entities."""
         return [
             {
@@ -66,7 +66,8 @@ class DependencyTrackSecurityWarningsTest(DependencyTrackTestCase):
                 "project": "project name",
                 "project_landing_url": f"{self.landing_url}/projects/project uuid",
                 "project_version": "1.4",
-                "root_component": "",
+                "root_component": [],
+                "root_component_landing_url": [],
                 "severity": severity,
                 "version": "1",
             }
@@ -208,11 +209,11 @@ class DependencyTrackSecurityWarningsTest(DependencyTrackTestCase):
         self.assert_measurement(
             measurement,
             value="1",
-            entities=self.entities(**self.root_component_attributes("parent", "parent-uuid")),
+            entities=self.entities(**self.root_component_attributes(("parent", "parent-uuid"))),
         )
 
     async def test_multiple_root_components(self):
-        """Test that all root components are reported, sorted by name, and without landing URL."""
+        """Test that all root components are reported, sorted by name, each with its own landing URL."""
         components = [
             self.component(name="root b", uuid="root-b-uuid", direct_dependencies=["component-uuid"]),
             self.component(name="root a", uuid="root-a-uuid", direct_dependencies=["component-uuid"]),
@@ -222,7 +223,9 @@ class DependencyTrackSecurityWarningsTest(DependencyTrackTestCase):
         self.assert_measurement(
             measurement,
             value="1",
-            entities=self.entities(**self.root_component_attributes("root a, root b")),
+            entities=self.entities(
+                **self.root_component_attributes(("root a", "root-a-uuid"), ("root b", "root-b-uuid"))
+            ),
         )
 
     async def test_root_component_on_another_page(self):
@@ -242,7 +245,7 @@ class DependencyTrackSecurityWarningsTest(DependencyTrackTestCase):
         self.assert_measurement(
             measurement,
             value="1",
-            entities=self.entities(**self.root_component_attributes("parent", "parent-uuid")),
+            entities=self.entities(**self.root_component_attributes(("parent", "parent-uuid"))),
         )
 
     async def test_vulnerable_component_without_dependency_graph(self):

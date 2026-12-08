@@ -25,7 +25,9 @@ class DependencyTrackDependenciesTest(DependencyTrackTestCase):
             dependency["repositoryMeta"] = {"latestVersion": latest_version}
         return [dependency]
 
-    def entity(self, name: str = "component name", uuid: str = "component-uuid", **attributes) -> dict[str, str]:
+    def entity(
+        self, name: str = "component name", uuid: str = "component-uuid", **attributes: object
+    ) -> dict[str, object]:
         """Create an expected entity for the component with the specified name and UUID."""
         return {
             "component": name,
@@ -36,11 +38,12 @@ class DependencyTrackDependenciesTest(DependencyTrackTestCase):
             "project": "project name",
             "project_landing_url": f"{self.landing_url}/projects/project uuid",
             "project_version": "1.4",
-            "root_component": "",
+            "root_component": [],
+            "root_component_landing_url": [],
             "version": "1.0",
         } | attributes
 
-    def entities(self, latest_version: str, latest_version_status: str) -> list[dict[str, str]]:
+    def entities(self, latest_version: str, latest_version_status: str) -> list[dict[str, object]]:
         """Create a list of expected entities."""
         return [self.entity(latest=latest_version, latest_version_status=latest_version_status)]
 
@@ -181,7 +184,7 @@ class DependencyTrackDependenciesTest(DependencyTrackTestCase):
             value="2",
             entities=[
                 self.entity(name="parent", uuid="parent-uuid"),
-                self.entity(**self.root_component_attributes("parent", "parent-uuid")),
+                self.entity(**self.root_component_attributes(("parent", "parent-uuid"))),
             ],
         )
 
@@ -201,14 +204,14 @@ class DependencyTrackDependenciesTest(DependencyTrackTestCase):
                 self.entity(
                     name="intermediate",
                     uuid="intermediate-uuid",
-                    **self.root_component_attributes("root", "root-uuid"),
+                    **self.root_component_attributes(("root", "root-uuid")),
                 ),
-                self.entity(**self.root_component_attributes("root", "root-uuid")),
+                self.entity(**self.root_component_attributes(("root", "root-uuid"))),
             ],
         )
 
     async def test_multiple_root_components(self):
-        """Test that all root components are reported, sorted by name, and without landing URL."""
+        """Test that all root components are reported, sorted by name, each with its own landing URL."""
         components = [
             self.component(name="root b", uuid="root-b-uuid", direct_dependencies=["component-uuid"]),
             self.component(name="root a", uuid="root-a-uuid", direct_dependencies=["component-uuid"]),
@@ -221,7 +224,7 @@ class DependencyTrackDependenciesTest(DependencyTrackTestCase):
             entities=[
                 self.entity(name="root b", uuid="root-b-uuid"),
                 self.entity(name="root a", uuid="root-a-uuid"),
-                self.entity(**self.root_component_attributes("root a, root b")),
+                self.entity(**self.root_component_attributes(("root a", "root-a-uuid"), ("root b", "root-b-uuid"))),
             ],
         )
 
@@ -238,8 +241,8 @@ class DependencyTrackDependenciesTest(DependencyTrackTestCase):
             value="3",
             entities=[
                 self.entity(name="root", uuid="root-uuid"),
-                self.entity(name="cycle", uuid="cycle-uuid", **self.root_component_attributes("root", "root-uuid")),
-                self.entity(**self.root_component_attributes("root", "root-uuid")),
+                self.entity(name="cycle", uuid="cycle-uuid", **self.root_component_attributes(("root", "root-uuid"))),
+                self.entity(**self.root_component_attributes(("root", "root-uuid"))),
             ],
         )
 
@@ -277,7 +280,7 @@ class DependencyTrackDependenciesTest(DependencyTrackTestCase):
             value="2",
             entities=[
                 self.entity(name="parent", uuid="parent-uuid"),
-                self.entity(**self.root_component_attributes("parent", "parent-uuid")),
+                self.entity(**self.root_component_attributes(("parent", "parent-uuid"))),
             ],
         )
 
@@ -306,7 +309,7 @@ class DependencyTrackDependenciesTest(DependencyTrackTestCase):
             value="3",
             entities=[
                 self.entity(name="parent", uuid="parent-uuid"),
-                self.entity(**self.root_component_attributes("parent", "parent-uuid")),
+                self.entity(**self.root_component_attributes(("parent", "parent-uuid"))),
                 self.entity(
                     name="other",
                     uuid="other-uuid",

@@ -50,10 +50,18 @@ class SourceMeasurement:
     def entities_to_store(self) -> JSONList:
         """Return the entities which should be stored, omitting ephemeral attributes."""
         return [
-            # only include the attributes of type Value, so native objects like datetime can be used as ephemeral attrs
-            {key: val for key, val in entity.items() if isinstance(val, Value)}
+            # Only include the attributes of type Value or list of strings, so native objects like datetime can be used
+            # as ephemeral attributes
+            {key: val for key, val in entity.items() if self.__is_storable(val)}
             for entity in self.get_entities()
         ]
+
+    @staticmethod
+    def __is_storable(value: object) -> bool:
+        """Return whether the entity attribute value should be stored."""
+        if isinstance(value, list):
+            return all(isinstance(item, str) for item in value)
+        return isinstance(value, Value)
 
     def as_dict(self) -> dict[str, Value | JSONList | ErrorMessage | URL | None]:
         """Return the source measurement as dict."""

@@ -138,6 +138,11 @@ sourceEntitiesHeaders.propTypes = {
     sortProps: object,
 }
 
+function entityAttributeText(value) {
+    // Entity attribute values can be lists of strings, see the data model
+    return Array.isArray(value) ? value.join(", ") : value
+}
+
 function sortedEntities(columnType, sortColumn, sortDirection, source) {
     let entities = Array.from(source.entities)
     if (sortColumn !== null) {
@@ -159,7 +164,7 @@ function sortedEntities(columnType, sortColumn, sortDirection, source) {
                 date: (entity) => Date.parse(entity[sortColumn]),
                 datetime: (entity) => Date.parse(entity[sortColumn]),
                 minutes: (entity) => Number.parseInt(entity[sortColumn], 10),
-                text: (entity) => entity[sortColumn],
+                text: (entity) => entityAttributeText(entity[sortColumn]),
             }[columnType]
         }
         entities.sort((a, b) => (parse(a) < parse(b) ? -1 : 1))
@@ -192,7 +197,7 @@ const DEFAULT_ROWS_PER_PAGE_OPTION = 1 // Take the second option as default numb
 
 function entityMatchesFilter(entity, entityAttributes, userData, filter) {
     const fields = [SOURCE_ENTITY_STATUS_NAME[userData.status], userData.rationale]
-    fields.push(...entityAttributes.map((entityAttribute) => entity[entityAttribute.key]))
+    fields.push(...entityAttributes.map((entityAttribute) => entityAttributeText(entity[entityAttribute.key])))
     return fields.join(" ").toLowerCase().includes(filter.toLowerCase())
 }
 

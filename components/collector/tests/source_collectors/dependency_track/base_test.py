@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
     from model.measurement import MetricMeasurement
+    from source_collectors.dependency_track.base import RootComponentAttributes
 
 
 class StreamReaderStub:
@@ -95,12 +96,12 @@ class DependencyTrackTestCase(SourceCollectorTestCase):
             component["directDependencies"] = json.dumps([{"uuid": child} for child in direct_dependencies])
         return component
 
-    def root_component_attributes(self, name: str, uuid: str = "") -> dict[str, str]:
-        """Create the expected root component entity attributes. Pass the UUID if a landing URL is expected."""
-        attributes = {"root_component": name}
-        if uuid:
-            attributes["root_component_landing_url"] = f"{self.landing_url}/components/{uuid}"
-        return attributes
+    def root_component_attributes(self, *roots: tuple[str, str]) -> RootComponentAttributes:
+        """Create the expected root component entity attributes, given the names and UUIDs of the root components."""
+        return {
+            "root_component": [name for name, _uuid in roots],
+            "root_component_landing_url": [f"{self.landing_url}/components/{uuid}" for _name, uuid in roots],
+        }
 
     def assert_no_projects_found(self, measurement: MetricMeasurement) -> None:
         """Assert that no projects have been found."""

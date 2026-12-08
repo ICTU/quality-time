@@ -38,7 +38,8 @@ export function SourceEntity({
     let statusClassName = "unknown_status"
     for (let entityAttribute of entityAttributes) {
         let cellContents = entity[entityAttribute.key]
-        if (entityAttribute.color?.[cellContents]) {
+        // Color is only supported for attributes that are single-valued.
+        if (!Array.isArray(cellContents) && entityAttribute.color?.[cellContents]) {
             statusClassName = entityAttribute.color[cellContents] + "_status"
             break
         }

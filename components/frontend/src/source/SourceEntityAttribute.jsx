@@ -1,4 +1,5 @@
 import { string } from "prop-types"
+import { Fragment } from "react"
 
 import { StatusIcon } from "../measurement/StatusIcon"
 import { childrenPropType, entityAttributePropType, entityPropType } from "../sharedPropTypes"
@@ -39,34 +40,55 @@ BreakWord.propTypes = {
     children: childrenPropType,
 }
 
-export function SourceEntityAttribute({ entity, entityAttribute }) {
-    let cellContents = entity[entityAttribute.key] ?? ""
+function formatValue(value, type) {
     // See the data model (components/shared_code/src/shared_data_model/meta/entity.py) for possible entity attribute
     // types. Note that if entity attribute types are removed old types need to be supported to allow for time travel.
-    const type = entityAttribute.type ?? ""
-    if (cellContents) {
+    let formattedValue = value
+    if (value) {
         if (type.includes("integer")) {
-            cellContents = formatMetricValue("count", cellContents)
+            formattedValue = formatMetricValue("count", value)
         }
         if (type.includes("percentage")) {
-            cellContents = cellContents + "%"
+            formattedValue = formattedValue + "%"
         }
         if (type.includes("date")) {
-            cellContents = <DateAttribute cellContents={cellContents} type={type} />
+            formattedValue = <DateAttribute cellContents={value} type={type} />
         }
         if (type === "float") {
-            const number = Math.round(10 * Number(cellContents)) / 10
-            cellContents = number.toLocaleString(undefined, { useGrouping: true })
+            const number = Math.round(10 * Number(value)) / 10
+            formattedValue = number.toLocaleString(undefined, { useGrouping: true })
         }
         if (type === "status") {
-            cellContents = <StatusIcon status={cellContents} />
+            formattedValue = <StatusIcon status={value} />
         }
     }
     if (type === "boolean") {
-        cellContents = formatBoolean(cellContents)
+        formattedValue = formatBoolean(value)
     }
-    if (entity[entityAttribute.url]) {
-        cellContents = <HyperLink url={entity[entityAttribute.url]}>{cellContents}</HyperLink>
+    return formattedValue
+}
+
+function formatAndLinkValue(value, url, type) {
+    const formattedValue = formatValue(value, type)
+    return url ? <HyperLink url={url}>{formattedValue}</HyperLink> : formattedValue
+}
+
+export function SourceEntityAttribute({ entity, entityAttribute }) {
+    // Entity attribute values and URLs are strings, or lists of strings of equal length. See the data model.
+    const value = entity[entityAttribute.key] ?? ""
+    const url = entity[entityAttribute.url]
+    const type = entityAttribute.type ?? ""
+    let cellContents
+    if (Array.isArray(value)) {
+        const urls = Array.isArray(url) ? url : []
+        cellContents = value.map((item, index) => (
+            <Fragment key={urls[index] || item}>
+                {index > 0 && ", "}
+                {formatAndLinkValue(item, urls[index], type)}
+            </Fragment>
+        ))
+    } else {
+        cellContents = formatAndLinkValue(value, url, type)
     }
     return entityAttribute.pre ? <PreWrapped>{cellContents}</PreWrapped> : <BreakWord>{cellContents}</BreakWord>
 }

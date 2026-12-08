@@ -350,9 +350,11 @@ class EntityAttribute(NamedModel):
 
 Each entity contains the name (both singular and plural) of the entities and a list of `attributes`.
 
-The attributes are shown as columns in the front end. Each attribute/column consists of a `name` (via `NamedModel`), which is used as column header, and a `key`, used to get the data from the database.
+The attributes are shown as columns in the frontend. Each attribute/column consists of a `name` (via `NamedModel`), which is used as column header, and a `key`, used to get the data from the database.
 
 An attribute/column can have a key `url` to specify which field contains the URL to be used in the column. In theory, each column can link to a different URL this way.
+
+Attribute values are usually strings. Text attributes can also have a list of strings as value, for example when a component is included through more than one dependency. The frontend shows list values comma-separated. If the attribute has a `url`, the field with the URL should then contain a list of URLs of the same length, with the URL at index *i* belonging to the value at index *i*. Values with an empty URL are shown without link.
 
 To specify the data type of the attribute/column, use the `type` field. If no type is specified, `string` is assumed and no special formatting is applied. Other types supported at the moment are `date`, `datetime`, `float`, `integer`, and `status`. When using `date` or `datetime`, the column should be an ISO-formatted date or date-time string and `Date.toLocaleDateString()` or `Date.toLocaleString()` is used to format the date or date-time.
 
@@ -360,7 +362,7 @@ Values can be mapped to colors using the optional `color` field with a column-va
 
 Users can mark entities as false positive to ignore them. By default, _Quality-time_ subtracts one from the metric value for each ignored entity. However, this would be incorrect if an entity represents a value greater than one, for example when the metric is the amount of ready user story points and each entity is a user story. In that case _Quality-time_ can use an attribute of the entity to subtract from the value. The entity field `measured_attribute` determines which attribute to use.
 
-In most cases, the measured attribute is one of the attributes. In other cases, the measured attribute may depend on the parameters selected by the user. For example, when measuring 'tests' using Azure DevOps as source, the test results (failed/passed/etc.) selected by the user influence how many tests _Quality-time_ has to subtract from the total if the user decides to ignore a test run. To accommodate this, it is possible to add an attribute that is not shown by the front end, but is used as measured attribute, by marking the attribute as not visible.
+In most cases, the measured attribute is one of the attributes. In other cases, the measured attribute may depend on the parameters selected by the user. For example, when measuring 'tests' using Azure DevOps as source, the test results (failed/passed/etc.) selected by the user influence how many tests _Quality-time_ has to subtract from the total if the user decides to ignore a test run. To accommodate this, it is possible to add an attribute that is not shown by the frontend, but is used as measured attribute, by marking the attribute as not visible.
 
 Of course, the collector needs to compute the extra attribute and add it to the measurement entities.
 

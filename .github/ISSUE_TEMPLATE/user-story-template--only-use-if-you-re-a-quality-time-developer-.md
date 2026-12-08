@@ -32,7 +32,7 @@ As a `role` I want to `action` so that `goal`
 
 ## Components
 
-### Front-end
+### Frontend
 
 - [ ] Add `user interface element`
 - [ ] Update `user interface element`

@@ -45,7 +45,10 @@ class EntityAttribute(NamedModel):
 
     key: str | None = None
     help: str | None = None
-    url: str | None = None  # Which key to use to get the URL for this attribute
+    # Which key to use to get the URL for this attribute. The attribute value and the URL are usually strings, but can
+    # also both be lists of strings of equal length, with the URL at index i belonging to the value at index i. The UI
+    # shows list values comma-separated, each linking to its own URL, if not empty. Only use lists for text attributes.
+    url: str | None = None
     color: dict[str, Color] | None = None
     type: EntityAttributeType | None = None
     alignment: EntityAttributeAlignment | None = None  # If not given, the alignment is based on the attribute type

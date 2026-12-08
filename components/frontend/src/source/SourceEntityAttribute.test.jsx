@@ -84,3 +84,34 @@ it("renders a boolean that is false", async () => {
     renderSourceEntityAttribute({ boolean: "false" }, { key: "boolean", type: "boolean" })
     expectNoText(/✅/)
 })
+
+it("renders a list of values with a url per value", async () => {
+    const { container } = renderSourceEntityAttribute(
+        { names: ["foo", "bar"], urls: ["https://foo", "https://bar"] },
+        { key: "names", url: "urls" },
+    )
+    expect(screen.getByRole("link", { name: "foo" }).href).toBe("https://foo/")
+    expect(screen.getByRole("link", { name: "bar" }).href).toBe("https://bar/")
+    expect(container).toHaveTextContent(/^foo, bar$/)
+})
+
+it("renders a list of values without urls", async () => {
+    renderSourceEntityAttribute({ names: ["foo", "bar"] }, { key: "names", url: "urls" })
+    expectText("foo, bar")
+    expect(screen.queryAllByRole("link")).toHaveLength(0)
+})
+
+it("renders a list of values with an empty url", async () => {
+    const { container } = renderSourceEntityAttribute(
+        { names: ["foo", "bar"], urls: ["", "https://bar"] },
+        { key: "names", url: "urls" },
+    )
+    expect(container).toHaveTextContent(/^foo, bar$/)
+    expect(screen.getAllByRole("link")).toHaveLength(1)
+    expect(screen.getByRole("link", { name: "bar" }).href).toBe("https://bar/")
+})
+
+it("renders an empty list", async () => {
+    const { container } = renderSourceEntityAttribute({ names: [], urls: [] }, { key: "names", url: "urls" })
+    expect(container).toHaveTextContent(/^$/)
+})
