@@ -12,7 +12,7 @@ classifiers = [
 
 [dependency-groups]
 dev = [
-    "bump-my-version==1.8.4",
+    "bump-my-version==1.8.7",
     "gitpython==3.2.1",
     "python-dateutil==4.0.0",
     "tools",
