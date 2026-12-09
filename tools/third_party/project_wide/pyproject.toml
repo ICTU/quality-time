@@ -12,7 +12,7 @@ classifiers = [
 # Tools that are run on the repository as a whole, instead of per component. They are in a project of their own that no
 # other project depends on, so that bumping them only changes this project's lock file.
 dependencies = [
-    "compose-lint==1.10.0",
+    "compose-lint==1.11.0",
     "update-time==0.0.63",
     "yamllint==1.38.0",
     "zizmor==1.33.1",       # Static analysis tool for GitHub Actions

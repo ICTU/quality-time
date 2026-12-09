@@ -46,32 +46,21 @@ command-line flags instead.
 
 ### Library upgrades
 
-The `Dockerfile` upgrades packages that cannot be removed because something installed needs them, ahead of the base
-image. Each is pinned to a `package=min-version` guard that fails the build once the base image ships that version or
-stops shipping the package, so the upgrade cannot outlive its purpose; when all guards fire, drop the guard, the
-`apt-get install --only-upgrade` step, and the `apt-get update` that feeds it. The `hadolint ignore=DL3008` is needed
-because `--only-upgrade` pulls the latest patch rather than a pinned version.
+The `Dockerfile` currently upgrades no packages; the base image ships all the security fixes that need an upgrade
+rather than a removal. Upgrades have been added and dropped twice:
 
-As of the `mongo:9.0.8` base image:
+- Until the `mongo:8.3.9` base image, the `Dockerfile` upgraded twenty-three packages that could not be removed because
+  something installed needs them.
+- Until the `mongo:9.0.8` base image was rebuilt with the fixes, it upgraded glibc (`libc6`, `libc-bin`, and
+  `libc-gconv-modules-extra`, for [CVE-2026-8674](https://www.cve.org/CVERecord?id=CVE-2026-8674) and five other
+  CVEs), Kerberos (`libgssapi-krb5-2`, `libk5crypto3`, `libkrb5-3`, and `libkrb5support0`, for nineteen CVEs fixed in
+  `krb5` 1.22.1-2ubuntu4.3), and `perl-base` (for [CVE-2026-82560](https://www.cve.org/CVERecord?id=CVE-2026-82560)).
+  `perl-base` cannot be purged instead: `debconf` and `adduser`, which the maintainer scripts of the purges above run,
+  are Perl scripts.
 
-- **`libc6`, `libc-bin`, and `libc-gconv-modules-extra`** (glibc), for
-  [CVE-2026-8674](https://www.cve.org/CVERecord?id=CVE-2026-8674),
-  [CVE-2026-18374](https://www.cve.org/CVERecord?id=CVE-2026-18374),
-  [CVE-2026-84243](https://www.cve.org/CVERecord?id=CVE-2026-84243),
-  [CVE-2026-86805](https://www.cve.org/CVERecord?id=CVE-2026-86805),
-  [CVE-2026-95818](https://www.cve.org/CVERecord?id=CVE-2026-95818), and
-  [CVE-2026-97399](https://www.cve.org/CVERecord?id=CVE-2026-97399). Everything links glibc.
-- **`libgssapi-krb5-2`, `libk5crypto3`, `libkrb5-3`, and `libkrb5support0`** (Kerberos), for nineteen CVEs fixed in
-  `krb5` 1.22.1-2ubuntu4.3, among them [CVE-2026-71199](https://www.cve.org/CVERecord?id=CVE-2026-71199) and
-  [CVE-2026-71200](https://www.cve.org/CVERecord?id=CVE-2026-71200). `mongod` links these libraries directly.
-- **`perl-base`**, for [CVE-2026-82560](https://www.cve.org/CVERecord?id=CVE-2026-82560). Purging it is not an option:
-  `debconf` and `adduser`, which the maintainer scripts of the purges and upgrades above run, are Perl scripts.
-
-Upgrades were dropped once before. The `Dockerfile` used to upgrade twenty-three packages that could not be removed because
-something installed needs them, each pinned to a `package=min-version` guard that failed the build once the base image
-caught up. As of the `mongo:8.3.9` base image all twenty-three guards fired at once, so the guard, the
-`apt-get install --only-upgrade` step, and the `apt-get update` that fed it were dropped. Two things learned there are
-worth keeping:
+Both times, each upgrade was pinned to a `package=min-version` guard that failed the build once the base image caught
+up, and all guards fired at once, so the guard, the `apt-get install --only-upgrade` step, and the `apt-get update`
+that fed it were dropped. Things learned along the way that are worth keeping:
 
 - Trivy matches on the *source* version, so one Ubuntu notice yields a finding per binary package, and it reports a
   package whose source is vulnerable even when the vulnerable binary is not installed. `gpgv` ships only
@@ -84,8 +73,7 @@ worth keeping:
 
 **When a scan reports a new vulnerability.** Prefer bumping the base image; the `mongo` image usually picks up Ubuntu
 security fixes within days. Purge the package if nothing installed depends on it (see *Removals*). Only if neither
-works, add a `package=min-version` guard to the upgrade step (see *Library upgrades*), or reintroduce the step if it
-has been dropped: `apt-get --option Acquire::Retries=3 update` followed by
+works, reintroduce the upgrade step: `apt-get --option Acquire::Retries=3 update` followed by
 `apt-get --option Acquire::Retries=3 install --only-upgrade --yes --no-install-recommends <package>`, a
 `hadolint ignore=DL3008` because `--only-upgrade` pulls the latest patch rather than a pinned version, and a guard that
 fails the build once the base image makes the upgrade redundant. The retries matter because the base image configures
