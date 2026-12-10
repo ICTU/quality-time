@@ -156,6 +156,7 @@ SARIFJSONSecurityWarnings  # unused class (src/source_collectors/sarif/security_
 SARIFJSONSourceUpToDateness  # unused class (src/source_collectors/sarif/source_up_to_dateness.py:16)
 SARIFJSONSourceVersion  # unused class (src/source_collectors/sarif/source_version.py:17)
 SARIFJSONViolations  # unused class (src/source_collectors/sarif/violations.py:6)
+SigridDuplicationRating  # unused class (src/source_collectors/sigrid/duplication_rating.py:39)
 SnykSecurityWarnings  # unused class (src/source_collectors/snyk/security_warnings.py:15)
 SonarQubeCommentedOutCode  # unused class (src/source_collectors/sonarqube/commented_out_code.py:6)
 SonarQubeComplexUnits  # unused class (src/source_collectors/sonarqube/complex_units.py:6)

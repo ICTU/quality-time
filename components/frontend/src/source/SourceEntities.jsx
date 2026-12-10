@@ -35,7 +35,7 @@ import {
     sourcePropType,
     stringsPropType,
 } from "../sharedPropTypes"
-import { capitalize, getMetricUnit, getSourceTypeName } from "../utils"
+import { capitalize, getMetricScale, getMetricUnit, getSourceTypeName } from "../utils"
 import { IgnoreIcon, ShowIcon } from "../widgets/icons"
 import { LoadingPlaceHolder } from "../widgets/Placeholder"
 import { SortableTableHeaderCell } from "../widgets/TableHeaderCell"
@@ -280,10 +280,19 @@ export function SourceEntities({ loading, measurements, metric, metricUuid, relo
     const metricEntities = dataModel.sources[source.type]?.entities?.[metric.type]
 
     if (!metricEntities) {
+        const sourceTypeName = getSourceTypeName(source, dataModel)
+        if (getMetricScale(metric, dataModel) === "rating") {
+            // A rating is a single value and not a count of things, so there is nothing to show details of
+            return (
+                <InfoMessage title="No measurement details">
+                    {`${sourceTypeName} reports a rating as a single value, so there are no measurement details to show.`}
+                </InfoMessage>
+            )
+        }
         const unit = getMetricUnit(metric, dataModel) || "entities"
         return (
             <InfoMessage title="Measurement details not supported">
-                {`Showing individual ${unit} is not supported when using ${getSourceTypeName(source, dataModel)} as source.`}
+                {`Showing individual ${unit} is not supported when using ${sourceTypeName} as source.`}
             </InfoMessage>
         )
     }

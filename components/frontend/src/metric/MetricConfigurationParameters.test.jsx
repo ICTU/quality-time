@@ -19,11 +19,12 @@ const dataModel = {
     scales: {
         count: { name: "Count" },
         percentage: { name: "Percentage" },
+        rating: { name: "Rating" },
         version_number: { name: "Version number" },
     },
     subjects: {
         subject_type: {
-            metrics: ["violations", "source_version"],
+            metrics: ["violations", "source_version", "duplication_rating"],
         },
     },
     metrics: {
@@ -39,6 +40,12 @@ const dataModel = {
             name: "Source version",
             default_scale: "version_number",
             scales: ["version_number"],
+        },
+        duplication_rating: {
+            direction: ">",
+            name: "Duplication rating",
+            default_scale: "rating",
+            scales: ["rating"],
         },
     },
 }
@@ -153,6 +160,35 @@ it("skips the metric unit fields for metrics with the version number scale", asy
         </DataModelContext>,
     )
     expectNoText(/Metric unit/)
+})
+
+function renderRatingMetricParameters() {
+    return render(
+        <PermissionsContext value={[EDIT_REPORT_PERMISSION]}>
+            <DataModelContext value={dataModel}>
+                <MetricConfigurationParameters
+                    report={{ subjects: {} }}
+                    subject={{ type: "subject_type", metrics: {} }}
+                    metric={{ type: "duplication_rating" }}
+                    metricUuid="metric_uuid"
+                    reload={vi.fn()}
+                />
+            </DataModelContext>
+        </PermissionsContext>,
+    )
+}
+
+it("sets the metric unit for metrics with the rating scale", async () => {
+    renderRatingMetricParameters()
+    await typeInField(/Metric unit plural/, "points")
+    expectMetricAttributePost("unit", "points")
+})
+
+it("changes the direction of metrics with the rating scale", async () => {
+    renderRatingMetricParameters()
+    mouseDownLabeledElement(/direction/)
+    clickText(/A lower rating is better/)
+    expectMetricAttributePost("direction", "<")
 })
 
 it("turns off evaluation of targets", async () => {

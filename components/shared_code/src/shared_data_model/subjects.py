@@ -96,6 +96,7 @@ SUBJECTS = {
                     "complex_units",
                     "dependencies",
                     "duplicated_lines",
+                    "duplication_rating",
                     "issues",
                     "loc",
                     "long_units",

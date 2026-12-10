@@ -22,6 +22,11 @@ SCALES = {
         description="Percentage of objects (for example, percentage of lines of code not covered by tests, "
         "percentage of violations that are major, percentage of complex units).",
     ),
+    "rating": Scale(
+        name="Rating",
+        description="Star ratings of sources (for example, the Sigrid duplication rating of a system, which is "
+        "a number of stars between 0.5 and 5.5).",
+    ),
     "version_number": Scale(
         name="Version number",
         description="Version numbers of sources (for example, GitLab 10.2, SonarQube 7.4.1, Quality-time 3.27.1rc-1).",

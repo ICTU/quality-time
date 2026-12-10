@@ -145,6 +145,25 @@ class PercentageScaleMeasurement(ScaleMeasurement):
         return better_or_equal(float(value1 or 0), float(value2 or 0))
 
 
+class RatingScaleMeasurement(ScaleMeasurement):
+    """Measurement with a rating scale.
+
+    Ratings, such as the Sigrid star ratings, are decimal numbers, so unlike the count and percentage scales, the
+    values are parsed as floats. Ratings are not counts of entities, so entities to ignore are not subtracted.
+    """
+
+    def _calculate_value(self) -> str:
+        """Override to calculate the rating."""
+        values = [float(str(source.value())) for source in self._measurement.sources()]
+        add = self._metric.addition()
+        return str(add(values))
+
+    def _better_or_equal(self, value1: str | None, value2: str | None) -> bool:
+        """Override to convert the values to floats before comparing."""
+        better_or_equal = {">": float.__ge__, "<": float.__le__}[self["direction"]]
+        return better_or_equal(float(value1 or 0), float(value2 or 0))
+
+
 class VersionNumberScaleMeasurement(ScaleMeasurement):
     """Measurement with a version number scale."""
 
@@ -176,6 +195,7 @@ class Measurement(dict):
     SCALE_CLASSES: ClassVar[dict[str, type[ScaleMeasurement]]] = {
         "count": CountScaleMeasurement,
         "percentage": PercentageScaleMeasurement,
+        "rating": RatingScaleMeasurement,
         "version_number": VersionNumberScaleMeasurement,
     }
 
