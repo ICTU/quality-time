@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, cast
 from dateutil.tz import tzutc
 from packaging.version import Version
 
-from shared.model.measurement import Measurement, VersionNumberScaleMeasurement
+from shared.model.measurement import Measurement, RatingScaleMeasurement, VersionNumberScaleMeasurement
 from shared.model.metric import Metric
 from shared.model.source import Source
 
@@ -119,6 +119,72 @@ class CountScaleMeasurementTest(MeasurementTestCase):
         self.assertEqual("3", count_scale["value"])
         self.assertEqual("3", measurement.value())
         self.assertEqual("debt_target_met", count_scale.status())
+
+
+class RatingScaleMeasurementTest(MeasurementTestCase):
+    """Tests for the rating scale."""
+
+    def rating_measurement(self, *values: str) -> RatingScaleMeasurement:
+        """Create a rating scale measurement fixture with one source per value."""
+        sources = {
+            SOURCE_ID: cast("Source", {"type": "sigrid"}),
+            SOURCE_ID2: cast("Source", {"type": "sigrid"}),
+        }
+        metric = self.metric(metric_type="duplication_rating", sources=sources)
+        measurement = Measurement(metric, sources=[{"source_uuid": SOURCE_ID, "value": value} for value in values])
+        return cast(RatingScaleMeasurement, measurement.scale_measurement("rating"))
+
+    def test_calculate_value(self):
+        """Test that the rating is parsed as a decimal number, unlike the values of the count scale."""
+        self.assertEqual("4.6", self.rating_measurement("4.6")._calculate_value())  # noqa: SLF001
+
+    def test_calculate_value_with_multiple_sources(self):
+        """Test that the worst rating is reported when the metric has multiple sources."""
+        self.assertEqual("3.4", self.rating_measurement("4.6", "3.4")._calculate_value())  # noqa: SLF001
+
+    def test_better_or_equal_when_more_is_better(self):
+        """Test that ratings are compared as decimal numbers, so that 4.9 is better than 4.61."""
+        rating = self.rating_measurement("4.9")
+        rating["direction"] = ">"
+        self.assertTrue(rating._better_or_equal("4.9", "4.61"))  # noqa: SLF001
+        self.assertFalse(rating._better_or_equal("4.61", "4.9"))  # noqa: SLF001
+
+    def test_better_or_equal_when_fewer_is_better(self):
+        """Test value comparison when fewer is better."""
+        rating = self.rating_measurement("1.5")
+        rating["direction"] = "<"
+        self.assertTrue(rating._better_or_equal("1.5", "2.5"))  # noqa: SLF001
+
+    def test_better_or_equal_without_values(self):
+        """Test that missing values are treated as zero."""
+        rating = self.rating_measurement("1.5")
+        rating["direction"] = ">"
+        self.assertTrue(rating._better_or_equal(None, None))  # noqa: SLF001
+
+    def rating_status(self, value: str) -> Measurement:
+        """Create a measurement fixture for a metric with the rating scale."""
+        metric = self.metric(
+            metric_type="duplication_rating",
+            sources={SOURCE_ID: cast("Source", {"type": "sigrid"})},
+            target="4",
+            near_target="3",
+        )
+        source = {"source_uuid": SOURCE_ID, "value": value, "parse_error": None, "connection_error": None}
+        return self.measurement(metric, sources=[source])
+
+    def test_status_target_met(self):
+        """Test that a rating better than the target meets the target."""
+        measurement = self.rating_status("4.6")
+        self.assertEqual("4.6", measurement["rating"]["value"])
+        self.assertEqual("target_met", measurement["rating"]["status"])
+
+    def test_status_near_target_met(self):
+        """Test that a rating between the near target and the target almost meets the target."""
+        self.assertEqual("near_target_met", self.rating_status("3.5")["rating"]["status"])
+
+    def test_status_target_not_met(self):
+        """Test that a rating below the near target does not meet the target."""
+        self.assertEqual("target_not_met", self.rating_status("2.5")["rating"]["status"])
 
 
 class VersionNumberScaleMeasurementTest(MeasurementTestCase):

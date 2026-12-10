@@ -13,12 +13,14 @@ export function TextField({
     id,
     label,
     max,
+    min,
     multiline,
     onChange,
     placeholder,
     required,
     select,
     startAdornment,
+    step,
     type,
     value,
 }) {
@@ -44,7 +46,8 @@ export function TextField({
             return false
         }
         if (type === "number" && textValue) {
-            return /^\d+$/.test(textValue)
+            // Only accept decimals if the step allows them, for example when entering a rating such as 3.5 stars
+            return Number.isInteger(step ?? 1) ? /^\d+$/.test(textValue) : /^\d+(\.\d+)?$/.test(textValue)
         }
         return true
     }
@@ -84,7 +87,8 @@ export function TextField({
                     endAdornment: endInputAdornment,
                     inputProps: {
                         max: max,
-                        min: 0,
+                        min: min ?? 0,
+                        step: step,
                     },
                     startAdornment: startInputAdornment,
                 },
@@ -104,12 +108,14 @@ TextField.propTypes = {
     id: string,
     label: oneOfType([element, string]),
     max: number,
+    min: number,
     multiline: bool,
     onChange: func,
     placeholder: string,
     required: bool,
     select: bool,
     startAdornment: oneOfType([element, string]),
+    step: number,
     type: string,
     value: oneOfType([bool, string]),
 }
