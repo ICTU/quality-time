@@ -25,6 +25,7 @@ If your currently installed *Quality-time* version is not the penultimate versio
 ### Fixed
 
 - The SARIF collector would fail with a `KeyError: 'rules'` when a SARIF file contained a run without rules, as written by Grype when a scan has no findings. The SARIF collector now also accepts results that refer to rules not described in the SARIF file, results with hierarchical rule ids, results without level, and rules without descriptions. Fixes [#15123](https://github.com/ICTU/quality-time/issues/15123).
+- Resizing the metric comment field by dragging its resize handle would expand the metric row when the mouse button was released inside the comment column. Fixes [#15153](https://github.com/ICTU/quality-time/issues/15153).
 
 ## v5.64.0 - 2026-11-26
 
