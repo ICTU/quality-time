@@ -38,6 +38,8 @@ CoberturaUncoveredBranches  # unused class (src/source_collectors/cobertura/unco
 CoberturaUncoveredLines  # unused class (src/source_collectors/cobertura/uncovered_lines.py:6)
 ComposerDependencies  # unused class (src/source_collectors/composer/dependencies.py:10)
 DependencyTrackDependencies  # unused class (src/source_collectors/dependency_track/dependencies.py:15)
+root_component  # unused variable (src/source_collectors/dependency_track/base.py:30)
+root_component_landing_url  # unused variable (src/source_collectors/dependency_track/base.py:31)
 lastOccurrence  # unused variable (src/source_collectors/dependency_track/json_types.py:10)
 lastBomImport  # unused variable (src/source_collectors/dependency_track/json_types.py:18)
 isLatest  # unused variable (src/source_collectors/dependency_track/json_types.py:21)

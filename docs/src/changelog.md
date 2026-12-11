@@ -18,6 +18,10 @@ If your currently installed *Quality-time* version is not the penultimate versio
 - Allow for measuring source up-to-dateness with SARIF JSON reports as source. Closes [#15114](https://github.com/ICTU/quality-time/issues/15114).
 - Allow for measuring source version with SARIF JSON reports as source. *Quality-time* reports the version of the analysis tool that produced the report. If the report contains results of multiple tools, use the new “tool name” parameter to select the tool. Closes [#15124](https://github.com/ICTU/quality-time/issues/15124).
 
+### Changed
+
+- When a component in the Dependency-Track 'security warnings' or 'dependencies' measurement details is included through more than one root component, link each root component to the component in Dependency-Track. Closes [#14703](https://github.com/ICTU/quality-time/issues/14703).
+
 ### Fixed
 
 - The SARIF collector would fail with a `KeyError: 'rules'` when a SARIF file contained a run without rules, as written by Grype when a scan has no findings. The SARIF collector now also accepts results that refer to rules not described in the SARIF file, results with hierarchical rule ids, results without level, and rules without descriptions. Fixes [#15123](https://github.com/ICTU/quality-time/issues/15123).
@@ -2355,7 +2359,7 @@ Background information: *Quality-time* uses MongoDB as database component. A Mon
 - SonarQube doesn't consider security hotspots to be violations anymore since version 8.2. Therefore, when using SonarQube as source for the 'violations' or the 'suppressed violations' metric, you can no longer select security hotspots as a violation type to be included or excluded. If you have a 'violations' or 'suppressed violations' metric that was configured to measure only the number of security hotspots you will need to remove it, as it will now measure all violation types. To count security hotspots, use the 'security warnings' metric with SonarQube as source instead, and configure it to only count security hotspots. Fixes [#1381](https://github.com/ICTU/quality-time/issues/1381).
 - When measuring 'tests' with Azure DevOps, only the latest build of all matching test runs was reported instead of the latest build of each matching test run. Fixes [#1382](https://github.com/ICTU/quality-time/issues/1382).
 - Jenkins jobs with slashes in their names couldn't be marked as false positive or won't fix. Fixes [#1390](https://github.com/ICTU/quality-time/issues/1390).
-- Typing an invalid date in the report date picker would crash the front end. Fixes [#1394](https://github.com/ICTU/quality-time/issues/1394).
+- Typing an invalid date in the report date picker would crash the frontend. Fixes [#1394](https://github.com/ICTU/quality-time/issues/1394).
 
 ### Added
 
@@ -2656,7 +2660,7 @@ Background information: *Quality-time* uses MongoDB as database component. A Mon
 
 ### Fixed
 
-- The front end was still using one version 1 API. Fixes [#947](https://github.com/ICTU/quality-time/issues/947).
+- The frontend was still using one version 1 API. Fixes [#947](https://github.com/ICTU/quality-time/issues/947).
 - Retrieving the change log would fail if not all recent changes had a change log entry. Fixes [#949](https://github.com/ICTU/quality-time/issues/949).
 - After changing a value in the UI, *Quality-time* would briefly show the old value while it was updating the database. Fixes [#954](https://github.com/ICTU/quality-time/issues/954).
 - Documentation API was not reachable. Fixes [#966](https://github.com/ICTU/quality-time/issues/966).

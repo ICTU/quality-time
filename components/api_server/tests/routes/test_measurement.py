@@ -154,6 +154,13 @@ class SetEntityAttributeTest(DatabaseTestCase):
         description = "John Doe changed the status_end_date of 'entity title/foo/None' from '' to '3000-01-01'."
         self.assert_delta(measurement, description)
 
+    def test_set_attribute_of_entity_with_list_value(self):
+        """Test that list values of entity attributes are joined in the description of the change."""
+        self.measurement["sources"][0]["entities"][0]["other"] = ["foo", "bar"]
+        measurement = self.set_entity_attribute()
+        description = "John Doe changed the status_end_date of 'entity title/foo, bar/None' from '' to '3000-01-01'."
+        self.assert_delta(measurement, description)
+
     @patch("bottle.response")
     def test_set_attribute_that_cannot_be_set(self, response):
         """Test that setting an attribute that users cannot set fails."""

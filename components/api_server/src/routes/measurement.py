@@ -28,6 +28,11 @@ if TYPE_CHECKING:
     from utils.type import ErrorResponse
 
 
+def entity_attribute_text(value: object) -> str:
+    """Return the entity attribute value as text. Entity attribute values can be strings or lists of strings."""
+    return ", ".join(value) if isinstance(value, list) else str(value)
+
+
 @bottle.post(
     "/api/internal/measurement/<metric_uuid>/source/<source_uuid>/entity/<entity_key>/<attribute>",
     permissions_required=[EDIT_ENTITY_PERMISSION],
@@ -49,7 +54,7 @@ def set_entity_attribute(
     new_measurement = cast(Measurement, latest_measurement(database, metric)).copy()
     source = first(new_measurement["sources"], lambda source: source["source_uuid"] == source_uuid)
     entity = first(source["entities"], lambda entity: entity["key"] == entity_key)
-    entity_description = "/".join([str(entity[key]) for key in entity if key not in ("key", "url")])
+    entity_description = "/".join([entity_attribute_text(entity[key]) for key in entity if key not in ("key", "url")])
     entity_user_data = EntityUserData(source.get("entity_user_data", {}).get(entity_key, {}))
     new_value = cast(dict, bottle.request.json)[attribute]
     description = entity_user_data.set_attribute(attribute, new_value, entity_description, report)

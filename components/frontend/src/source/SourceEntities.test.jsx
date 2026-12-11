@@ -40,6 +40,7 @@ const dataModel = {
                         { key: "datetime", type: "datetime", name: "datetime" },
                         { key: "minutes", type: "minutes", name: "minutes" },
                         { key: "bool", type: "boolean", name: "bool column" },
+                        { key: "list", name: "list column" },
                     ],
                 },
             },
@@ -79,6 +80,7 @@ const sourceFixture = {
             datetime: "2000-01-01T10:00:00Z",
             minutes: "1",
             bool: "false",
+            list: ["y", "z"],
         },
         {
             key: "2",
@@ -92,6 +94,7 @@ const sourceFixture = {
             datetime: "2002-01-01T10:00:00Z",
             minutes: "2",
             bool: "true",
+            list: ["x"],
         },
         {
             key: "3",
@@ -105,6 +108,7 @@ const sourceFixture = {
             datetime: "2001-01-01T10:00:00Z",
             minutes: "3",
             bool: "false",
+            list: [],
         },
     ],
     entity_user_data: {
@@ -318,6 +322,10 @@ it("sorts the entities by boolean", async () => {
     await expectColumnIsSortedCorrectly(/bool column/, ["C", "A", "B"])
 })
 
+it("sorts the entities by list", async () => {
+    await expectColumnIsSortedCorrectly(/list column/, ["A", "B", "C"])
+})
+
 it("shows help", async () => {
     renderSourceEntities()
     await userEvent.hover(screen.queryByTestId("HelpIcon"))
@@ -405,6 +413,15 @@ it("filters the entities case-insensitively by status and rationale", async () =
     expectText(/1–1 of 1/)
     expectText("1 of 30 entities matches")
     expectText(/^T2$/)
+})
+
+it("filters the entities by list values", async () => {
+    const fixture = manyEntitiesFixture(30)
+    fixture.entities[3].list = ["foo", "bar"]
+    renderSourceEntities({ measurements: [{ sources: [fixture] }] })
+    await userEvent.type(screen.getByLabelText("Filter entities"), "foo, bar")
+    expectText(/1–1 of 1/)
+    expectText(/^T3$/)
 })
 
 it("does not show the number of matching entities without filter", async () => {
