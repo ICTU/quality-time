@@ -38,7 +38,9 @@ export function Target({ metric, metricUuid, reload, targetType }) {
             />
         )
     } else {
-        const max = scale === "percentage" ? 100 : null
+        // Ratings are decimal numbers between 0.5 and 5.5 stars, other scales are whole numbers
+        const isRating = scale === "rating"
+        const max = { percentage: 100, rating: 5.5 }[scale] ?? null
         return (
             <TextField
                 disabled={disabled}
@@ -46,6 +48,8 @@ export function Target({ metric, metricUuid, reload, targetType }) {
                 helperText={helperText}
                 label={`Metric ${targetTypeLabel}`}
                 max={max}
+                min={isRating ? 0.5 : 0}
+                step={isRating ? 0.1 : 1}
                 onChange={(value) => setMetricAttribute(metricUuid, targetType, value, reload)}
                 startAdornment={metricDirection}
                 type="number"

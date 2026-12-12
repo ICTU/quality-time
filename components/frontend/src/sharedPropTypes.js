@@ -204,7 +204,7 @@ export const subjectPropType = shape({
     type: string,
 })
 
-export const scalePropType = oneOf(["count", "percentage", "version_number"])
+export const scalePropType = oneOf(["count", "percentage", "rating", "version_number"])
 
 export const metricPropType = shape({
     accept_debt: bool,

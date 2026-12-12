@@ -145,6 +145,7 @@ from .sarif.security_warnings import SARIFJSONSecurityWarnings
 from .sarif.source_up_to_dateness import SARIFJSONSourceUpToDateness
 from .sarif.source_version import SARIFJSONSourceVersion
 from .sarif.violations import SARIFJSONViolations
+from .sigrid.duplication_rating import SigridDuplicationRating
 from .snyk.security_warnings import SnykSecurityWarnings
 from .sonarqube.commented_out_code import SonarQubeCommentedOutCode
 from .sonarqube.complex_units import SonarQubeComplexUnits

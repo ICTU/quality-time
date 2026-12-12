@@ -5,9 +5,23 @@ import { vi } from "vitest"
 import { expectNoAccessibilityViolations } from "../testUtils"
 import { TextField } from "./TextField"
 
-function renderTextField({ onChange = vi.fn(), placeholder = null, required = false, type = null, value = null } = {}) {
+function renderTextField({
+    onChange = vi.fn(),
+    placeholder = null,
+    required = false,
+    step = null,
+    type = null,
+    value = null,
+} = {}) {
     return render(
-        <TextField onChange={onChange} placeholder={placeholder} required={required} type={type} value={value} />,
+        <TextField
+            onChange={onChange}
+            placeholder={placeholder}
+            required={required}
+            step={step}
+            type={type}
+            value={value}
+        />,
     )
 }
 
@@ -72,4 +86,25 @@ it("doesn't set an invalid number value", async () => {
     renderTextField({ onChange: onChange, required: true, type: "number" })
     await typeInField("not a number")
     expect(onChange).not.toHaveBeenCalled()
+})
+
+it("doesn't set a decimal number value if the step is a whole number", async () => {
+    const onChange = vi.fn()
+    renderTextField({ onChange: onChange, required: true, type: "number" })
+    await typeInField("3.5")
+    expect(onChange).not.toHaveBeenCalled()
+})
+
+it("sets a decimal number value if the step allows decimals", async () => {
+    const onChange = vi.fn()
+    renderTextField({ onChange: onChange, required: true, step: 0.1, type: "number" })
+    await typeInField("3.5")
+    expect(onChange).toHaveBeenCalledWith("3.5")
+})
+
+it("sets a whole number value if the step allows decimals", async () => {
+    const onChange = vi.fn()
+    renderTextField({ onChange: onChange, required: true, step: 0.1, type: "number" })
+    await typeInField("4")
+    expect(onChange).toHaveBeenCalledWith("4")
 })

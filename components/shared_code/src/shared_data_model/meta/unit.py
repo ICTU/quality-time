@@ -49,6 +49,8 @@ class Unit(StrEnum):
     SECURITY_WARNINGS = "security warnings"
     SPRINT = auto()
     SPRINTS = auto()
+    STAR = auto()
+    STARS = auto()
     SUPPRESSED_VIOLATION = "suppressed violation"
     SUPPRESSED_VIOLATIONS = "suppressed violations"
     TEST = auto()

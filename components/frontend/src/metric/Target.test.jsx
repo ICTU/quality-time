@@ -29,6 +29,12 @@ const dataModel = {
             default_scale: "version_number",
             scales: ["version_number"],
         },
+        duplication_rating: {
+            direction: ">",
+            name: "Duplication rating",
+            default_scale: "rating",
+            scales: ["rating"],
+        },
     },
 }
 
@@ -81,4 +87,18 @@ it("sets the metric version target", async () => {
 it("displays the default target if changed", async () => {
     renderMetricTarget({ type: "violations_with_default_target" })
     expectText(/Default/)
+})
+
+it("sets a decimal metric target for a rating", async () => {
+    renderMetricTarget({ type: "duplication_rating", target: "4" })
+    await typeInField("4", "3.5")
+    expectMetricAttributePost("target", "3.5")
+})
+
+it("limits the rating target to the range of star ratings", async () => {
+    renderMetricTarget({ type: "duplication_rating", target: "4" })
+    const field = screen.getByDisplayValue("4")
+    expect(field).toHaveAttribute("min", "0.5")
+    expect(field).toHaveAttribute("max", "5.5")
+    expect(field).toHaveAttribute("step", "0.1")
 })

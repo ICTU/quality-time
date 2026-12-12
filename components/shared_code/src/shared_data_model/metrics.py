@@ -141,6 +141,26 @@ other parameters to select deployment jobs. Make sure the look-back period is th
         sources=["manual_number", "sonarqube"],
         tags=[Tag.MAINTAINABILITY],
     ),
+    "duplication_rating": Metric(
+        name="Duplication rating",
+        description="The star rating that is assigned to the duplication of the software.",
+        rationale="Duplicate code makes software larger and thus potentially harder to maintain. Also, if the "
+        "duplicated code contains bugs, they need to be fixed in multiple locations. Sigrid, the software assurance "
+        "platform of the Software Improvement Group (SIG), rates the duplication of a system against the SIG quality "
+        "model, on a scale of 0.5 to 5.5 stars. Organizations often agree on quality requirements expressed as star "
+        "ratings. Measuring these ratings with Quality-time makes it possible to track them alongside the other "
+        "metrics in the quality report.",
+        rationale_urls=[SIG_TUVIT_EVALUATION_CRITERIA],
+        scales=["rating"],
+        unit=Unit.STARS,
+        unit_singular=Unit.STAR,
+        addition=Addition.MIN,
+        direction=Direction.MORE_IS_BETTER,
+        target="4",
+        near_target="3",
+        sources=["sigrid"],
+        tags=[Tag.MAINTAINABILITY],
+    ),
     "failed_jobs": Metric(
         name="Failed CI-jobs",
         description="The number of continuous integration jobs or pipelines that have failed.",
