@@ -1,4 +1,4 @@
-FROM nginx/nginx-unprivileged:1.31.9-alpine3.24-slim@sha256:75e85a09b0f25bd46d49a9fd85589ffa70b0459c8ed5ee0dc6596fd642e1f829 AS compile-image
+FROM nginx/nginx-unprivileged:1.31.10-alpine3.24-slim@sha256:9e566993fed30927f10e31dfceb22912b5390f1d8b475f7a804ae38d9fdeb69c AS compile-image
 
 # Hadolint says: DL3066 info: Non-numeric user-id may not be resolvable by host system. Fix TBD.
 # hadolint ignore=DL3002,DL3066
@@ -6,7 +6,7 @@ USER root
 # Add the CAP_NET_BIND_SERVICE to provide backwards compatibility, running on privileged port (80)
 RUN apk add --no-cache libcap=2.78-r0 tzdata=2026f-r0 && setcap CAP_NET_BIND_SERVICE=+eip /usr/sbin/nginx
 
-FROM nginx/nginx-unprivileged:1.31.9-alpine3.24-slim@sha256:75e85a09b0f25bd46d49a9fd85589ffa70b0459c8ed5ee0dc6596fd642e1f829
+FROM nginx/nginx-unprivileged:1.31.10-alpine3.24-slim@sha256:9e566993fed30927f10e31dfceb22912b5390f1d8b475f7a804ae38d9fdeb69c
 
 LABEL maintainer="Quality-time team <quality-time@ictu.nl>"
 LABEL description="Quality-time proxy"
