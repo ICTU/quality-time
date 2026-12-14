@@ -867,7 +867,7 @@ wheels = [
 
 [[package]]
 name = "project-wide-tools"
-version = "5.64.0"
+version = "5.65.0rc0"
 source = { virtual = "." }
 dependencies = [
     { name = "compose-lint" },
@@ -1231,7 +1231,7 @@ wheels = [
 
 [[package]]
 name = "tools"
-version = "5.64.0"
+version = "5.65.0rc0"
 source = { virtual = "../" }
 dependencies = [
     { name = "archunitpython" },

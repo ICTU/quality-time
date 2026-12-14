@@ -1,6 +1,6 @@
 [project]
 name = "project-wide-tools"
-version = "5.64.0"
+version = "5.65.0-rc.0"
 requires-python = ">=3.14"
 classifiers = [
     "Programming Language :: Python",
