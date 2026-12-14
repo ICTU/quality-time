@@ -29,7 +29,8 @@ The MongoDB version, the MongoDB feature compatibility, and the migrations all l
 
 | Version    | Date       | Mongo  | FC     | Migrations | Max. downgrade | Max. upgrade | Manual changes |
 |------------|------------|--------|--------|------------|----------------|--------------|----------------|
-| v5.64.0    | 2026-11-26 | v9     | v8     |            | v5.58.0        | n/a          | no             |
+| v5.65.0    | 2026-12-14 | v9     | v8     |            | v5.58.0        | n/a          | no             |
+| v5.64.0    | 2026-11-26 | v9     | v8     |            | v5.58.0        | latest       | no             |
 | v5.63.0    | 2026-11-19 | v9     | v8     |            | v5.58.0        | latest       | no             |
 | v5.62.1    | 2026-11-09 | v9     | v8     |            | v5.58.0        | latest       | no             |
 | v5.62.0    | 2026-11-03 | v9     | v8     |            | v5.58.0        | latest       | no             |
