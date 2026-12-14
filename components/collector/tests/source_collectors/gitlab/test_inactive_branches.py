@@ -2,16 +2,12 @@
 
 from http import HTTPStatus
 
-import aiohttp
-import multidict
-import yarl
-
 from shared.utils.functions import iso_timestamp
 
-from .base import FakeResponse, GitLabTestCase
+from .base import FakeResponse, GitLabProjectOrGroupTestCase
 
 
-class GitLabInactiveBranchesTest(GitLabTestCase):
+class GitLabInactiveBranchesTest(GitLabProjectOrGroupTestCase):
     """Unit tests for the inactive branches metric."""
 
     METRIC_TYPE = "inactive_branches"
@@ -34,22 +30,6 @@ class GitLabInactiveBranchesTest(GitLabTestCase):
         self.entities = [self.unmerged_branch_entity, self.merged_branch_entity]
         self.group_landing_url = "https://gitlab/namespace/project"
         self.project_landing_url = self.group_landing_url + "/-/branches"
-
-    @staticmethod
-    def response_error(status: HTTPStatus = HTTPStatus.NOT_FOUND) -> aiohttp.ClientResponseError:
-        """Create a fake client response error."""
-        request_info = aiohttp.RequestInfo(yarl.URL(), "", multidict.CIMultiDictProxy(multidict.CIMultiDict()))
-        return aiohttp.ClientResponseError(request_info, (), status=status)
-
-    @classmethod
-    def group_does_not_exist(cls) -> aiohttp.ClientResponseError:
-        """Return the response for an non-existing group."""
-        return cls.response_error()
-
-    @staticmethod
-    def group_exists() -> FakeResponse:
-        """Return the response for an existing group."""
-        return FakeResponse({})
 
     @staticmethod
     def group_projects() -> FakeResponse:
@@ -81,20 +61,20 @@ class GitLabInactiveBranchesTest(GitLabTestCase):
 
     async def test_project_inactive_branches(self):
         """Test that the number of inactive branches of a project can be measured."""
-        responses = [self.group_does_not_exist(), FakeResponse(self.branches), self.group_does_not_exist()]
+        responses = [self.group_does_not_exist(), FakeResponse(self.branches)]
         measurement = await self.collect_measurement(get_request_side_effect=responses)
         self.assert_measurement(measurement, value="2", entities=self.entities, landing_url=self.project_landing_url)
 
     async def test_group_inactive_branches(self):
         """Test that the number of inactive branches of a group of projects can be measured."""
-        responses = [self.group_exists(), self.group_projects(), FakeResponse(self.branches), self.group_exists()]
+        responses = [self.group_exists(), self.group_projects(), FakeResponse(self.branches)]
         measurement = await self.collect_measurement(get_request_side_effect=responses)
         self.assert_measurement(measurement, value="2", entities=self.entities, landing_url=self.group_landing_url)
 
     async def test_project_unmerged_inactive_branches(self):
         """Test that the number of unmerged inactive branches of a project can be measured."""
         self.set_source_parameter("branch_merge_status", ["unmerged"])
-        responses = [self.group_does_not_exist(), FakeResponse(self.branches), self.group_does_not_exist()]
+        responses = [self.group_does_not_exist(), FakeResponse(self.branches)]
         measurement = await self.collect_measurement(get_request_side_effect=responses)
         self.assert_measurement(
             measurement, value="1", entities=[self.unmerged_branch_entity], landing_url=self.project_landing_url
@@ -103,7 +83,7 @@ class GitLabInactiveBranchesTest(GitLabTestCase):
     async def test_group_unmerged_inactive_branches(self):
         """Test that the number of unmerged inactive branches of a group of projects can be measured."""
         self.set_source_parameter("branch_merge_status", ["unmerged"])
-        responses = [self.group_exists(), self.group_projects(), FakeResponse(self.branches), self.group_exists()]
+        responses = [self.group_exists(), self.group_projects(), FakeResponse(self.branches)]
         measurement = await self.collect_measurement(get_request_side_effect=responses)
         self.assert_measurement(
             measurement, value="1", entities=[self.unmerged_branch_entity], landing_url=self.group_landing_url
@@ -112,7 +92,7 @@ class GitLabInactiveBranchesTest(GitLabTestCase):
     async def test_project_merged_inactive_branches(self):
         """Test that the number of merged inactive branches of a project can be measured."""
         self.set_source_parameter("branch_merge_status", ["merged"])
-        responses = [self.group_does_not_exist(), FakeResponse(self.branches), self.group_does_not_exist()]
+        responses = [self.group_does_not_exist(), FakeResponse(self.branches)]
         measurement = await self.collect_measurement(get_request_side_effect=responses)
         self.assert_measurement(
             measurement, value="1", entities=[self.merged_branch_entity], landing_url=self.project_landing_url
@@ -121,7 +101,7 @@ class GitLabInactiveBranchesTest(GitLabTestCase):
     async def test_group_merged_inactive_branches(self):
         """Test that the number of merged inactive branches of a group of projects can be measured."""
         self.set_source_parameter("branch_merge_status", ["merged"])
-        responses = [self.group_exists(), self.group_projects(), FakeResponse(self.branches), self.group_exists()]
+        responses = [self.group_exists(), self.group_projects(), FakeResponse(self.branches)]
         measurement = await self.collect_measurement(get_request_side_effect=responses)
         self.assert_measurement(
             measurement, value="1", entities=[self.merged_branch_entity], landing_url=self.group_landing_url
@@ -131,7 +111,7 @@ class GitLabInactiveBranchesTest(GitLabTestCase):
         """Test that pagination works when getting the branches of a project."""
         page1 = FakeResponse(self.branches[:3], links={"next": {"url": "https://gitlab/next_page"}})
         page2 = FakeResponse(self.branches[3:])
-        responses = [self.group_does_not_exist(), page1, page2, self.group_does_not_exist()]
+        responses = [self.group_does_not_exist(), page1, page2]
         measurement = await self.collect_measurement(get_request_side_effect=responses)
         self.assert_measurement(measurement, value="2", entities=self.entities, landing_url=self.project_landing_url)
 
@@ -139,7 +119,7 @@ class GitLabInactiveBranchesTest(GitLabTestCase):
         """Test that pagination works when getting the branches of a group of projects."""
         page1 = FakeResponse(self.branches[:3], links={"next": {"url": "https://gitlab/next_page"}})
         page2 = FakeResponse(self.branches[3:])
-        responses = [self.group_exists(), self.group_projects(), page1, page2, self.group_exists()]
+        responses = [self.group_exists(), self.group_projects(), page1, page2]
         measurement = await self.collect_measurement(get_request_side_effect=responses)
         self.assert_measurement(measurement, value="2", entities=self.entities, landing_url=self.group_landing_url)
 

@@ -1,9 +1,6 @@
 """GitLab inactive branches collector."""
 
-from http import HTTPStatus
 from typing import TYPE_CHECKING, cast
-
-import aiohttp
 
 from shared.utils.date_time import parse_datetime
 
@@ -11,7 +8,7 @@ from base_collectors import BranchType, InactiveBranchesSourceCollector
 from collector_utilities.functions import add_query
 from collector_utilities.type import URL
 
-from .base import GitLabBase
+from .base import GitLabProjectOrGroupBase
 
 if TYPE_CHECKING:
     from datetime import datetime
@@ -28,7 +25,7 @@ class GitLabBranchType(BranchType):
     web_url: str
 
 
-class GitLabInactiveBranches[Branch: GitLabBranchType](GitLabBase, InactiveBranchesSourceCollector):
+class GitLabInactiveBranches[Branch: GitLabBranchType](GitLabProjectOrGroupBase, InactiveBranchesSourceCollector):
     """Collector for inactive branches."""
 
     async def _landing_url(self, responses: SourceResponses) -> URL:
@@ -79,15 +76,3 @@ class GitLabInactiveBranches[Branch: GitLabBranchType](GitLabBase, InactiveBranc
     def _branch_landing_url(self, branch: Branch) -> URL:
         """Override to get the landing URL from the branch."""
         return URL(branch.get("web_url") or "")
-
-    async def _project_is_group(self) -> bool:
-        """Return whether the project parameter is actually a group of projects, as opposed to a single project."""
-        project_or_group = self._parameter("project_or_group", quote=True)
-        groups_url = await self._api_url() / f"api/v4/groups/{project_or_group}"
-        try:
-            await super()._get_source_responses(groups_url)
-        except aiohttp.ClientResponseError as message:
-            if message.status == HTTPStatus.NOT_FOUND:
-                return False
-            raise
-        return True

@@ -184,7 +184,7 @@ other parameters to select deployment jobs. Make sure the look-back period is th
         "counted can be specified using the query language of the source.",
         unit=Unit.ISSUES,
         unit_singular=Unit.ISSUE,
-        sources=["azure_devops", "jira", "manual_number"],
+        sources=["azure_devops", "gitlab", "jira", "manual_number"],
     ),
     "job_runs_within_time_period": Metric(
         name="Job runs within time period",

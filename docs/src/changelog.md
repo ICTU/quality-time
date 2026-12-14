@@ -10,6 +10,12 @@ If your currently installed *Quality-time* version is not the penultimate versio
 
 <!-- The line "## <square-bracket>Unreleased</square-bracket>" is replaced by the tools/release/src/release.py script with the new release version and release date. -->
 
+## [Unreleased]
+
+### Added
+
+- Allow for using GitLab as source for the 'issues' metric. Issues of a project or of a group of projects can be filtered by state, type, labels, milestone, and search text. Closes [#15166](https://github.com/ICTU/quality-time/issues/15166).
+
 ## v5.65.0 - 2026-12-14
 
 ### Added
