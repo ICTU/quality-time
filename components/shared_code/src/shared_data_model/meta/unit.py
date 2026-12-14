@@ -69,6 +69,8 @@ class Unit(StrEnum):
     UNITS_WITH_TOO_MANY_PARAMETERS = "units with too many parameters"
     UPVOTE = auto()
     UPVOTES = auto()
+    USAGE_UNIT = "usage unit"
+    USAGE_UNITS = "usage units"
     USER_STORY_POINT = "user story point"
     USER_STORY_POINTS = "user story points"
     USER_STORY_POINT_PER_SPRINT = "user story point per sprint"

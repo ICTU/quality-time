@@ -37,6 +37,7 @@ from .robot_framework import ROBOT_FRAMEWORK, ROBOT_FRAMEWORK_JENKINS_PLUGIN
 from .sarif import SARIF_JSON
 from .snyk import SNYK
 from .sonarqube import SONARQUBE
+from .sonatype_guide import SONATYPE_GUIDE
 from .testng import TESTNG
 from .trivy import TRIVY_JSON
 from .visual_studio_trx import VISUAL_STUDIO_TRX
@@ -88,6 +89,7 @@ SOURCES = {
     "sarif_json": SARIF_JSON,
     "snyk": SNYK,
     "sonarqube": SONARQUBE,
+    "sonatype_guide": SONATYPE_GUIDE,
     "testng": TESTNG,
     "trivy_json": TRIVY_JSON,
     "visual_studio_trx": VISUAL_STUDIO_TRX,

@@ -862,6 +862,17 @@ MP-4 above).
         sources=["azure_devops", "gitlab", "jenkins", "manual_number"],
         tags=[Tag.CI],
     ),
+    "usage": Metric(
+        name="Usage",
+        description="The usage of a limited resource, such as credits, tokens, or API calls, in a certain time period.",
+        rationale="Monitoring the usage of a limited resource makes it possible to take preventive action before the "
+        "usage exceeds the allotted maximum.",
+        unit=Unit.USAGE_UNITS,
+        unit_singular=Unit.USAGE_UNIT,
+        target="100",
+        near_target="120",
+        sources=["manual_number", "sonatype_guide"],
+    ),
     "user_story_points": Metric(
         name="User story points",
         description="The total number of points of a selection of user stories.",

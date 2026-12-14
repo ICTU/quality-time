@@ -6,7 +6,7 @@ export function alignment(attributeType, attributeAlignment) {
     }
     // The attribute has no explicitly set alignment, use the attribute type to determine the alignment
     return {
-        boolean: "left",
+        boolean: "center",
         date: "left",
         datetime: "left",
         float: "right",

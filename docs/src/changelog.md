@@ -14,6 +14,7 @@ If your currently installed *Quality-time* version is not the penultimate versio
 
 ### Added
 
+- Add a 'usage' metric to monitor the usage of a limited resource, with Sonatype Guide as source. The usage is the number of Sonatype Guide credits used in a configurable number of days. Closes [#15155](https://github.com/ICTU/quality-time/issues/15155).
 - Allow for using GitLab as source for the 'issues' metric. Issues of a project or of a group of projects can be filtered by state, type, labels, milestone, and search text. Closes [#15166](https://github.com/ICTU/quality-time/issues/15166).
 
 ## v5.65.0 - 2026-12-14

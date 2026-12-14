@@ -53,6 +53,7 @@ source. Note: only non-negative integer values (0, 1, 2, 3, ...) are allowed."""
                 "uncovered_branches",
                 "uncovered_lines",
                 "unused_jobs",
+                "usage",
                 "user_story_points",
                 "velocity",
                 "violations",

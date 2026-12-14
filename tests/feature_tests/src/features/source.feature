@@ -72,22 +72,22 @@ Feature: source
     Given an existing source with type "axecsv"
     When the client sets the source parameter url to "https://github.com"
     Then the source parameter url equals "https://github.com"
-    And the availability status code equals "200"
     And the availability status reason equals "OK"
+    And the availability status code equals "200"
 
   Scenario: change source parameter to missing url
     Given an existing source with type "axecsv"
     When the client sets the source parameter url to "https://github.com/missing_url"
     Then the source parameter url equals "https://github.com/missing_url"
-    And the availability status code equals "404"
     And the availability status reason equals "Not Found"
+    And the availability status code equals "404"
 
   Scenario: change source parameter to incorrect host
     Given an existing source with type "axecsv"
     When the client sets the source parameter url to "https://i-dont-exist"
     Then the source parameter url equals "https://i-dont-exist"
-    And the availability status code equals "-1"
     And the availability status reason equals either "[Errno 8] nodename nor servname provided, or not known" or "[Errno -2] Name or service not known" or "[Errno -3] Temporary failure in name resolution"
+    And the availability status code equals "-1"
 
   Scenario: change multiple choice source parameter
     Given an existing metric with type "failed_jobs"
@@ -105,15 +105,15 @@ Feature: source
     Given an existing source with type "axecsv" and parameter url "https://axe.csv"
     When the client sets the source parameter password to "secret"
     Then the source parameter password equals "this string replaces credentials"
-    And the availability status code equals "-1"
     And the availability status reason equals either "[Errno 8] nodename nor servname provided, or not known" or "[Errno -2] Name or service not known"
+    And the availability status code equals "-1"
 
   Scenario: change source token parameter
     Given an existing source with type "axecsv" and parameter url "https://axe.csv"
     When the client sets the source parameter private_token to "secret"
     Then the source parameter private_token equals "this string replaces credentials"
-    And the availability status code equals "-1"
     And the availability status reason equals either "[Errno 8] nodename nor servname provided, or not known" or "[Errno -2] Name or service not known"
+    And the availability status code equals "-1"
 
   Scenario: when the client clears the url, no availability check is done
     Given an existing source with type "axecsv" and parameter url "https://axe.csv"
@@ -126,5 +126,5 @@ Feature: source
     And an existing source with type "jira" and parameter url "https://jira.doesnotexist"
     When the client sets the source parameter private_token to "secret"
     Then the source parameter private_token equals "this string replaces credentials"
-    And the availability status code equals "-1"
     And the availability status reason equals either "[Errno 8] nodename nor servname provided, or not known" or "[Errno -2] Name or service not known"
+    And the availability status code equals "-1"
