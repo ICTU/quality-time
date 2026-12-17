@@ -26,6 +26,7 @@ SUBJECTS = {
                     "source_up_to_dateness",
                     "source_version",
                     "software_version",
+                    "usage",
                 ],
             ),
         },

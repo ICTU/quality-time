@@ -164,6 +164,7 @@ from .sonarqube.todo_and_fixme_comments import SonarQubeTodoAndFixmeComments
 from .sonarqube.uncovered_branches import SonarQubeUncoveredBranches
 from .sonarqube.uncovered_lines import SonarQubeUncoveredLines
 from .sonarqube.violations import SonarQubeViolations
+from .sonatype_guide.usage import SonatypeGuideUsage
 from .testng.source_up_to_dateness import TestNGSourceUpToDateness
 from .testng.test_cases import TestNGTestCases
 from .testng.test_suites import TestNGTestSuites
