@@ -34,7 +34,7 @@
         "@testing-library/dom": "^10.4.2",
         "@testing-library/jest-dom": "^7.0.1",
         "@testing-library/react": "^16.3.3",
-        "@testing-library/user-event": "^14.6.14",
+        "@testing-library/user-event": "^14.6.15",
         "@vitejs/plugin-react": "^6.3.1",
         "@vitest/coverage-v8": "^5.0.0",
         "eslint": "^10.16.0",
@@ -52,7 +52,8 @@
         "vitest": "^5.0.0"
     },
     "overrides": {
-        "glob": "13.0.1"
+        "glob": "15.0.3",
+        "minimatch": "11.0.12"
     },
     "prettier": {
         "printWidth": 120,
