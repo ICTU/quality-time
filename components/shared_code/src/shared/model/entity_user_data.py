@@ -1,6 +1,6 @@
 """Entity user data model class."""
 
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from typing import ClassVar, cast
 
 from shared.utils.functions import iso_timestamp
@@ -41,8 +41,7 @@ class EntityUserData(dict):
     def _end_date_has_passed(self, attribute: str) -> bool:
         """Return whether the end date stored in the attribute has passed."""
         if end_date := self.get(attribute):
-            end_datetime = datetime.fromisoformat(end_date)
-            return end_datetime < datetime.now(tz=end_datetime.tzinfo)
+            return datetime.fromisoformat(end_date).astimezone() < datetime.now(tz=UTC)
         return False
 
     def set_exclusion_attributes(self) -> None:
@@ -74,8 +73,8 @@ class EntityUserData(dict):
 
     def orphaned_too_long(self) -> bool:  # pragma: no feature-test-cover
         """Return whether the entity has been away for too long to keep its user data."""
-        orphaned_since = datetime.fromisoformat(self["orphaned_since"])
-        return datetime.now(tz=orphaned_since.tzinfo) - orphaned_since > self.MAX_TIMEDELTA_TO_KEEP_ORPHANED
+        orphaned_since = datetime.fromisoformat(self["orphaned_since"]).astimezone()
+        return datetime.now(tz=UTC) - orphaned_since > self.MAX_TIMEDELTA_TO_KEEP_ORPHANED
 
     def mark_orphaned(self) -> None:  # pragma: no feature-test-cover
         """Record that the entity has disappeared from the measurement, as of now."""
