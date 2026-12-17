@@ -5,8 +5,9 @@ See the [software documentation](https://quality-time.readthedocs.io/en/latest/s
 ## Container hardening
 
 The `Dockerfile` starts from the official `mongo` image and hardens it in one `RUN` instruction: it purges tooling
-*Quality-time* does not use and makes the data directories group-writable so the container can run as a non-root user.
-This section is the maintenance guide for that instruction.
+*Quality-time* does not use, upgrades packages with security fixes the base image does not ship yet, and makes the data
+directories group-writable so the container can run as a non-root user. This section is the maintenance guide for that
+instruction.
 
 ### Removals
 
@@ -24,8 +25,8 @@ package deletes the vulnerable code outright, so it is preferred over upgrading 
 - **`gzip`**, for [CVE-2026-41991](https://www.cve.org/CVERecord?id=CVE-2026-41991) and
   [CVE-2026-41992](https://www.cve.org/CVERecord?id=CVE-2026-41992), both in the `gzip` binaries themselves. `mongod`
   links its own compression libraries, and nothing installed depends on the package.
-- **`krb5-locales`**, for the Kerberos CVEs listed under *Library upgrades*. It ships only translations of Kerberos
-  messages, and `libkrb5-3` merely recommends it.
+- **`krb5-locales`**, for Kerberos CVEs. It ships only translations of Kerberos messages, and `libkrb5-3` merely
+  recommends it.
 - **`/usr/bin/pebble` and `/var/lib/pebble`**, for [CVE-2026-97054](https://www.cve.org/CVERecord?id=CVE-2026-97054)
   in the Go standard library it is built with. The `ubuntu` base image is built with Rockcraft, which adds Canonical's
   Pebble service manager outside of `dpkg`; the `mongo` entrypoint starts `mongod` directly and never uses it.
@@ -46,39 +47,34 @@ command-line flags instead.
 
 ### Library upgrades
 
-The `Dockerfile` currently upgrades no packages; the base image ships all the security fixes that need an upgrade
-rather than a removal. Upgrades have been added and dropped twice:
+The `Dockerfile` upgrades packages that the base image ships without the latest Ubuntu security fixes and that cannot be
+removed because something installed needs them. The `Dockerfile` lists each package with the version that fixes it.
+Packages that look removable but are not:
 
-- Until the `mongo:8.3.9` base image, the `Dockerfile` upgraded twenty-three packages that could not be removed because
-  something installed needs them.
-- Until the `mongo:9.0.8` base image was rebuilt with the fixes, it upgraded glibc (`libc6`, `libc-bin`, and
-  `libc-gconv-modules-extra`, for [CVE-2026-8674](https://www.cve.org/CVERecord?id=CVE-2026-8674) and five other
-  CVEs), Kerberos (`libgssapi-krb5-2`, `libk5crypto3`, `libkrb5-3`, and `libkrb5support0`, for nineteen CVEs fixed in
-  `krb5` 1.22.1-2ubuntu4.3), and `perl-base` (for [CVE-2026-82560](https://www.cve.org/CVERecord?id=CVE-2026-82560)).
-  `perl-base` cannot be purged instead: `debconf` and `adduser`, which the maintainer scripts of the purges above run,
-  are Perl scripts.
+- `perl-base`: `debconf` and `adduser`, which the maintainer scripts of the purges above run, are Perl scripts.
+- `jq`: the entrypoint uses it to escape the root username and password when creating the root user.
+- `diffutils`, even though it is only needed at build time: `dpkg` requires `/usr/bin/diff`, so the very next
+  `dpkg --configure` fails with "expected program not found in PATH" and the purges above cannot complete. Verified —
+  do not retry.
 
-Both times, each upgrade was pinned to a `package=min-version` guard that failed the build once the base image caught
-up, and all guards fired at once, so the guard, the `apt-get install --only-upgrade` step, and the `apt-get update`
-that fed it were dropped. Things learned along the way that are worth keeping:
+Trivy matches on the *source* version, so one Ubuntu notice yields a finding per binary package, and it reports a
+package whose source is vulnerable even when the vulnerable binary is not installed. For example, `gpgv` ships only
+`/usr/bin/gpgv`, not the `gpgsm` its CVE was in. Such findings still need the package upgraded, because a package
+upgrade is the only fix on offer.
 
-- Trivy matches on the *source* version, so one Ubuntu notice yields a finding per binary package, and it reports a
-  package whose source is vulnerable even when the vulnerable binary is not installed. `gpgv` ships only
-  `/usr/bin/gpgv`, not the `gpgsm` its CVE was in; `libbz2-1.0` and `libattr1` ship libraries only, not the
-  `bzip2recover` and `getfattr`/`setfattr` theirs were in. Such findings still need the package upgraded, because a
-  package upgrade is the only fix on offer.
-- `diffutils` cannot be purged even though it is only needed at build time: `dpkg` requires `/usr/bin/diff`, so the
-  very next `dpkg --configure` fails with "expected program not found in PATH" and the purges above cannot complete.
-  Verified — do not retry.
+The upgrade step uses `apt-get --option Acquire::Retries=3` because the base image configures no retries, and CI builds
+this image in four workflows in parallel, so a single `archive.ubuntu.com` hiccup — a 503, a reset connection, a hash
+sum mismatch — would abort the build with apt's exit code 100 and not reproduce. It needs `hadolint ignore=DL3008`
+because `--only-upgrade` pulls the latest patch rather than a pinned version.
 
 **When a scan reports a new vulnerability.** Prefer bumping the base image; the `mongo` image usually picks up Ubuntu
 security fixes within days. Purge the package if nothing installed depends on it (see *Removals*). Only if neither
-works, reintroduce the upgrade step: `apt-get --option Acquire::Retries=3 update` followed by
-`apt-get --option Acquire::Retries=3 install --only-upgrade --yes --no-install-recommends <package>`, a
-`hadolint ignore=DL3008` because `--only-upgrade` pulls the latest patch rather than a pinned version, and a guard that
-fails the build once the base image makes the upgrade redundant. The retries matter because the base image configures
-none, and CI builds this image in four workflows in parallel, so a single `archive.ubuntu.com` hiccup — a 503, a reset
-connection, a hash sum mismatch — would abort the build with apt's exit code 100 and not reproduce.
+works, add the package and its fixed version to the upgrade step.
+
+**When the guard fails the build.** Each upgrade is guarded by its fixed version, so the build fails once the base image
+ships that version. Remove the package from the upgrade step. If no packages are left, remove the guard, the
+`apt-get install --only-upgrade` step, and the `apt-get update` that feeds it; reintroduce them as described above when
+needed.
 
 ### Logging
 
