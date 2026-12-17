@@ -1,8 +1,12 @@
 """GitLab unit test base classes."""
 
 from datetime import datetime
+from http import HTTPStatus
 from typing import TYPE_CHECKING
 
+import aiohttp
+import multidict
+import yarl
 from dateutil.tz import tzutc
 
 from tests.source_collectors.source_collector_test_case import SourceCollectorTestCase
@@ -79,6 +83,26 @@ class GitLabTestCase(SourceCollectorTestCase):
                 "build_result": "failed",
             },
         ]
+
+
+class GitLabProjectOrGroupTestCase(GitLabTestCase):
+    """Base class for testing GitLab collectors that measure a project or a group of projects."""
+
+    @staticmethod
+    def response_error(status: HTTPStatus = HTTPStatus.NOT_FOUND) -> aiohttp.ClientResponseError:
+        """Create a fake client response error."""
+        request_info = aiohttp.RequestInfo(yarl.URL(), "", multidict.CIMultiDictProxy(multidict.CIMultiDict()))
+        return aiohttp.ClientResponseError(request_info, (), status=status)
+
+    @classmethod
+    def group_does_not_exist(cls) -> aiohttp.ClientResponseError:
+        """Return the response for an non-existing group."""
+        return cls.response_error()
+
+    @staticmethod
+    def group_exists() -> FakeResponse:
+        """Return the response for an existing group."""
+        return FakeResponse({})
 
 
 class GitLabJobsTestCase(GitLabTestCase):

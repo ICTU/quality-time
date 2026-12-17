@@ -3,8 +3,11 @@
 from abc import ABC
 from collections import defaultdict
 from datetime import datetime, timedelta
+from http import HTTPStatus
 from operator import itemgetter
 from typing import cast
+
+import aiohttp
 
 from shared.utils.date_time import now, parse_datetime
 
@@ -36,6 +39,38 @@ class GitLabProjectBase(GitLabBase, ABC):
         project = self._parameter("project", quote=True)
         api_url = url / f"api/v4/projects/{project}" / api
         return add_query(api_url, self.PAGE_SIZE)
+
+
+class GitLabProjectOrGroupBase(GitLabBase, ABC):
+    """Base class for GitLab collectors that measure a project or a group of projects."""
+
+    _is_group: bool | None = None
+
+    async def _project_is_group(self) -> bool:
+        """Return whether the project parameter is actually a group of projects, as opposed to a single project."""
+        # Cache the result in an attribute, because functools.cached_property would cache the coroutine and a
+        # coroutine can be awaited only once
+        if self._is_group is None:
+            self._is_group = await self._check_project_is_group()
+        return self._is_group
+
+    async def _project_or_group_api_url(self, api: str) -> URL:
+        """Return a GitLab API URL for the project or group."""
+        projects_or_groups = "groups" if await self._project_is_group() else "projects"
+        project_or_group = self._parameter("project_or_group", quote=True)
+        return URL(cast(str, self._parameter("url"))) / f"api/v4/{projects_or_groups}/{project_or_group}" / api
+
+    async def _check_project_is_group(self) -> bool:
+        """Check with the GitLab API whether the project parameter is a group of projects."""
+        project_or_group = self._parameter("project_or_group", quote=True)
+        groups_url = URL(cast(str, self._parameter("url"))) / f"api/v4/groups/{project_or_group}"
+        try:
+            await super()._get_source_responses(groups_url)
+        except aiohttp.ClientResponseError as message:
+            if message.status == HTTPStatus.NOT_FOUND:
+                return False
+            raise
+        return True
 
 
 class GitLabJobsBase(GitLabProjectBase):
