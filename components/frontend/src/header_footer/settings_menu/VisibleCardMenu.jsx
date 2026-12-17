@@ -10,7 +10,7 @@ export function VisibleCardMenu({ atReportsOverview, settings }) {
         <SettingsMenu title="Visible cards">
             <VisibleCardsMenuItem cards={atReportsOverview ? "reports" : "subjects"} {...cardsMenuItemProps} />
             <VisibleCardsMenuItem cards="tags" {...cardsMenuItemProps} />
-            <VisibleCardsMenuItem cards="issues" {...cardsMenuItemProps} />
+            {!atReportsOverview && <VisibleCardsMenuItem cards="issues" {...cardsMenuItemProps} />}
             <VisibleCardsMenuItem cards="action_required" {...cardsMenuItemProps} />
             <VisibleCardsMenuItem cards="legend" {...cardsMenuItemProps} />
         </SettingsMenu>

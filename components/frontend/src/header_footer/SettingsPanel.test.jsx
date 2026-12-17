@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react"
+import { fireEvent, render, screen, within } from "@testing-library/react"
 import history from "history/browser"
 import { vi } from "vitest"
 
@@ -157,4 +157,17 @@ it("hides the tag cards", async () => {
     renderSettingsPanel()
     await asyncClickText(/Tag/, 0)
     expectSearch("?hidden_cards=tags")
+})
+
+it("does not show the issues card at the reports overview", async () => {
+    renderSettingsPanel()
+    const visibleCardsMenu = within(screen.getByText("Visible cards").parentElement)
+    expect(visibleCardsMenu.queryByText(/Issues/)).toBeNull()
+})
+
+it("hides the issues card", async () => {
+    renderSettingsPanel({ atReportsOverview: false })
+    const visibleCardsMenu = within(screen.getByText("Visible cards").parentElement)
+    fireEvent.click(visibleCardsMenu.getByText(/Issues/))
+    expectSearch("?hidden_cards=issues")
 })
