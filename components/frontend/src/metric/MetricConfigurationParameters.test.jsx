@@ -19,7 +19,7 @@ const dataModel = {
     scales: {
         count: { name: "Count" },
         percentage: { name: "Percentage" },
-        rating: { name: "Rating" },
+        float_rating: { name: "Rating" },
         version_number: { name: "Version number" },
     },
     subjects: {
@@ -44,8 +44,8 @@ const dataModel = {
         duplication_rating: {
             direction: ">",
             name: "Duplication rating",
-            default_scale: "rating",
-            scales: ["rating"],
+            default_scale: "float_rating",
+            scales: ["float_rating"],
         },
     },
 }

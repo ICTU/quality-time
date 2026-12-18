@@ -467,7 +467,7 @@ export function formatMetricValue(scale, value) {
         const number = Math.round(Number(value))
         return number.toLocaleString(undefined, { useGrouping: true })
     }
-    if (scale === "rating") {
+    if (scale === "float_rating") {
         return Number(value).toLocaleString(undefined, { maximumFractionDigits: 1 })
     }
     return value

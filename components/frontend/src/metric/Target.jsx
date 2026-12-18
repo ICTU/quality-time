@@ -39,8 +39,8 @@ export function Target({ metric, metricUuid, reload, targetType }) {
         )
     } else {
         // Ratings are decimal numbers between 0.5 and 5.5 stars, other scales are whole numbers
-        const isRating = scale === "rating"
-        const max = { percentage: 100, rating: 5.5 }[scale] ?? null
+        const isRating = scale === "float_rating"
+        const max = { float_rating: 5.5, percentage: 100 }[scale] ?? null
         return (
             <TextField
                 disabled={disabled}
