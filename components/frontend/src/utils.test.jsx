@@ -216,10 +216,10 @@ it("formats a metric value with its scale", () => {
 })
 
 it("formats a rating with at most one decimal", () => {
-    expect(formatMetricValue("rating", "4.6")).toStrictEqual("4.6")
-    expect(formatMetricValue("rating", "4.611590984421209")).toStrictEqual("4.6")
-    expect(formatMetricValue("rating", "4")).toStrictEqual("4")
-    expect(formatMetricValue("rating", "?")).toStrictEqual("?")
+    expect(formatMetricValue("float_rating", "4.6")).toStrictEqual("4.6")
+    expect(formatMetricValue("float_rating", "4.611590984421209")).toStrictEqual("4.6")
+    expect(formatMetricValue("float_rating", "4")).toStrictEqual("4")
+    expect(formatMetricValue("float_rating", "?")).toStrictEqual("?")
 })
 
 it("formats a number of days, singular and plural", () => {

@@ -151,7 +151,7 @@ other parameters to select deployment jobs. Make sure the look-back period is th
         "ratings. Measuring these ratings with Quality-time makes it possible to track them alongside the other "
         "metrics in the quality report.",
         rationale_urls=[SIG_TUVIT_EVALUATION_CRITERIA],
-        scales=["rating"],
+        scales=["float_rating"],
         unit=Unit.STARS,
         unit_singular=Unit.STAR,
         addition=Addition.MIN,

@@ -142,14 +142,14 @@ function Direction({ metric, metricUuid, reload }) {
     const metricUnit = `${scale === "percentage" ? "% " : ""}${metricUnitWithoutPercentage}`
     const fewer = {
         count: `Fewer ${metricUnit}`,
+        float_rating: "A lower rating",
         percentage: `A lower percentage of ${metricUnitWithoutPercentage}`,
-        rating: "A lower rating",
         version_number: "A lower version number",
     }[scale]
     const more = {
         count: `More ${metricUnit}`,
+        float_rating: "A higher rating",
         percentage: `A higher percentage of ${metricUnitWithoutPercentage}`,
-        rating: "A higher rating",
         version_number: "A higher version number",
     }[scale]
     return (

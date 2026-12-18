@@ -190,6 +190,10 @@ function entityColumnType(column, entityAttributes) {
 const ROWS_PER_PAGE_OPTIONS = [10, 25, 50, 100]
 const DEFAULT_ROWS_PER_PAGE_OPTION = 1 // Take the second option as default number of rows per page
 
+// Metrics with these scales measure one value instead of counting things, so they have no measurement details to
+// show. Map each scale to the noun to use in the message that explains this.
+const SINGLE_VALUE_SCALES = { float_rating: "rating", version_number: "version number" }
+
 function entityMatchesFilter(entity, entityAttributes, userData, filter) {
     const fields = [SOURCE_ENTITY_STATUS_NAME[userData.status], userData.rationale]
     fields.push(...entityAttributes.map((entityAttribute) => entity[entityAttribute.key]))
@@ -281,11 +285,11 @@ export function SourceEntities({ loading, measurements, metric, metricUuid, relo
 
     if (!metricEntities) {
         const sourceTypeName = getSourceTypeName(source, dataModel)
-        if (getMetricScale(metric, dataModel) === "rating") {
-            // A rating is a single value and not a count of things, so there is nothing to show details of
+        const singleValue = SINGLE_VALUE_SCALES[getMetricScale(metric, dataModel)]
+        if (singleValue) {
             return (
                 <InfoMessage title="No measurement details">
-                    {`${sourceTypeName} reports a rating as a single value, so there are no measurement details to show.`}
+                    {`${sourceTypeName} reports a ${singleValue} as a single value, so there are no measurement details to show.`}
                 </InfoMessage>
             )
         }
