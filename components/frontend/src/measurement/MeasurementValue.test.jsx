@@ -209,6 +209,29 @@ it("shows ignored measurement entities", async () => {
     await expectTextAfterWait(/Ignored foo/)
 })
 
+it("shows temporarily suppressed measurement entities", async () => {
+    renderMeasurementValue({
+        status: "target_met",
+        unit_singular: "foo",
+        latestMeasurement: {
+            start: "2022-01-16T00:31:00",
+            end: "2022-01-16T00:51:00",
+            count: { value: "1" },
+            sources: [
+                {
+                    entities: [{ key: "entity1" }, { key: "entity2" }],
+                    entity_user_data: {
+                        entity1: { status: "false_positive" },
+                        entity2: { status: "temporarily_suppressed", status_end_date: "3000-01-01" },
+                    },
+                },
+            ],
+        },
+    })
+    await hoverText(/1/)
+    await expectTextAfterWait(/Marked as false positive: 1. Temporarily suppressed: 1./)
+})
+
 it("does not show ignored measurement entities whose status end date has passed", async () => {
     renderMeasurementValue({
         status: "target_met",

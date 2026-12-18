@@ -2,7 +2,7 @@ import { string } from "prop-types"
 
 import { entityPropType, entityStatusPropType, sourcePropType } from "../sharedPropTypes"
 
-export const IGNORABLE_SOURCE_ENTITY_STATUSES = ["false_positive", "fixed", "wont_fix"]
+export const IGNORABLE_SOURCE_ENTITY_STATUSES = ["false_positive", "fixed", "wont_fix", "temporarily_suppressed"]
 
 export const SOURCE_ENTITY_STATUS_NAME = {
     unconfirmed: "Unconfirmed",
@@ -10,6 +10,7 @@ export const SOURCE_ENTITY_STATUS_NAME = {
     fixed: "Fixed",
     false_positive: "False positive",
     wont_fix: "Won't fix",
+    temporarily_suppressed: "Temporarily suppressed",
 }
 
 export const SOURCE_ENTITY_STATUS_ACTION = {
@@ -18,6 +19,7 @@ export const SOURCE_ENTITY_STATUS_ACTION = {
     fixed: "Mark as fixed",
     false_positive: "Mark as false positive",
     wont_fix: "Mark as won't fix",
+    temporarily_suppressed: "Temporarily suppressed", // Only Quality-time can temporarily suppress entities
 }
 
 export const SOURCE_ENTITY_STATUS_DESCRIPTION = {
@@ -27,10 +29,20 @@ export const SOURCE_ENTITY_STATUS_DESCRIPTION = {
     false_positive:
         "False positive means an entity has been incorrectly identified as a problem and should be ignored.",
     wont_fix: "Won't fix means that an entity can be ignored because it will not be fixed.",
+    temporarily_suppressed:
+        "Temporarily suppressed means that a new entity is ignored for a number of days, as configured in the source, to give developers the opportunity to fix it.",
+}
+
+function dateHasPassed(dateString) {
+    return new Date(dateString) < new Date()
 }
 
 export function entityStatus(source, entity) {
-    return source.entity_user_data?.[entity.key]?.status ?? "unconfirmed"
+    const status = source.entity_user_data?.[entity.key]?.status ?? "unconfirmed"
+    if (status === "temporarily_suppressed" && dateHasPassed(entityStatusEndDate(source, entity))) {
+        return "unconfirmed" // Temporary suppressions are set by Quality-time and expire into unconfirmed
+    }
+    return status
 }
 entityStatus.propTypes = {
     source: sourcePropType,
@@ -66,9 +78,7 @@ entityUserData.propTypes = {
 }
 
 export function entityCanBeIgnored(status, statusEndDateString) {
-    const statusEndDate = new Date(statusEndDateString)
-    const now = new Date()
-    if (statusEndDate < now) {
+    if (dateHasPassed(statusEndDateString)) {
         return false
     }
     return IGNORABLE_SOURCE_ENTITY_STATUSES.includes(status)

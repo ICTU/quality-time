@@ -15,6 +15,7 @@ class DefaultAttributesTest(DataModelTestCase):
             "password": "",  # nosec
             "private_token": "",  # nosec
             "severities": ["low", "medium", "high"],
+            "temporary_suppression": "0",
             "url": "",
             "username": "",
         }

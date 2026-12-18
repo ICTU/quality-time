@@ -3,7 +3,7 @@
 import unittest
 from datetime import datetime, timedelta
 
-from dateutil.tz import tzutc
+from dateutil.tz import tzlocal, tzutc
 
 from shared.model.entity_user_data import EntityUserData
 
@@ -46,6 +46,23 @@ class EntityUserDataTest(unittest.TestCase):
         for status in (None, "unconfirmed", "confirmed"):
             with self.subTest(status=status):
                 self.assertFalse(EntityUserData(status=status).is_ignored())
+
+    def test_temporarily_suppressed(self):
+        """Test that temporarily suppressed entities are ignored until the status end date."""
+        entity_user_data = EntityUserData.temporarily_suppressed(days=3)
+        expected_end_date = str((datetime.now(tz=tzlocal()) + timedelta(days=3)).date())
+        expected = {
+            "status": "temporarily_suppressed",
+            "status_end_date": expected_end_date,
+            "excluded": True,
+            "exclusion_end_date": expected_end_date,
+        }
+        self.assertEqual(expected, entity_user_data)
+        self.assertTrue(entity_user_data.is_ignored())
+
+    def test_temporary_suppression_has_ended(self):
+        """Test that temporarily suppressed entities are not ignored after the status end date has passed."""
+        self.assertFalse(EntityUserData(status="temporarily_suppressed", status_end_date=self.past).is_ignored())
 
     def test_status_end_date_in_the_future(self):
         """Test that entities are ignored as long as the status end date has not passed."""

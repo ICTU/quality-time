@@ -1,5 +1,7 @@
 """Data model sources."""
 
+from shared_data_model.parameters import TemporarySuppression
+
 from .anchore import ANCHORE, ANCHORE_JENKINS_PLUGIN
 from .axe import AXE_CORE, AXE_CSV, AXE_HTML_REPORTER
 from .azure_devops import AZURE_DEVOPS
@@ -94,3 +96,11 @@ SOURCES = {
     "trivy_json": TRIVY_JSON,
     "visual_studio_trx": VISUAL_STUDIO_TRX,
 }
+
+# Allow for temporarily suppressing new measurement entities for each metric for which the source has entities:
+for source in SOURCES.values():
+    if source.entities:
+        source.parameters = {
+            **source.parameters,
+            "temporary_suppression": TemporarySuppression(metrics=list(source.entities.keys())),
+        }

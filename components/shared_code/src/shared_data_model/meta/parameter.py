@@ -121,8 +121,9 @@ class ParameterGroup(NamedModel):
     parameters: list[str] = Field(default_factory=list)
 
 
-# Define a default parameter layout that works for most sources. It consists of a group of location parameters and
-# a second group without an explicit list of parameters, meaning it contains all the other parameters for the source.
+# Define a default parameter layout that works for most sources. It consists of a group of location parameters,
+# a group without an explicit list of parameters, meaning it contains all the other parameters for the source, and a
+# group with the parameter to temporarily suppress new measurement entities.
 
 DEFAULT_PARAMETER_LAYOUT = {
     "location": ParameterGroup(
@@ -139,4 +140,5 @@ DEFAULT_PARAMETER_LAYOUT = {
         ],
     ),
     "filter": ParameterGroup(name="Source filters"),
+    "suppression": ParameterGroup(name="Temporary suppression", parameters=["temporary_suppression"]),
 }

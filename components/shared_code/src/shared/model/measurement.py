@@ -249,6 +249,11 @@ class Measurement(dict):
         for old_source, new_source in self.source_pairs(measurement):
             new_source.copy_entity_user_data(old_source)
 
+    def suppress_new_entities(self, measurement: Measurement) -> None:  # pragma: no feature-test-cover
+        """Temporarily suppress the entities of this measurement that are not present in the previous measurement."""
+        for old_source, new_source in self.source_pairs(measurement):
+            new_source.suppress_new_entities(old_source)
+
     def source_pairs(
         self, previous_measurement: Measurement
     ) -> list[tuple[Source, Source]]:  # pragma: no feature-test-cover

@@ -85,7 +85,11 @@ function ignoredEntitiesMessage(measurement, unit) {
     let details = ""
     for (const [status, statusCount] of Object.entries(count)) {
         if (statusCount > 0) {
-            details += `Marked as ${SOURCE_ENTITY_STATUS_NAME[status].toLowerCase()}: ${statusCount}. `
+            const statusName = SOURCE_ENTITY_STATUS_NAME[status]
+            details +=
+                status === "temporarily_suppressed"
+                    ? `${statusName}: ${statusCount}. `
+                    : `Marked as ${statusName.toLowerCase()}: ${statusCount}. `
         }
     }
     return (
