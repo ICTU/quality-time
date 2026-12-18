@@ -94,10 +94,13 @@ export function ReportDashboard({ dates, measurements, onClick, onClickTag, relo
         <CardDashboard
             cards={subjectCards.concat(tagCards.concat(extraCards))}
             initialLayout={report.layout}
-            saveLayout={function (newLayout) {
-                /* v8 ignore next -- @preserve: only fires after a real drag, which jsdom + react-grid-layout can't simulate cleanly */
-                setReportAttribute(report.report_uuid, "layout", newLayout, reload)
-            }}
+            saveLayout={
+                /* v8 ignore start -- @preserve: only fires after a real drag, which jsdom + react-grid-layout can't simulate cleanly */
+                function (newLayout) {
+                    setReportAttribute(report.report_uuid, "layout", newLayout, reload)
+                }
+                /* v8 ignore stop */
+            }
         />
     )
 }
