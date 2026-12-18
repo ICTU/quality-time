@@ -59,7 +59,7 @@ class SigridTestCase(SourceCollectorTestCase):
     }
 
     def setUp(self):
-        """Extend to add generic test fixtures."""
+        """Extend to set the customer and system that the collectors under test report on."""
         super().setUp()
         self.set_source_parameter("customer", "Customer")
         self.set_source_parameter("system", "System")

@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, cast
 from dateutil.tz import tzutc
 from packaging.version import Version
 
-from shared.model.measurement import Measurement, RatingScaleMeasurement, VersionNumberScaleMeasurement
+from shared.model.measurement import FloatRatingScaleMeasurement, Measurement, VersionNumberScaleMeasurement
 from shared.model.metric import Metric
 from shared.model.source import Source
 
@@ -121,10 +121,10 @@ class CountScaleMeasurementTest(MeasurementTestCase):
         self.assertEqual("debt_target_met", count_scale.status())
 
 
-class RatingScaleMeasurementTest(MeasurementTestCase):
-    """Tests for the rating scale."""
+class FloatRatingScaleMeasurementTest(MeasurementTestCase):
+    """Tests for the float rating scale."""
 
-    def rating_measurement(self, *values: str) -> RatingScaleMeasurement:
+    def rating_measurement(self, *values: str) -> FloatRatingScaleMeasurement:
         """Create a rating scale measurement fixture with one source per value."""
         sources = {
             SOURCE_ID: cast("Source", {"type": "sigrid"}),
@@ -132,7 +132,7 @@ class RatingScaleMeasurementTest(MeasurementTestCase):
         }
         metric = self.metric(metric_type="duplication_rating", sources=sources)
         measurement = Measurement(metric, sources=[{"source_uuid": SOURCE_ID, "value": value} for value in values])
-        return cast(RatingScaleMeasurement, measurement.scale_measurement("rating"))
+        return cast(FloatRatingScaleMeasurement, measurement.scale_measurement("float_rating"))
 
     def test_calculate_value(self):
         """Test that the rating is parsed as a decimal number, unlike the values of the count scale."""
@@ -162,7 +162,7 @@ class RatingScaleMeasurementTest(MeasurementTestCase):
         self.assertTrue(rating._better_or_equal(None, None))  # noqa: SLF001
 
     def rating_status(self, value: str) -> Measurement:
-        """Create a measurement fixture for a metric with the rating scale."""
+        """Create a measurement fixture for a metric with the float rating scale."""
         metric = self.metric(
             metric_type="duplication_rating",
             sources={SOURCE_ID: cast("Source", {"type": "sigrid"})},
@@ -175,16 +175,16 @@ class RatingScaleMeasurementTest(MeasurementTestCase):
     def test_status_target_met(self):
         """Test that a rating better than the target meets the target."""
         measurement = self.rating_status("4.6")
-        self.assertEqual("4.6", measurement["rating"]["value"])
-        self.assertEqual("target_met", measurement["rating"]["status"])
+        self.assertEqual("4.6", measurement["float_rating"]["value"])
+        self.assertEqual("target_met", measurement["float_rating"]["status"])
 
     def test_status_near_target_met(self):
         """Test that a rating between the near target and the target almost meets the target."""
-        self.assertEqual("near_target_met", self.rating_status("3.5")["rating"]["status"])
+        self.assertEqual("near_target_met", self.rating_status("3.5")["float_rating"]["status"])
 
     def test_status_target_not_met(self):
         """Test that a rating below the near target does not meet the target."""
-        self.assertEqual("target_not_met", self.rating_status("2.5")["rating"]["status"])
+        self.assertEqual("target_not_met", self.rating_status("2.5")["float_rating"]["status"])
 
 
 class VersionNumberScaleMeasurementTest(MeasurementTestCase):

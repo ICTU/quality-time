@@ -32,8 +32,8 @@ const dataModel = {
         duplication_rating: {
             direction: ">",
             name: "Duplication rating",
-            default_scale: "rating",
-            scales: ["rating"],
+            default_scale: "float_rating",
+            scales: ["float_rating"],
         },
     },
 }
