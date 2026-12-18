@@ -158,6 +158,17 @@ class Days(IntegerParameter):
     min_value: str = "1"
 
 
+class TemporarySuppression(IntegerParameter):
+    """Number of days to temporarily suppress new entities."""
+
+    name: str = "Number of days to temporarily suppress new measurement entities"
+    help: str | None = (
+        "New measurement entities are ignored, crossed out, and given the status 'Temporarily suppressed' for this "
+        "number of days. Set to 0 to disable."
+    )
+    unit: Unit | str | None = Unit.DAYS
+
+
 class FixAvailability(MultipleChoiceWithDefaultsParameter):
     """Fix availability for security warnings."""
 

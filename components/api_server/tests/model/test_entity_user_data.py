@@ -71,6 +71,13 @@ class SetAttributeTest(unittest.TestCase):
             description,
         )
 
+    def test_set_status_of_temporarily_suppressed_entity(self):
+        """Test that setting the status of a temporarily suppressed entity replaces the status and end date."""
+        deadline = (now() + timedelta(days=180)).date()
+        entity_user_data = EntityUserData.temporarily_suppressed(days=7)
+        self.set_attribute(entity_user_data, "status", "false_positive")
+        self.assertEqual(self.expected_user_entity_data(deadline), entity_user_data)
+
     def test_set_status_uses_the_desired_response_times_of_the_report(self):
         """Test that the status end date is derived from the desired response times of the report."""
         deadline = (now() + timedelta(days=10)).date()

@@ -28,9 +28,7 @@ def create_measurement(database: Database, measurement_data: dict) -> None:
     if not measurement.sources_exist():
         return  # Measurement has sources that the metric does not have, must've been deleted while being measured
     if latest:
-        if latest_successful := latest_measurement(database, metric, skip_measurements_with_error=True):
-            measurement.copy_entity_first_seen_timestamps(latest_successful)
-        measurement.copy_entity_user_data(latest if latest_successful is None else latest_successful)
+        copy_entity_data_from_previous_measurements(database, measurement, latest)
         measurement.update_measurement()  # Update the scales so we can compare the two measurements
         if measurement.equals(latest) and no_measurement_requested_after(latest):
             # If the new measurement is equal to the latest one and no measurement update was requested, merge the
@@ -47,6 +45,31 @@ def create_measurement(database: Database, measurement_data: dict) -> None:
         ):
             measurement.copy_entity_user_data(Measurement(original_metric, original_measurement))
     insert_new_measurement(database, measurement)
+
+
+def copy_entity_data_from_previous_measurements(
+    database: Database, measurement: Measurement, latest: Measurement
+) -> None:
+    """Copy the entity data from the previous measurements and temporarily suppress new entities."""
+    if latest_successful := latest_measurement(database, measurement.metric, skip_measurements_with_error=True):
+        measurement.copy_entity_first_seen_timestamps(latest_successful)
+    measurement.copy_entity_user_data(latest if latest_successful is None else latest_successful)
+    latest_is_successful = latest_successful is not None and latest_successful["_id"] == latest["_id"]
+    if latest_is_successful and source_parameters_unchanged(latest, measurement):
+        measurement.suppress_new_entities(latest)
+
+
+def source_parameters_unchanged(latest: Measurement, measurement: Measurement) -> bool:
+    """Return whether the source parameters didn't change since the latest measurement.
+
+    Don't suppress new entities if the parameters changed, because the entities are probably new as a result of the
+    change, for example because the user changed a filter. Only the latest measurement has a source parameter hash, so
+    if the latest measurement has errors, we can't tell whether the parameters changed since the latest successful
+    measurement. Hence, the caller should only suppress new entities if the latest measurement was successful.
+    """
+    return (
+        bool(parameter_hash := measurement.source_parameter_hash()) and parameter_hash == latest.source_parameter_hash()
+    )
 
 
 def update_measurement_end(database: Database, measurement_id: MeasurementId) -> None:  # pragma: no feature-test-cover

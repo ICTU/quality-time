@@ -84,10 +84,57 @@ class SourceTest(unittest.TestCase):
         self.assertEqual("2023-07-17", source2["entities"][1]["first_seen"])
 
 
+class SourceSuppressNewEntitiesTest(unittest.TestCase):
+    """Test the temporary suppression of new entities."""
+
+    def setUp(self):
+        """Set up the source fixtures."""
+        super().setUp()
+        self.parameters: dict[str, str | None] = {"temporary_suppression": "7"}
+        metric = Metric({}, {"sources": {SOURCE_ID: {"parameters": self.parameters}}}, METRIC_ID)
+        self.previous_source = Source(SOURCE_ID, metric, {"source_uuid": SOURCE_ID, "entities": [{"key": "old"}]})
+        new_entities = [{"key": "old"}, {"key": "new"}]
+        self.source = Source(SOURCE_ID, metric, {"source_uuid": SOURCE_ID, "entities": new_entities})
+
+    def suppressed_entity_keys(self) -> set[str]:
+        """Suppress the new entities and return the keys of the suppressed entities."""
+        self.source.suppress_new_entities(self.previous_source)
+        entity_user_data = self.source.get("entity_user_data", {})
+        return {key for key, data in entity_user_data.items() if data.get("status") == "temporarily_suppressed"}
+
+    def test_suppress_new_entity(self):
+        """Test that a new entity is suppressed."""
+        self.assertEqual({"new"}, self.suppressed_entity_keys())
+
+    def test_do_not_suppress_entity_with_user_data(self):
+        """Test that a new entity that already has user data, for example because it reappeared, is not suppressed."""
+        self.source["entity_user_data"] = {"new": {"status": "confirmed"}}
+        self.assertEqual(set(), self.suppressed_entity_keys())
+        self.assertEqual({"status": "confirmed"}, self.source["entity_user_data"]["new"])
+
+    def test_do_not_suppress_entity_with_changed_key(self):
+        """Test that an entity whose key changed is not suppressed."""
+        self.source["entities"][1]["old_key"] = "old"
+        self.assertEqual(set(), self.suppressed_entity_keys())
+
+    def test_do_not_suppress_without_parameter(self):
+        """Test that new entities are not suppressed if the temporary suppression parameter has no value."""
+        for value in (None, "", "0", "-1", "not a number"):
+            with self.subTest(value=value):
+                self.parameters["temporary_suppression"] = value
+                self.assertEqual(set(), self.suppressed_entity_keys())
+                self.assertNotIn("entity_user_data", self.source)
+
+    def test_do_not_suppress_if_previous_source_has_no_entities(self):
+        """Test that new entities are not suppressed if the previous source has no entities, e.g. due to an error."""
+        del self.previous_source["entities"]
+        self.assertEqual(set(), self.suppressed_entity_keys())
+
+
 class SourceValueOfEntitiesToIgnoreTest(DataModelTestCase):
     """Test the value of the entities to ignore."""
 
-    IGNORED_STATUSES = ("fixed", "false_positive", "wont_fix")
+    IGNORED_STATUSES = ("fixed", "false_positive", "wont_fix", "temporarily_suppressed")
     NOT_IGNORED_STATUSES = ("unconfirmed", "confirmed")
 
     def setUp(self):

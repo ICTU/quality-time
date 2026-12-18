@@ -92,7 +92,8 @@ function sourceEntitiesHeaders(
     const entityNamePlural = metricEntities.name_plural
     const entityNameOrNames = nrIgnoredEntities === 1 ? entityNameSingular : entityNamePlural
     const hasOrHave = nrIgnoredEntities === 1 ? "has" : "have"
-    const tooltip = `${action} the ${nrIgnoredEntities} ${entityNameOrNames} that ${hasOrHave} been marked as fixed, false positive, or won't fix.`
+    const isOrAre = nrIgnoredEntities === 1 ? "is" : "are"
+    const tooltip = `${action} the ${nrIgnoredEntities} ${entityNameOrNames} that ${hasOrHave} been marked as fixed, false positive, or won't fix, or that ${isOrAre} temporarily suppressed.`
     return (
         <TableRow>
             <TableCell sx={{ paddingRight: "6px" }}>
