@@ -53,6 +53,16 @@ const dataModel = {
             unit_singular: "item",
         },
         metric_type_without_unit: {},
+        rating_metric_type: {
+            default_scale: "float_rating",
+            scales: ["float_rating"],
+            unit: "stars",
+            unit_singular: "star",
+        },
+        version_number_metric_type: {
+            default_scale: "version_number",
+            scales: ["version_number"],
+        },
     },
 }
 
@@ -175,6 +185,28 @@ it("renders a message if the metric does not support measurement entities and ha
     })
     expectText(/Measurement details not supported/)
     expectText(/Showing individual entities is not supported when using Source type without entities as source./)
+})
+
+it("renders a message if the metric has a rating scale, as a rating has no measurement details", async () => {
+    renderSourceEntities({
+        metric: {
+            type: "rating_metric_type",
+            sources: { source_uuid: { type: "source_type_without_entities" } },
+        },
+    })
+    expectText(/No measurement details/)
+    expectText(/Source type without entities reports a rating as a single value/)
+})
+
+it("renders a message if the metric has a version number scale, as a version number has no measurement details", async () => {
+    renderSourceEntities({
+        metric: {
+            type: "version_number_metric_type",
+            sources: { source_uuid: { type: "source_type_without_entities" } },
+        },
+    })
+    expectText(/No measurement details/)
+    expectText(/Source type without entities reports a version number as a single value/)
 })
 
 it("renders a message if the metric does not have measurement entities", async () => {
