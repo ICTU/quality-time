@@ -71,8 +71,29 @@ class Source(dict):
                 entity_user_data.mark_orphaned()
             self.setdefault("entity_user_data", {})[entity_key] = entity_user_data
 
+    def suppress_new_entities(self, source: Source) -> None:  # pragma: no feature-test-cover
+        """Temporarily suppress the entities of this source that are not present in the previous source."""
+        if (days := self._temporary_suppression_days()) <= 0 or "entities" not in source:
+            return
+        previous_entity_keys = {entity["key"] for entity in source["entities"]}
+        for entity in self.get("entities", []):
+            key = entity["key"]
+            if key in previous_entity_keys or entity.get("old_key") in previous_entity_keys:
+                continue  # The entity is not new
+            if key in self.get("entity_user_data", {}):
+                continue  # The entity has user data already, for example because it disappeared and then reappeared
+            self.setdefault("entity_user_data", {})[key] = EntityUserData.temporarily_suppressed(days)
+
+    def _temporary_suppression_days(self) -> int:  # pragma: no feature-test-cover
+        """Return the number of days to temporarily suppress new entities, as configured by the user."""
+        parameters = self.metric.sources_dict[self["source_uuid"]].get("parameters", {})
+        try:
+            return int(parameters.get("temporary_suppression") or 0)
+        except ValueError:
+            return 0
+
     def value_of_entities_to_ignore(self) -> int:
-        """Return the value of ignored entities, i.e. entities marked as fixed, false positive or won't fix.
+        """Return the value of ignored entities, e.g. entities marked as false positive or temporarily suppressed.
 
         If the entities have a measured attribute, return the sum of the measured attributes of the ignored
         entities, otherwise return the number of ignored attributes. For example, if the metric is the number of ready

@@ -203,6 +203,31 @@ class MeasurementTest(MeasurementTestCase):
             if source["source_uuid"] == SOURCE_ID:
                 self.assertIn("entity_user_data", source)
 
+    def test_suppress_new_entities(self):
+        """Test that new entities are temporarily suppressed and not counted."""
+        source = {"type": "azure_devops", "parameters": {"temporary_suppression": "7"}}
+        metric = self.metric(metric_type="issues", sources={SOURCE_ID: cast(Source, source)})
+        measurement_1 = Measurement(
+            metric, sources=[{"source_uuid": SOURCE_ID, "type": "azure_devops", "entities": [{"key": "old"}]}]
+        )
+        measurement_2 = Measurement(
+            metric,
+            sources=[
+                {
+                    "source_uuid": SOURCE_ID,
+                    "type": "azure_devops",
+                    "value": "2",
+                    "entities": [{"key": "old"}, {"key": "new"}],
+                    "parse_error": None,
+                    "connection_error": None,
+                },
+            ],
+        )
+        measurement_2.suppress_new_entities(measurement_1)
+        measurement_2.update_measurement()
+        self.assertEqual(["new"], list(measurement_2.sources()[0]["entity_user_data"].keys()))
+        self.assertEqual("1", measurement_2.value())
+
     def test_entity_user_data_from_copied_source(self):
         """Copy the user data from a copied source."""
         measurement_1 = Measurement(

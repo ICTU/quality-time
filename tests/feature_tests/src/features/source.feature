@@ -68,6 +68,12 @@ Feature: source
     Then the metric's first source has name "B"
     And the metric's last source has name "A"
 
+  Scenario: change the temporary suppression source parameter
+    Given an existing metric with type "user_story_points"
+    And an existing source with type "azure_devops"
+    When the client sets the source parameter temporary_suppression to "7"
+    Then the source parameter temporary_suppression equals "7"
+
   Scenario: change source parameter
     Given an existing source with type "axecsv"
     When the client sets the source parameter url to "https://github.com"

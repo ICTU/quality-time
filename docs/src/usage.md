@@ -387,6 +387,12 @@ When clicking on one of the entities, it can be expanded and edited. Options are
 
 When setting the status of an entity, the end date of that status is also set. By default, the status end date is set to 180 days after the current date for confirmed, false positive, and won't fix. The status end date for fixed is 7 days as 'fixed' means the entity should disappear shortly. These defaults can be customized, see the [Desired reaction times](#desired-reaction-times) section below.
 
+To give developers the opportunity to fix new entities before they count, *Quality-time* can temporarily suppress new entities. Configure the number of days to suppress new entities in the 'Temporary suppression' group of the source parameters. The default is 0 days, meaning that new entities are not suppressed. When a source reports an entity that was not present in the previous successful measurement, *Quality-time* gives the entity the status 'Temporarily suppressed' and sets the status end date to the current date plus the configured number of days. Temporarily suppressed entities are crossed out and subtracted from the measurement value, just like entities marked as fixed, false positive, or won't fix. After the status end date has passed, the entity counts again and its status is shown as 'Unconfirmed'. Users can change the status of temporarily suppressed entities like the status of any other entity.
+
+```{note}
+*Quality-time* does not suppress entities in the first measurement of a source, nor in the first measurement after the source parameters of the metric have been changed, because in those cases entities are probably new as a result of adding the source or changing its parameters. For the same reason, *Quality-time* does not suppress entities in the first successful measurement after a failed measurement, because it cannot tell whether the source parameters were changed in the meantime. Entities that already have a status, for example because they disappeared and then reappeared, are not suppressed either. Changing the number of days to suppress new entities does not affect entities that are already suppressed.
+```
+
 ## Customizing quality reports
 
 You can customize quality reports by changing the dashboard layout, by changing the desired metric reaction times, by filtering metrics, and by filtering metric entities.
@@ -421,7 +427,9 @@ When showing multiple dates in the metric table (this can be done via the Settin
 
 #### Desired time after which to review measurement entities
 
-Measurement entities (violations, issues, security warnings, etc.) can have one of five possible status: unconfirmed, confirmed, fixed, false positive, and won't fix. When setting the state of a measurement entity to a state other than unconfirmed, the end date of the status is also set. The reason is to encourage the status of measurement entities to be periodically reviewed. The default values can be changed.
+Measurement entities (violations, issues, security warnings, etc.) can have one of six possible status: unconfirmed, confirmed, fixed, false positive, won't fix, and temporarily suppressed. When setting the state of a measurement entity to a state other than unconfirmed, the end date of the status is also set. The reason is to encourage the status of measurement entities to be periodically reviewed. The default values can be changed.
+
+Only *Quality-time* itself can set the status of a measurement entity to temporarily suppressed. The end date of that status is determined by the number of days to suppress new entities, as configured in the source parameters, and not by a desired reaction time. See the [Configuring entities](#configuring-entities) section above.
 
 ```{index} Trend table
 ```

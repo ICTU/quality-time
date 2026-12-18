@@ -98,3 +98,15 @@ Feature: measurement entities
       | 1   | 100          |
     And the client sets the orphaned_since of entity 1 to "2026-01-01"
     Then the server returns a 400
+
+  Scenario: a temporarily suppressed entity is not counted until a user changes its status
+    Given an existing metric with type "user_story_points"
+    And an existing source with type "azure_devops"
+    When the collector measures "120" with entity 1 temporarily suppressed
+      | key | story_points |
+      | 1   | 100          |
+      | 2   | 20           |
+    And the client sets the rationale of entity 1 to "New"
+    Then the metric status is "target_not_met"
+    When the client sets the status of entity 1 to "unconfirmed"
+    Then the metric status is "target_met"

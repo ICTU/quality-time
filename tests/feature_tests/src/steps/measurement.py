@@ -66,6 +66,19 @@ def measure(context: Context, number: str, status: str = "target_met", total: st
     context.database.measurements.insert_one(measurement)
 
 
+@when('the collector measures "{number}" with entity {key} temporarily suppressed')
+def measure_with_temporarily_suppressed_entity(context: Context, number: str, key: str) -> None:
+    """Enter a measurement with a temporarily suppressed entity into the measurement collection in the database.
+
+    Normally, the collector suppresses new entities, but the feature tests bypass the collector.
+    """
+    measurement = create_measurement(context, "target_met", number, "100")
+    end_date = str((datetime.now(tz=tzutc()) + timedelta(days=7)).date())
+    entity_user_data = {"status": "temporarily_suppressed", "status_end_date": end_date}
+    measurement["sources"][0]["entity_user_data"] = {key: entity_user_data}
+    context.database.measurements.insert_one(measurement)
+
+
 @when("the collector measures issue '{issue_id}' status '{name}'")
 @when("the collector measures '{number}' with issue '{issue_id}' status '{name}'")
 def measure_issue_status(context: Context, issue_id: str, name: str, number: str = "10") -> None:

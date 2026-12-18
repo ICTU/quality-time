@@ -1,8 +1,9 @@
 """Entity user data model class."""
 
 from datetime import UTC, datetime, timedelta
-from typing import ClassVar, cast
+from typing import ClassVar, Self, cast
 
+from shared.utils.date_time import now
 from shared.utils.functions import iso_timestamp
 
 
@@ -14,9 +15,18 @@ class EntityUserData(dict):
     measurement, if applicable, so that user data of entities that stay away can eventually be removed.
     """
 
-    STATUSES_TO_IGNORE: ClassVar[tuple[str, ...]] = ("fixed", "false_positive", "wont_fix")
+    STATUSES_TO_IGNORE: ClassVar[tuple[str, ...]] = ("fixed", "false_positive", "wont_fix", "temporarily_suppressed")
     # Keep user data of entities that disappeared from the measurement around for a while, in case they return:
     MAX_TIMEDELTA_TO_KEEP_ORPHANED: ClassVar[timedelta] = timedelta(days=21)
+
+    @classmethod
+    def temporarily_suppressed(cls, days: int) -> Self:
+        """Return entity user data for a new entity that is temporarily suppressed for the number of days."""
+        entity_user_data = cls(
+            status="temporarily_suppressed", status_end_date=str((now() + timedelta(days=days)).date())
+        )
+        entity_user_data.set_exclusion_attributes()
+        return entity_user_data
 
     @property
     def status(self) -> str | None:
