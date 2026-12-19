@@ -7,7 +7,7 @@ orbs:
 jobs:
   unittests:
     docker:
-      - image: cimg/python:3.15.2-node@sha256:6ff193dc494a39a636bf39dc12effdd2af0528599c13c0bd0666a0d2495b6ce7
+      - image: cimg/python:3.15.3-node@sha256:cf13b0c02db1fcf770b7996dcedc5a2157bb6277267fb6df1476067c7689fc40
         auth:
           username: $DOCKERHUB_USERNAME
           password: $DOCKERHUB_PASSWORD
