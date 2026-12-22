@@ -468,7 +468,7 @@ dev = [
     { name = "sphinx", specifier = "==9.2.0" },
     { name = "sphinx-design", specifier = "==0.8.0" },
     { name = "tools", virtual = "../tools/third_party" },
-    { name = "vale", specifier = "==3.29.0.0" },
+    { name = "vale", specifier = "==3.31.0.0" },
 ]
 
 [[package]]
@@ -1848,11 +1848,11 @@ wheels = [
 
 [[package]]
 name = "vale"
-version = "3.29.0.0"
+version = "3.31.0.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/29/8a/38b19c2aee230427feb2a0d9e0846384a810606bbefb2e9a3db7800f006e/vale-3.29.0.0.tar.gz", hash = "sha256:8456323511bcd45534b173ff1ce3cd7e9670e069b57bfdc40a65db226ddf3271", size = 5926, upload-time = "2026-11-30T08:25:43.818Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/67/e6/e717ffe9eafc17c84e5c7cb0a4a45b65e9e5a3b816245aaffba3123469f3/vale-3.31.0.0.tar.gz", hash = "sha256:156cee1ac5ec3c377d86239aa941c5eb5e9d146dac204933dd6990ae5dda4124", size = 5895, upload-time = "2026-12-14T17:03:05.116Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/2a/bf/a6af57c28d0873080498c74c8e61584b89e5326c435ab9ef529892612beb/vale-3.29.0.0-py3-none-any.whl", hash = "sha256:a008349c9036a685c38a6c9e5717cb1f23873bb535e545868a81c2193a685619", size = 6384, upload-time = "2026-11-30T08:25:42.835Z" },
+    { url = "https://files.pythonhosted.org/packages/76/44/a7f59af73e40dbaab74b82279a98e985dfe62ee3a7fd3167e7c23617c775/vale-3.31.0.0-py3-none-any.whl", hash = "sha256:a6b0497a6de9e618049a8a6704033bd209c08b77fd9cdf17a2b8aa3d098b123c", size = 6382, upload-time = "2026-12-14T17:03:04.166Z" },
 ]
 
 [[package]]
