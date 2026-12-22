@@ -52,7 +52,7 @@ spec:
       containers:
         - name: selenium
           # yamllint disable-line rule:line-length
-          image: selenium/standalone-firefox:161.0-20261124@sha256:a9ffaacdfabc017b9eadd5e48846f43e252ad53e4ca0a5945820151222d0880b
+          image: selenium/standalone-firefox:162.0-20261212@sha256:8909c29679032bf1473f13698e0b15330155ac377f56acb52c57fd359789f505
           ports:
             - containerPort: 4444
           # Selenium/Firefox takes a while to bind port 4444; without a readiness probe Kubernetes marks the

@@ -83,7 +83,7 @@ jobs:
       - name: Generate changes for this release
         run: tools/release/src/latest_release_changelog.py docs/src/changelog.md > ${{ github.workspace }}-CHANGELOG.txt
       - name: Create GitHub release # zizmor: ignore[superfluous-actions]
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           prerelease: ${{ contains(github.ref_name, 'rc') }}
           body_path: ${{ github.workspace }}-CHANGELOG.txt
