@@ -89,3 +89,20 @@ class SourceTest(MetaModelTestCase):
             "Source Source has identifying parameter token but parameter token is a password",
             **extra_model_kwargs,
         )
+
+    def test_issue_tracker_parameters_without_issue_tracker(self):
+        """Test that a source that is not an issue tracker can not have issue tracker parameters."""
+        self.check_source_validation_error(
+            "Source Source has issue tracker parameters but is not an issue tracker",
+            parameters={},
+            issue_tracker_parameters=["url"],
+        )
+
+    def test_unknown_issue_tracker_parameter(self):
+        """Test that issue tracker parameters must be known."""
+        self.check_source_validation_error(
+            "Source Source has unknown issue tracker parameter unknown",
+            parameters={},
+            issue_tracker=True,
+            issue_tracker_parameters=["url", "unknown"],
+        )

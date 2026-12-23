@@ -5,7 +5,13 @@ from datetime import timedelta
 from shared.model.report import Report as SharedReport
 from shared.utils.date_time import now
 
-from .issue_tracker import IssueParameters, IssueTracker, IssueTrackerCredentials
+from .issue_tracker import (
+    IssueParameters,
+    IssueTracker,
+    IssueTrackerCredentials,
+    JiraIssueTracker,
+    NullIssueTracker,
+)
 
 
 class Report(SharedReport):
@@ -14,6 +20,8 @@ class Report(SharedReport):
     def issue_tracker(self) -> IssueTracker:
         """Return the issue tracker of the report."""
         issue_tracker_data = self.get("issue_tracker", {})
+        if issue_tracker_data.get("type") != "jira":
+            return NullIssueTracker()
         parameters = issue_tracker_data.get("parameters", {})
         url = parameters.get("url", "")
         api_version = parameters.get("api_version", "v2")
@@ -28,7 +36,7 @@ class Report(SharedReport):
             parameters.get("password", ""),
             parameters.get("private_token", ""),
         )
-        return IssueTracker(url, api_version, issue_parameters, credentials)
+        return JiraIssueTracker(url, issue_parameters, credentials, api_version)
 
     def deadline(self, status: str) -> str | None:
         """Return the deadline for metrics or measurement entities with the given status."""

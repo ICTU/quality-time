@@ -62,6 +62,19 @@ JIRA = Source(
     "management.",
     url=HttpUrl("https://www.atlassian.com/software/jira"),
     issue_tracker=True,
+    issue_tracker_parameters=[
+        "url",
+        "username",
+        "password",
+        "private_token",
+        "api_version",
+        "project_key",
+        "issue_type",
+        "epic_link",
+        "issue_labels",
+        "story_points_field",
+    ],
+    issue_labels_help="Spaces in labels are allowed here, but they will be replaced by underscores in Jira",
     parameters={
         "api_version": APIVersion(
             values=["v2", "v3"],

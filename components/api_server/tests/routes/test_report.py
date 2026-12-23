@@ -134,6 +134,7 @@ class ReportIssueTrackerPostAttributeTest(ReportTestCase):
             updated_report["issue_tracker"],
         )
 
+    @patch("requests.get", Mock(side_effect=OSError))
     def test_post_report_issue_tracker_url(self, request):
         """Test that the issue tracker url can be changed."""
         self.report["issue_tracker"] = {"type": "jira"}

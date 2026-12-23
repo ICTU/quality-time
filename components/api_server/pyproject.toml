@@ -78,7 +78,7 @@ lint.per-file-ignores."src/main.py" = [
     "E402",
     "INP001", # https://docs.astral.sh/ruff/rules/implicit-namespace-package/ - false positive because this is the main script
 ]
-lint.per-file-ignores."src/model/issue_tracker.py" = [
+lint.per-file-ignores."src/model/issue_tracker/*.py" = [
     "BLE001", # https://docs.astral.sh/ruff/rules/blind-except/ - allow for catching blind exception `Exception`
 ]
 lint.per-file-ignores."tests/**/*.py" = [

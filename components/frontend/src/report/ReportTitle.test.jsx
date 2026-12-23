@@ -34,7 +34,13 @@ function ReportTitleWrapper({ issueTrackerType, permissions, tags }) {
         <DataModelContext
             value={{
                 config: { desired_response_times: desiredResponseTimes },
-                sources: { jira: { name: "Jira", issue_tracker: true } },
+                sources: {
+                    jira: {
+                        name: "Jira",
+                        issue_tracker: true,
+                        issue_tracker_parameters: ["url", "username", "password", "private_token"],
+                    },
+                },
             }}
         >
             <PermissionsContext value={permissions}>
