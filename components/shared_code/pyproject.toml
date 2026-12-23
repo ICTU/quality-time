@@ -1,13 +1,12 @@
 [project]
 name = "shared-code"
 version = "5.65.0"
-requires-python = ">=3.14"
+requires-python = ">=3.15"
 classifiers = [
     "Framework :: Bottle",
     "Framework :: Pydantic",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
     "Programming Language :: Python :: 3.16",
 ]

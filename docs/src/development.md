@@ -177,7 +177,7 @@ The application tests in theory test all components through the frontend, but un
 
 ```console
 docker compose up -d
-docker run -it -w `pwd` -v `pwd`:`pwd` --network=container:qualitytime_www_1 ghcr.io/astral-sh/uv:python3.14-bookworm tests/application_tests/test.sh
+docker run -it -w `pwd` -v `pwd`:`pwd` --network=container:qualitytime_www_1 ghcr.io/astral-sh/uv:python3.15-trixie tests/application_tests/test.sh
 ```
 
 In CI the application tests run against both a Docker Compose deployment (the `Application tests (Docker)` workflow) and a Kubernetes deployment (the `Application tests (Kubernetes)` workflow, which deploys the Helm chart to a minikube cluster). Both workflows build images from the tested branch, rather than pulling published images. The tests select their target through three environment variables, which default to the Docker Compose service names so the command above needs no extra configuration:

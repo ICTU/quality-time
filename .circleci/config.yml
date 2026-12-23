@@ -81,7 +81,7 @@ jobs:
           docker compose --progress quiet build && docker compose up -d
           docker ps
           docker run --quiet -it -w `pwd` -v `pwd`:`pwd` --network=container:quality-time-www-1 \
-            ghcr.io/astral-sh/uv:python3.14-bookworm tests/application_tests/test.sh
+            ghcr.io/astral-sh/uv:python3.15-trixie tests/application_tests/test.sh
           docker ps
           docker compose logs > build/containers.log
       - run:
