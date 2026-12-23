@@ -673,7 +673,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "compose-lint", specifier = "==1.11.1" },
-    { name = "update-time", specifier = "==0.0.66" },
+    { name = "update-time", specifier = "==0.0.68" },
     { name = "yamllint", specifier = "==1.38.0" },
     { name = "zizmor", specifier = "==1.33.1" },
 ]
@@ -1096,7 +1096,7 @@ wheels = [
 
 [[package]]
 name = "update-time"
-version = "0.0.66"
+version = "0.0.68"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cvss" },
@@ -1107,9 +1107,9 @@ dependencies = [
     { name = "rich" },
     { name = "tomlkit" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/bd/b5/4badf54cd5eddd2d737e3491874a425314b35aec6a0d92ebf77eea4a4315/update_time-0.0.66.tar.gz", hash = "sha256:5f0f771b20a135923419f2d331e62f6523df2575a0493293878aae76b04d8418", size = 315850, upload-time = "2026-12-10T08:39:27.727Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/43/7c/484c05e8b512f4d3efe0a2bdb3dab80714b625ab8ff6d9e862def85b2ee2/update_time-0.0.68.tar.gz", hash = "sha256:86163101429b6bbbad192ea09d28cc88b4f191e5e5709d268956215abc66bc6f", size = 307014, upload-time = "2026-12-15T19:50:27.672Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/59/54/bf72c6ed4ec8173a66f2042bf4cd5e05577def6be6f2adc15eaf34296153/update_time-0.0.66-py3-none-any.whl", hash = "sha256:b28c6bb4ecfe51a6e5a13e54049a17700c35a9551355f25057952649e6d7532d", size = 351778, upload-time = "2026-12-10T08:39:26.439Z" },
+    { url = "https://files.pythonhosted.org/packages/4f/59/f66334485b197b3d98d8ed2b9d9a15d071ab8130995915f3da5b00742a38/update_time-0.0.68-py3-none-any.whl", hash = "sha256:9bee09f6c3b7ecd91114e6f24054eb7a1f6b748a24ff3a6ae27f214e4f0a8f31", size = 344513, upload-time = "2026-12-15T19:50:26.406Z" },
 ]
 
 [[package]]
