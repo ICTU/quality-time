@@ -4,7 +4,7 @@ import io
 import logging
 import unittest
 import zipfile
-from typing import cast
+from typing import TYPE_CHECKING, cast
 from unittest.mock import DEFAULT as STOP_SENTINEL
 from unittest.mock import AsyncMock, Mock, PropertyMock, patch
 
@@ -16,6 +16,9 @@ from base_collectors import MetricCollector
 from model import MetricMeasurement
 
 from shared_test_code.fixtures import METRIC_ID
+
+if TYPE_CHECKING:
+    from collections.abc import Mapping
 
 
 class SourceCollectorTestCase(unittest.IsolatedAsyncioTestCase):
@@ -43,7 +46,7 @@ class SourceCollectorTestCase(unittest.IsolatedAsyncioTestCase):
     async def collect(  # noqa: PLR0913
         self,
         *,
-        get_request_json_return_value: dict | list | None = None,
+        get_request_json_return_value: Mapping | list | None = None,
         get_request_json_side_effect=None,
         get_request_side_effect=None,
         get_request_content: bytes = b"",
@@ -82,7 +85,7 @@ class SourceCollectorTestCase(unittest.IsolatedAsyncioTestCase):
 
     @staticmethod
     def __get_response(  # noqa: PLR0913, PLR0917
-        json_return_value: dict | list | None,
+        json_return_value: Mapping | list | None,
         json_side_effect,
         content: bytes,
         text: str,
