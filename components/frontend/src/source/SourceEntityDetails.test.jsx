@@ -1,6 +1,6 @@
 import { LocalizationProvider } from "@mui/x-date-pickers"
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs"
-import { render } from "@testing-library/react"
+import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import dayjs from "dayjs"
 import { vi } from "vitest"
@@ -14,6 +14,7 @@ import {
     enterLabeledText,
     expectDisplayValue,
     expectNoAccessibilityViolations,
+    expectNoText,
     expectText,
     mouseDownText,
     typeLabeledText,
@@ -22,7 +23,7 @@ import { SourceEntityDetails } from "./SourceEntityDetails"
 
 const reload = vi.fn
 
-function renderSourceEntityDetails({ report = null, statusEndDate = null } = {}) {
+function renderSourceEntityDetails({ report = null, status = "unconfirmed", statusEndDate = null } = {}) {
     return render(
         <LocalizationProvider dateAdapter={AdapterDayjs}>
             <DataModelContext value={dataModel}>
@@ -31,7 +32,7 @@ function renderSourceEntityDetails({ report = null, statusEndDate = null } = {})
                         metricUuid="metric_uuid"
                         sourceUuid="source_uuid"
                         entity={{ key: "key" }}
-                        entityUserData={{ rationale: "", status: "unconfirmed", statusEndDate: statusEndDate }}
+                        entityUserData={{ rationale: "", status: status, statusEndDate: statusEndDate }}
                         name="violation"
                         reload={reload}
                         report={report}
@@ -93,6 +94,34 @@ it("shows no desired response times when the report has been configured to not h
     expectedMenuItemDescriptions.forEach((description) => {
         expectText(description)
     })
+})
+
+it("does not show the temporarily suppressed status if the entity is not temporarily suppressed", async () => {
+    renderSourceEntityDetails()
+    mouseDownText("Unconfirm")
+    expectNoText(/temporarily ignored/)
+})
+
+it("shows the temporarily suppressed status as disabled option if the entity is temporarily suppressed", async () => {
+    renderSourceEntityDetails({ status: "temporarily_suppressed", statusEndDate: "30000101" })
+    mouseDownText("Temporarily suppressed")
+    expectText("This violation is new and temporarily ignored to give developers the opportunity to fix it.", 2)
+    const options = screen.getAllByRole("option")
+    expect(options[options.length - 1]).toHaveAttribute("aria-disabled", "true")
+})
+
+it("changes the status of a temporarily suppressed entity", async () => {
+    renderSourceEntityDetails({ status: "temporarily_suppressed", statusEndDate: "30000101" })
+    mouseDownText("Temporarily suppressed")
+    clickText(/Confirm/)
+    expect(sourceApi.setSourceEntityAttribute).toHaveBeenCalledWith(
+        "metric_uuid",
+        "source_uuid",
+        "key",
+        "status",
+        "confirmed",
+        reload,
+    )
 })
 
 it("changes the entity status", async () => {

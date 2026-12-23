@@ -1,4 +1,4 @@
-import { entityCanBeIgnored, entityUserData } from "./source_entity_status"
+import { entityCanBeIgnored, entityStatus, entityUserData } from "./source_entity_status"
 
 const entity = { key: "key" }
 
@@ -31,8 +31,8 @@ it("ignores the exclusion attributes, which the API-server writes ahead of the u
     })
 })
 
-it("ignores entities marked as fixed, false positive, or won't fix", () => {
-    ;["fixed", "false_positive", "wont_fix"].forEach((status) => {
+it("ignores entities marked as fixed, false positive, or won't fix, or that are temporarily suppressed", () => {
+    ;["fixed", "false_positive", "wont_fix", "temporarily_suppressed"].forEach((status) => {
         expect(entityCanBeIgnored(status, "")).toBe(true)
     })
 })
@@ -53,4 +53,19 @@ it("does not ignore entities whose status end date has passed", () => {
 
 it("does not ignore entities that have a status end date, but no ignorable status", () => {
     expect(entityCanBeIgnored("confirmed", "3000-01-01")).toBe(false)
+})
+
+it("returns the status of temporarily suppressed entities whose status end date has not passed", () => {
+    const source = { entity_user_data: { key: { status: "temporarily_suppressed", status_end_date: "3000-01-01" } } }
+    expect(entityStatus(source, entity)).toBe("temporarily_suppressed")
+})
+
+it("returns unconfirmed for temporarily suppressed entities whose status end date has passed", () => {
+    const source = { entity_user_data: { key: { status: "temporarily_suppressed", status_end_date: "2022-02-02" } } }
+    expect(entityStatus(source, entity)).toBe("unconfirmed")
+})
+
+it("returns the status of other entities whose status end date has passed", () => {
+    const source = { entity_user_data: { key: { status: "fixed", status_end_date: "2022-02-02" } } }
+    expect(entityStatus(source, entity)).toBe("fixed")
 })

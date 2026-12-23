@@ -221,6 +221,34 @@ it("shows the hide ignored entities button with two ignored entities", async () 
     expectLabelText(/Hide the 2 entities that have been/)
 })
 
+it("shows the hide ignored entities button with a temporarily suppressed entity", async () => {
+    const fixture = JSON.parse(JSON.stringify(sourceFixture))
+    fixture.entity_user_data["2"] = { status: "temporarily_suppressed", status_end_date: "3000-01-01" }
+    renderSourceEntities({ measurements: [{ sources: [fixture] }] })
+    expectLabelText(
+        "Hide the 1 entity name that has been marked as fixed, false positive, or won't fix, or that is temporarily suppressed.",
+    )
+})
+
+it("hides temporarily suppressed entities", async () => {
+    history.push("?hide_ignored_entities=metric_uuid")
+    const fixture = JSON.parse(JSON.stringify(sourceFixture))
+    fixture.entity_user_data["2"] = { status: "temporarily_suppressed", status_end_date: "3000-01-01" }
+    renderSourceEntities({ measurements: [{ sources: [fixture] }] })
+    expectLabelText(
+        "Show the 1 entity name that has been marked as fixed, false positive, or won't fix, or that is temporarily suppressed.",
+    )
+    expectNoText("Temporarily suppressed")
+})
+
+it("shows temporarily suppressed entities whose status end date has passed as unconfirmed", async () => {
+    const fixture = JSON.parse(JSON.stringify(sourceFixture))
+    fixture.entity_user_data["2"] = { status: "temporarily_suppressed", status_end_date: "2020-01-02" }
+    renderSourceEntities({ measurements: [{ sources: [fixture] }] })
+    expectNoText("Temporarily suppressed")
+    expectLabelText(/Hide the 0 entities that have been/)
+})
+
 it("counts the ignored entities by status, ignoring the exclusion attributes", async () => {
     // The API-server writes the exclusion attributes ahead of the user interface, which still uses the status
     // attributes, see https://github.com/ICTU/quality-time/issues/9856

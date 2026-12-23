@@ -44,8 +44,8 @@ responseTimeClause.propTypes = {
     prefix: oneOf(["for", "within"]),
 }
 
-function entityStatusOptions(entityType, report, dataModel) {
-    return [
+function entityStatusOptions(entityType, report, dataModel, status) {
+    const options = [
         entityStatusOption(
             "unconfirmed",
             `This ${entityType} should be reviewed in order to decide what to do with it.`,
@@ -69,11 +69,23 @@ function entityStatusOptions(entityType, report, dataModel) {
             `Ignore this ${entityType}${responseTimeClause(report, dataModel, "wont_fix")} because it will not be fixed.`,
         ),
     ]
+    if (status === "temporarily_suppressed") {
+        // Only Quality-time can temporarily suppress entities, so only show the option if the entity is suppressed
+        options.push({
+            ...entityStatusOption(
+                "temporarily_suppressed",
+                `This ${entityType} is new and temporarily ignored to give developers the opportunity to fix it.`,
+            ),
+            disabled: true,
+        })
+    }
+    return options
 }
 entityStatusOptions.propTypes = {
     dataModel: dataModelPropType,
     entityType: string,
     report: reportPropType,
+    status: entityStatusPropType,
 }
 
 export function SourceEntityDetails({ entity, entityUserData, metricUuid, name, reload, report, sourceUuid }) {
@@ -93,8 +105,8 @@ export function SourceEntityDetails({ entity, entityUserData, metricUuid, name, 
                     select
                     value={status}
                 >
-                    {entityStatusOptions(name, report, dataModel).map((option) => (
-                        <MenuItem key={option.key} value={option.value}>
+                    {entityStatusOptions(name, report, dataModel, status).map((option) => (
+                        <MenuItem disabled={option.disabled} key={option.key} value={option.value}>
                             {option.content}
                         </MenuItem>
                     ))}
