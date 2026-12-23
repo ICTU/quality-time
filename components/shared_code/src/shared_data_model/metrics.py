@@ -258,6 +258,25 @@ test code.
         sources=["manual_number", "sonarqube"],
         tags=[Tag.MAINTAINABILITY],
     ),
+    "maintainability_rating": Metric(
+        name="Maintainability rating",
+        description="The star rating that is assigned to the maintainability of the software.",
+        rationale="Maintainable software is cheaper to change, so it can keep up with changing needs for longer. "
+        "Sigrid, the software assurance platform of the Software Improvement Group (SIG), rates the maintainability "
+        "of a system against the SIG quality model, on a scale of 0.5 to 5.5 stars. Organizations often agree on "
+        "quality requirements expressed as star ratings. Measuring these ratings with Quality-time makes it possible "
+        "to track them alongside the other metrics in the quality report.",
+        rationale_urls=[SIG_TUVIT_EVALUATION_CRITERIA],
+        scales=["float_rating"],
+        unit=Unit.STARS,
+        unit_singular=Unit.STAR,
+        addition=Addition.MIN,
+        direction=Direction.MORE_IS_BETTER,
+        target="4",
+        near_target="3",
+        sources=["sigrid"],
+        tags=[Tag.MAINTAINABILITY],
+    ),
     "manual_test_duration": Metric(
         name="Manual test duration",
         description="The duration of the manual test in minutes.",

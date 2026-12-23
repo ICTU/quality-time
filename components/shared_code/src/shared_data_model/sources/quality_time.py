@@ -37,6 +37,7 @@ ALL_METRICS = {
     "Issues": "issues",
     "Job runs within time period": "job_runs_within_time_period",
     "Long units": "long_units",
+    "Maintainability rating": "maintainability_rating",
     "Manual test duration": "manual_test_duration",
     "Manual test execution": "manual_test_execution",
     "Many parameters": "many_parameters",
