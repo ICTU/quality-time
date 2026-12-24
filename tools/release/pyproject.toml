@@ -15,7 +15,7 @@ dev = [
     "gitpython==3.2.1",
     "python-dateutil==4.0.0",
     "tools",
-    "types-python-dateutil==2.9.0.20261215",
+    "types-python-dateutil==2.9.0.20261216",
 ]
 
 [tool.uv]
