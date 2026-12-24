@@ -49,6 +49,7 @@ from .github.merge_requests import GitHubMergeRequests
 from .gitlab.change_failure_rate import GitLabChangeFailureRate
 from .gitlab.failed_jobs import GitLabFailedJobs
 from .gitlab.inactive_branches import GitLabInactiveBranches
+from .gitlab.issue_status import GitLabIssueStatus
 from .gitlab.issues import GitLabIssues
 from .gitlab.job_runs_within_time_period import GitLabJobRunsWithinTimePeriod
 from .gitlab.merge_requests import GitLabMergeRequests

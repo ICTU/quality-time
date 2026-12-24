@@ -264,13 +264,15 @@ class Source(DescribedModel):
     issue_tracker: bool | None = False
     issue_tracker_parameters: list[str] = []
     issue_labels_help: str | None = None
+    private_token_help: str | None = None
+    project_key_help: str | None = None
 ```
 
 The `name` is the default name of sources of this type. The `description` gives some background information on the source type. These are part of the `DescribedModel`.
 
 The `url` links to a landing page describing the source type.
 
-The `issue_tracker` flag determines whether users can select the source type as issue tracker of a report. The `issue_tracker_parameters` list the fields that the issue tracker form shows for the source type, for example `url`, `private_token`, and `project_key`. The `issue_labels_help` is the help text shown with the issue labels field.
+The `issue_tracker` flag determines whether users can select the source type as issue tracker of a report. The `issue_tracker_parameters` list the fields that the issue tracker form shows for the source type, for example `url`, `private_token`, and `project_key`. The `issue_labels_help` and `private_token_help` are the help texts shown with the issue labels field and the private token field. The `project_key_help` explains which projects can be selected and is shown if the issue tracker returns no projects.
 
 ##### Configuration
 

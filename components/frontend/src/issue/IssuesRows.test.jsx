@@ -158,6 +158,13 @@ it("shows issue id suggestions", async () => {
     expectText(/FOO-42: Suggestion/)
 })
 
+it("encodes the query when fetching issue id suggestions", async () => {
+    fetchServerApi.fetchServerApi.mockResolvedValue({ suggestions: [] })
+    renderIssuesRow({ report: { ...reportWithIssueTracker, report_uuid: "report_uuid" } })
+    await typeLabeledText(/Issue identifiers/, "group/project#42")
+    expectFetch("get", "report/report_uuid/issue_tracker/suggestions/group%2Fproject%2342")
+})
+
 it("shows an error message if fetching suggestions fails", async () => {
     const showMessage = vi.fn()
     fetchServerApi.fetchServerApi.mockRejectedValue(new Error("fetching suggestions failed"))

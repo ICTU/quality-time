@@ -17,6 +17,7 @@ If your currently installed *Quality-time* version is not the penultimate versio
 - Add a 'usage' metric to monitor the usage of a limited resource, with Sonatype Guide as source. The usage is the number of Sonatype Guide credits used in a configurable number of days. Closes [#15155](https://github.com/ICTU/quality-time/issues/15155).
 - Allow for using GitLab as source for the 'issues' metric. Issues of a project or of a group of projects can be filtered by state, type, labels, milestone, and search text. Closes [#15166](https://github.com/ICTU/quality-time/issues/15166).
 - Allow for automatically suppressing new measurement entities for a configurable number of days, to give developers the opportunity to fix new entities before they count. Configure the number of days to suppress new entities in the new 'Temporary suppression' group of the source parameters. Temporarily suppressed entities are crossed out, subtracted from the measurement value, and can be hidden like entities marked as fixed, false positive, or won't fix. Closes [#12519](https://github.com/ICTU/quality-time/issues/12519).
+- Allow for using GitLab as issue tracker of reports. Users can link GitLab issues to metrics, see the status of the issues, and create new GitLab issues. See the [user manual](usage.md#using-gitlab-as-issue-tracker). Closes [#15167](https://github.com/ICTU/quality-time/issues/15167).
 
 ### Fixed
 

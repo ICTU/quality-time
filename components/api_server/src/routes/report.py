@@ -223,7 +223,7 @@ def post_report_issue_tracker_attribute(
     return result
 
 
-@bottle.get("/api/internal/report/<report_uuid>/issue_tracker/suggestions/<query>", authentication_required=True)
+@bottle.get("/api/internal/report/<report_uuid>/issue_tracker/suggestions/<query:path>", authentication_required=True)
 @with_report(pass_report_uuid=False)
 def get_report_issue_tracker_suggestions(database: Database, report: Report, query: str):  # noqa: ARG001
     """Get suggestions for issue ids from the issue tracker using the query string."""

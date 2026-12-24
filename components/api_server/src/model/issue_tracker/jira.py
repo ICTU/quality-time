@@ -4,8 +4,6 @@ import re
 from dataclasses import dataclass, field
 from typing import Literal, cast, override
 
-import requests
-
 from utils.log import get_logger
 from utils.type import URL
 
@@ -101,7 +99,7 @@ class JiraIssueTracker(IssueTracker):
         try:
             response_json = self._post_json(self.issue_creation_api, {"fields": fields})
         except Exception as reason:
-            error = self.__error_message(reason)
+            error = self._error_message(reason, self.__error_details)
             logger.warning("Creating a new issue at %s failed: %s", self.issue_creation_api, error)
             return "", error
         return response_json["key"], ""  # pragma: no feature-test-cover
@@ -173,24 +171,10 @@ class JiraIssueTracker(IssueTracker):
         epic_link_field = [field for field in fields if field.name.lower() == "epic link"]
         return epic_link_field[0].key if epic_link_field else ""
 
-    @classmethod
-    def __error_message(cls, reason: Exception) -> str:
-        """Return the error message for the exception, including the error details returned by Jira, if any."""
-        error = str(reason) or reason.__class__.__name__
-        if isinstance(reason, requests.HTTPError) and (details := cls.__error_details(reason.response)):
-            error += f" ({details})"  # pragma: no feature-test-cover
-        return error
-
     @staticmethod
-    def __error_details(response: requests.Response | None) -> str:  # pragma: no feature-test-cover
+    def __error_details(json: dict) -> str:  # pragma: no feature-test-cover
         """Return the error messages from the Jira error response, if any."""
         # See https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro/#status-codes for the error format
-        try:
-            json = response.json() if response is not None else {}
-        except ValueError:
-            return ""
-        if not isinstance(json, dict):
-            return ""
         messages = [str(message) for message in json.get("errorMessages", [])]
         messages.extend(f"{field}: {message}" for field, message in json.get("errors", {}).items())
         return "; ".join(messages)

@@ -3,6 +3,7 @@
 import unittest
 
 from model.issue_tracker import (
+    GitLabIssueTracker,
     IssueParameters,
     IssueTracker,
     IssueTrackerCredentials,
@@ -53,4 +54,24 @@ class ReportIssueTrackerTest(unittest.TestCase):
                 "3",
             ),
             self.issue_tracker(issue_tracker={"type": "jira", "parameters": parameters}),
+        )
+
+    def test_gitlab(self):
+        """Test that a report with GitLab as issue tracker has a GitLab issue tracker, without basic authentication."""
+        parameters = {
+            "url": "https://gitlab/",
+            "project_key": "group/project",
+            "issue_type": "issue",
+            "issue_labels": ["label"],
+            "username": "left over from previous issue tracker",
+            "password": "secret",  # nosec
+            "private_token": "token",  # nosec
+        }
+        self.assertEqual(
+            GitLabIssueTracker(
+                URL("https://gitlab"),
+                IssueParameters("group/project", "issue", ["label"]),
+                IssueTrackerCredentials(private_token="token"),  # nosec
+            ),
+            self.issue_tracker(issue_tracker={"type": "gitlab", "parameters": parameters}),
         )

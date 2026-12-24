@@ -326,6 +326,16 @@ class PostSourceParameterTest(SourceTestCase):
         )
 
     @patch.object(requests, "get")
+    def test_url_with_empty_token_and_validation_path(self, mock_get, request):
+        """Test that the token validation path is not used if the token is empty."""
+        mock_get.return_value = self.url_check_get_response
+        request.json = {"url": self.url}
+        self.source_parameters(SOURCE_ID3, METRIC_ID3, SUBJECT_ID2)["private_token"] = ""  # nosec
+        response = post_source_parameter(SOURCE_ID3, "url", self.database)
+        self.assert_url_check(response, source_uuid=SOURCE_ID3)
+        self.assertEqual(self.url, mock_get.call_args.args[0])
+
+    @patch.object(requests, "get")
     def test_urls_connection_on_update_other_field(self, mock_get, request):
         """Test that the url availability is checked when a parameter that it depends on is changed."""
         mock_get.return_value = self.url_check_get_response
