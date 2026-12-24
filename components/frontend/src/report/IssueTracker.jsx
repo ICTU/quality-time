@@ -21,8 +21,8 @@ const NONE_OPTION = {
     content: "None",
 }
 
-export function IssueTracker({ report, reload }) {
-    const dataModel = useContext(DataModelContext)
+// Fetch the issue tracker options for new issues from the API server
+function useIssueTrackerOptions(report, reportUuid) {
     const showMessageRef = useRef(useContext(SnackbarContext))
     const [projectOptions, setProjectOptions] = useState([]) // Possible projects for new issues
     const [projectValid, setProjectValid] = useState(true) // Is the current project a possible project?
@@ -32,9 +32,6 @@ export function IssueTracker({ report, reload }) {
     const [labelFieldSupported, setLabelFieldSupported] = useState(false) // Does the current issue type support labels?
     const [issueEpicOptions, setIssueEpicOptions] = useState([]) // Possible epic links for new issues in the current project
     const [issueEpicFieldSupported, setIssueEpicFieldSupported] = useState(false) // Does the current project and issue type support epic links?
-    const permissions = useContext(PermissionsContext)
-    const disabled = !accessGranted(permissions, [EDIT_REPORT_PERMISSION])
-    const reportUuid = report.report_uuid
     useEffect(() => {
         let didCancel = false
         getReportIssueTrackerOptions(reportUuid)
@@ -77,6 +74,35 @@ export function IssueTracker({ report, reload }) {
             didCancel = true
         }
     }, [report, reportUuid])
+    return {
+        issueEpicFieldSupported,
+        issueEpicOptions,
+        issueTypeOptions,
+        issueTypeValid,
+        labelFieldSupported,
+        mandatoryFields,
+        projectOptions,
+        projectValid,
+    }
+}
+
+export function IssueTracker({ report, reload }) {
+    const dataModel = useContext(DataModelContext)
+    const permissions = useContext(PermissionsContext)
+    const disabled = !accessGranted(permissions, [EDIT_REPORT_PERMISSION])
+    const reportUuid = report.report_uuid
+    const {
+        issueEpicFieldSupported,
+        issueEpicOptions,
+        issueTypeOptions,
+        issueTypeValid,
+        labelFieldSupported,
+        mandatoryFields,
+        projectOptions,
+        projectValid,
+    } = useIssueTrackerOptions(report, reportUuid)
+    // Factory for onChange handlers that save the given issue tracker attribute
+    const save = (attribute) => (value) => setReportIssueTrackerAttribute(reportUuid, attribute, value, reload)
     let trackerSources = Object.entries(dataModel.sources)
         .filter(([_sourceName, sourceType]) => {
             return sourceType.issue_tracker === true
@@ -90,6 +116,9 @@ export function IssueTracker({ report, reload }) {
             privateTokenHelp = <HyperLink url={helpUrl}>How to configure a private token</HyperLink>
         }
     }
+    // Only show the fields that the issue tracker supports. Show all fields, disabled, if there is no issue tracker.
+    const trackerSource = dataModel.sources[report.issue_tracker?.type]
+    const showField = (key) => !trackerSource || trackerSource.issue_tracker_parameters?.includes(key)
     const projectKey = report.issue_tracker?.parameters?.project_key
     const issueType = report.issue_tracker?.parameters?.issue_type
     // If the issue type was stored by name instead of by id, select the option with that name
@@ -125,9 +154,7 @@ export function IssueTracker({ report, reload }) {
                     disabled={disabled}
                     id="tracker-type"
                     label="Issue tracker type"
-                    onChange={(value) =>
-                        setReportIssueTrackerAttribute(reportUuid, "type", value === "None" ? "" : value, reload)
-                    }
+                    onChange={(value) => save("type")(value === "None" ? "" : value)}
                     select
                     value={report.issue_tracker?.type ?? "None"}
                 >
@@ -138,169 +165,187 @@ export function IssueTracker({ report, reload }) {
                     ))}
                 </TextField>
             </Grid>
-            <Grid size={{ xs: 1, sm: 1, md: 1 }}>
-                <TextField
-                    id="tracker_url"
-                    disabled={issueTrackerFieldDisabled}
-                    label="Issue tracker URL"
-                    onChange={(value) => setReportIssueTrackerAttribute(reportUuid, "url", value, reload)}
-                    required={!!report.issue_tracker?.type}
-                    value={report.issue_tracker?.parameters?.url}
-                />
-            </Grid>
-            <Grid size={{ xs: 1, sm: 1, md: 1 }}>
-                <TextField
-                    disabled={issueTrackerFieldDisabled}
-                    id="tracker-username"
-                    label="Username for basic authentication"
-                    onChange={(value) => setReportIssueTrackerAttribute(reportUuid, "username", value, reload)}
-                    value={report.issue_tracker?.parameters?.username}
-                />
-            </Grid>
-            <Grid size={{ xs: 1, sm: 1, md: 1 }}>
-                <TextField
-                    disabled={issueTrackerFieldDisabled}
-                    id="tracker-password"
-                    label="Password for basic authentication"
-                    onChange={(value) => setReportIssueTrackerAttribute(reportUuid, "password", value, reload)}
-                    type="password"
-                    value={report.issue_tracker?.parameters?.password}
-                />
-            </Grid>
-            <Grid size={{ xs: 1, sm: 1, md: 1 }}>
-                <TextField
-                    disabled={issueTrackerFieldDisabled}
-                    id="tracker-token"
-                    helperText={privateTokenHelp}
-                    label="Private token"
-                    onChange={(value) => setReportIssueTrackerAttribute(reportUuid, "private_token", value, reload)}
-                    type="password"
-                    value={report.issue_tracker?.parameters?.private_token}
-                />
-            </Grid>
-            <Grid size={{ xs: 1, sm: 1, md: 1 }}>
-                <TextField
-                    disabled={issueTrackerFieldDisabled}
-                    id="tracker-api-version"
-                    label="API version"
-                    onChange={(value) => setReportIssueTrackerAttribute(reportUuid, "api_version", value, reload)}
-                    select
-                    value={report.issue_tracker?.parameters?.api_version || apiVersion?.default_value}
-                >
-                    {(apiVersion?.values ?? []).map((value) => (
-                        <MenuItem key={value} value={value}>
-                            {value}
-                        </MenuItem>
-                    ))}
-                </TextField>
-            </Grid>
-            <Grid size={{ xs: 1, sm: 1, md: 1 }}>
-                <TextField
-                    disabled={issueTrackerFieldDisabled}
-                    error={!!report.issue_tracker?.type && projectKey && !projectValid}
-                    helperText="The projects available for new issues are determined by the configured credentials"
-                    id="tracker-project-key"
-                    label="Project for new issues"
-                    required={!!report.issue_tracker?.type}
-                    placeholder="None"
-                    onChange={(value) => setReportIssueTrackerAttribute(reportUuid, "project_key", value, reload)}
-                    select
-                    value={projectKey}
-                >
-                    {projectOptions.map((option) => (
-                        <MenuItem key={option.key} value={option.value}>
-                            {option.text}
-                        </MenuItem>
-                    ))}
-                </TextField>
-            </Grid>
-            <Grid size={{ xs: 1, sm: 1, md: 1 }}>
-                <Stack spacing={2}>
+            {showField("url") && (
+                <Grid size={{ xs: 1, sm: 1, md: 1 }}>
                     <TextField
+                        id="tracker_url"
                         disabled={issueTrackerFieldDisabled}
-                        error={!!report.issue_tracker?.type && issueType && !issueTypeValid}
-                        helperText="The issue types available for new issues are determined by the selected project"
-                        id="tracker-issue-type"
-                        key={issueTypeValue} // Remount when the issue type name has been resolved to the issue type id
-                        label="Issue type for new issues"
-                        onChange={(value) => setReportIssueTrackerAttribute(reportUuid, "issue_type", value, reload)}
-                        placeholder="None"
+                        label="Issue tracker URL"
+                        onChange={save("url")}
                         required={!!report.issue_tracker?.type}
-                        select
-                        value={issueTypeValue}
-                    >
-                        {issueTypeOptions.map((option) => (
-                            <MenuItem key={option.key} value={option.value}>
-                                {option.text}
-                            </MenuItem>
-                        ))}
-                    </TextField>
-                    <WarningMessage
-                        showIf={Boolean(projectKey && issueType && mandatoryFields.length > 0)}
-                        title="Mandatory fields not supported"
-                    >
-                        {`The issue type '${issueTypeName}' in project '${projectKey}' has mandatory fields that Quality-time cannot fill: ${mandatoryFields.join(", ")}. Creating issues will fail. Please select an issue type without mandatory fields.`}
-                    </WarningMessage>
-                </Stack>
-            </Grid>
-            <Grid size={{ xs: 1, sm: 1, md: 1 }}>
-                <Stack spacing={2}>
+                        value={report.issue_tracker?.parameters?.url}
+                    />
+                </Grid>
+            )}
+            {showField("username") && (
+                <Grid size={{ xs: 1, sm: 1, md: 1 }}>
                     <TextField
                         disabled={issueTrackerFieldDisabled}
-                        helperText="The epics available for new issues are determined by the selected project"
-                        id="tracker-issue-epic-link"
-                        label="Epic link for new issues"
-                        onChange={(value) => setReportIssueTrackerAttribute(reportUuid, "epic_link", value, reload)}
-                        placeholder="None"
+                        id="tracker-username"
+                        label="Username for basic authentication"
+                        onChange={save("username")}
+                        value={report.issue_tracker?.parameters?.username}
+                    />
+                </Grid>
+            )}
+            {showField("password") && (
+                <Grid size={{ xs: 1, sm: 1, md: 1 }}>
+                    <TextField
+                        disabled={issueTrackerFieldDisabled}
+                        id="tracker-password"
+                        label="Password for basic authentication"
+                        onChange={save("password")}
+                        type="password"
+                        value={report.issue_tracker?.parameters?.password}
+                    />
+                </Grid>
+            )}
+            {showField("private_token") && (
+                <Grid size={{ xs: 1, sm: 1, md: 1 }}>
+                    <TextField
+                        disabled={issueTrackerFieldDisabled}
+                        id="tracker-token"
+                        helperText={privateTokenHelp}
+                        label="Private token"
+                        onChange={save("private_token")}
+                        type="password"
+                        value={report.issue_tracker?.parameters?.private_token}
+                    />
+                </Grid>
+            )}
+            {showField("api_version") && (
+                <Grid size={{ xs: 1, sm: 1, md: 1 }}>
+                    <TextField
+                        disabled={issueTrackerFieldDisabled}
+                        id="tracker-api-version"
+                        label="API version"
+                        onChange={save("api_version")}
                         select
-                        value={epicLink}
+                        value={report.issue_tracker?.parameters?.api_version || apiVersion?.default_value}
                     >
-                        {issueEpicOptions.map((option) => (
+                        {(apiVersion?.values ?? []).map((value) => (
+                            <MenuItem key={value} value={value}>
+                                {value}
+                            </MenuItem>
+                        ))}
+                    </TextField>
+                </Grid>
+            )}
+            {showField("project_key") && (
+                <Grid size={{ xs: 1, sm: 1, md: 1 }}>
+                    <TextField
+                        disabled={issueTrackerFieldDisabled}
+                        error={!!report.issue_tracker?.type && projectKey && !projectValid}
+                        helperText="The projects available for new issues are determined by the configured credentials"
+                        id="tracker-project-key"
+                        label="Project for new issues"
+                        required={!!report.issue_tracker?.type}
+                        placeholder="None"
+                        onChange={save("project_key")}
+                        select
+                        value={projectKey}
+                    >
+                        {projectOptions.map((option) => (
                             <MenuItem key={option.key} value={option.value}>
                                 {option.text}
                             </MenuItem>
                         ))}
                     </TextField>
-                    <WarningMessage
-                        showIf={Boolean(projectKey && issueType && !issueEpicFieldSupported)}
-                        title="Epic links not supported"
-                    >
-                        {`The issue type '${issueTypeName}' in project '${projectKey}' does not support adding epic links when creating issues, so no epic link will be added to new issues.`}
-                    </WarningMessage>
-                </Stack>
-            </Grid>
-            <Grid size={{ xs: 1, sm: 1, md: 1 }}>
-                <Stack spacing={2}>
-                    <MultipleChoiceField
+                </Grid>
+            )}
+            {showField("issue_type") && (
+                <Grid size={{ xs: 1, sm: 1, md: 1 }}>
+                    <Stack spacing={2}>
+                        <TextField
+                            disabled={issueTrackerFieldDisabled}
+                            error={!!report.issue_tracker?.type && issueType && !issueTypeValid}
+                            helperText="The issue types available for new issues are determined by the selected project"
+                            id="tracker-issue-type"
+                            key={issueTypeValue} // Remount when the issue type name has been resolved to the issue type id
+                            label="Issue type for new issues"
+                            onChange={save("issue_type")}
+                            placeholder="None"
+                            required={!!report.issue_tracker?.type}
+                            select
+                            value={issueTypeValue}
+                        >
+                            {issueTypeOptions.map((option) => (
+                                <MenuItem key={option.key} value={option.value}>
+                                    {option.text}
+                                </MenuItem>
+                            ))}
+                        </TextField>
+                        <WarningMessage
+                            showIf={Boolean(projectKey && issueType && mandatoryFields.length > 0)}
+                            title="Mandatory fields not supported"
+                        >
+                            {`The issue type '${issueTypeName}' in project '${projectKey}' has mandatory fields that Quality-time cannot fill: ${mandatoryFields.join(", ")}. Creating issues will fail. Please select an issue type without mandatory fields.`}
+                        </WarningMessage>
+                    </Stack>
+                </Grid>
+            )}
+            {showField("epic_link") && (
+                <Grid size={{ xs: 1, sm: 1, md: 1 }}>
+                    <Stack spacing={2}>
+                        <TextField
+                            disabled={issueTrackerFieldDisabled}
+                            helperText="The epics available for new issues are determined by the selected project"
+                            id="tracker-issue-epic-link"
+                            label="Epic link for new issues"
+                            onChange={save("epic_link")}
+                            placeholder="None"
+                            select
+                            value={epicLink}
+                        >
+                            {issueEpicOptions.map((option) => (
+                                <MenuItem key={option.key} value={option.value}>
+                                    {option.text}
+                                </MenuItem>
+                            ))}
+                        </TextField>
+                        <WarningMessage
+                            showIf={Boolean(projectKey && issueType && !issueEpicFieldSupported)}
+                            title="Epic links not supported"
+                        >
+                            {`The issue type '${issueTypeName}' in project '${projectKey}' does not support adding epic links when creating issues, so no epic link will be added to new issues.`}
+                        </WarningMessage>
+                    </Stack>
+                </Grid>
+            )}
+            {showField("issue_labels") && (
+                <Grid size={{ xs: 1, sm: 1, md: 1 }}>
+                    <Stack spacing={2}>
+                        <MultipleChoiceField
+                            disabled={issueTrackerFieldDisabled}
+                            freeSolo
+                            helperText={trackerSource?.issue_labels_help}
+                            id="tracker-issue-labels"
+                            label="Labels for new issues"
+                            onChange={save("issue_labels")}
+                            options={[]}
+                            value={report.issue_tracker?.parameters?.issue_labels ?? []}
+                        />
+                        <WarningMessage
+                            showIf={Boolean(projectKey && issueType && !labelFieldSupported)}
+                            title="Labels not supported"
+                        >
+                            {`The issue type '${issueTypeName}' in project '${projectKey}' does not support adding labels when creating issues, so no labels will be added to new issues.`}
+                        </WarningMessage>
+                    </Stack>
+                </Grid>
+            )}
+            {showField("story_points_field") && (
+                <Grid size={{ xs: 1, sm: 1, md: 1 }}>
+                    <TextField
                         disabled={issueTrackerFieldDisabled}
-                        freeSolo
-                        helperText="Spaces in labels are allowed here, but they will be replaced by underscores in Jira"
-                        id="tracker-issue-labels"
-                        label="Labels for new issues"
-                        onChange={(value) => setReportIssueTrackerAttribute(reportUuid, "issue_labels", value, reload)}
-                        options={[]}
-                        value={report.issue_tracker?.parameters?.issue_labels ?? []}
+                        helperText={storyPointsFieldHelp}
+                        id="tracker-story-points-field"
+                        label={storyPointsField?.name ?? "Story points field (name or id)"}
+                        onChange={save("story_points_field")}
+                        value={report.issue_tracker?.parameters?.story_points_field || storyPointsField?.default_value}
                     />
-                    <WarningMessage
-                        showIf={Boolean(projectKey && issueType && !labelFieldSupported)}
-                        title="Labels not supported"
-                    >
-                        {`The issue type '${issueTypeName}' in project '${projectKey}' does not support adding labels when creating issues, so no labels will be added to new issues.`}
-                    </WarningMessage>
-                </Stack>
-            </Grid>
-            <Grid size={{ xs: 1, sm: 1, md: 1 }}>
-                <TextField
-                    disabled={issueTrackerFieldDisabled}
-                    helperText={storyPointsFieldHelp}
-                    id="tracker-story-points-field"
-                    label={storyPointsField?.name ?? "Story points field (name or id)"}
-                    onChange={(value) =>
-                        setReportIssueTrackerAttribute(reportUuid, "story_points_field", value, reload)
-                    }
-                    value={report.issue_tracker?.parameters?.story_points_field || storyPointsField?.default_value}
-                />
-            </Grid>
+                </Grid>
+            )}
         </Grid>
     )
 }

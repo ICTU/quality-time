@@ -262,11 +262,15 @@ class Source(DescribedModel):
     parameters: dict[str, Parameter]
     entities: dict[str, Entity] = {}
     issue_tracker: bool | None = False
+    issue_tracker_parameters: list[str] = []
+    issue_labels_help: str | None = None
 ```
 
 The `name` is the default name of sources of this type. The `description` gives some background information on the source type. These are part of the `DescribedModel`.
 
 The `url` links to a landing page describing the source type.
+
+The `issue_tracker` flag determines whether users can select the source type as issue tracker of a report. The `issue_tracker_parameters` list the fields that the issue tracker form shows for the source type, for example `url`, `private_token`, and `project_key`. The `issue_labels_help` is the help text shown with the issue labels field.
 
 ##### Configuration
 

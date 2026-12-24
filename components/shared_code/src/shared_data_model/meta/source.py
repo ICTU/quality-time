@@ -11,6 +11,23 @@ if TYPE_CHECKING:
     from .entity import Entity
 
 
+# The keys of the fields that the frontend can show in the issue tracker form of reports
+ISSUE_TRACKER_PARAMETERS = frozenset(
+    {
+        "api_version",
+        "epic_link",
+        "issue_labels",
+        "issue_type",
+        "password",
+        "private_token",
+        "project_key",
+        "story_points_field",
+        "url",
+        "username",
+    }
+)
+
+
 class Configuration(NamedModel):
     """Configuration for specific metrics."""
 
@@ -30,6 +47,8 @@ class Source(DescribedModel):
     identifying_parameters: list[str] = Field(default_factory=list)  # Show these in the frontend alongside the source
     entities: dict[str, Entity] = {}
     issue_tracker: bool | None = False
+    issue_tracker_parameters: list[str] = Field(default_factory=list)  # Show these in the issue tracker form of reports
+    issue_labels_help: str | None = None  # Help text for the issue labels in the issue tracker form of reports
     supported_versions_description: str | None = None  # The source versions that Quality-time supports, e.g. "≥10.2"
     deprecated: bool | None = False
     deprecation_url: HttpUrl | None = None  # URL to a GitHub issue
@@ -66,6 +85,18 @@ class Source(DescribedModel):
                 raise ValueError(msg)
             if self.parameters[key].type == ParameterType.PASSWORD:
                 msg = f"Source {self.name} has identifying parameter {key} but parameter {key} is a password"
+                raise ValueError(msg)
+        return self
+
+    @model_validator(mode="after")
+    def check_issue_tracker_parameters(self) -> Self:
+        """Check that only issue trackers have issue tracker parameters and that the parameters are known."""
+        if self.issue_tracker_parameters and not self.issue_tracker:
+            msg = f"Source {self.name} has issue tracker parameters but is not an issue tracker"
+            raise ValueError(msg)
+        for key in self.issue_tracker_parameters:
+            if key not in ISSUE_TRACKER_PARAMETERS:
+                msg = f"Source {self.name} has unknown issue tracker parameter {key}"
                 raise ValueError(msg)
         return self
 

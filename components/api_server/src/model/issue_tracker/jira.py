@@ -1,25 +1,18 @@
-"""Issue tracker."""
+"""Jira issue tracker."""
 
 import re
-from dataclasses import asdict, dataclass, field
-from typing import Literal, cast
+from dataclasses import dataclass, field
+from typing import Literal, cast, override
 
 import requests
 
 from utils.log import get_logger
 from utils.type import URL
 
+from .base import AsDictMixin, IssueSuggestion, IssueTracker, Option, Options
+
 
 logger = get_logger()
-
-
-@dataclass
-class AsDictMixin:
-    """Mixin class to give data classes an as_dict method."""
-
-    def as_dict(self) -> dict[str, str]:
-        """Convert data class to dict."""
-        return cast(dict[str, str], asdict(self))  # pragma: no feature-test-cover
 
 
 @dataclass
@@ -56,94 +49,33 @@ class ADFDocument(AsDictMixin):
     version: int = 1
 
 
-@dataclass
-class IssueSuggestion(AsDictMixin):
-    """Issue suggestion."""
-
-    key: str
-    text: str
-
-
-@dataclass(frozen=True)
-class IssueTrackerCredentials:
-    """Issue tracker credentials needed to create issues."""
-
-    username: str = ""
-    password: str = ""
-    private_token: str = ""
-
-    def basic_auth_credentials(self) -> tuple[str, str] | None:
-        """Return the basic authentication credentials, if any."""
-        return (self.username, self.password) if self.username or self.password else None
-
-    def auth_headers(self) -> dict[str, str]:
-        """Return the authorization headers, if any."""
-        return {"Authorization": f"Bearer {self.private_token}"} if self.private_token else {}
-
-
-@dataclass
-class IssueParameters:
-    """Parameters to create issues with."""
-
-    project_key: str
-    issue_type: str
-    issue_labels: list[str] | None = None
-    epic_link: str = ""
-
-
 JiraIssueSuggestionJSON = dict[str, list[dict[str, str | dict[str, str]]]]
 JiraIssueTypesJSON = dict[str, list[dict[str, str]]]
 JiraFieldsJSON = dict[str, list[dict[str, str | bool]]]
 JiraEpicsJSON = dict[str, list[dict[str, str | dict[str, str]]]]
 JiraProjectsJSON = list[dict[str, str]]
-JiraJSON = JiraEpicsJSON | JiraIssueSuggestionJSON | JiraIssueTypesJSON | JiraFieldsJSON | JiraProjectsJSON
 
 
 @dataclass
-class Option(AsDictMixin):
-    """Option for a single choice issue tracker attribute."""
+class JiraIssueTracker(IssueTracker):
+    """Jira issue tracker."""
 
-    key: str
-    name: str
+    api_version: str = "v2"
 
-
-@dataclass
-class Options(AsDictMixin):
-    """Options for an issue tracker."""
-
-    projects: list[Option]
-    issue_types: list[Option]
-    fields: list[Option]
-    mandatory_fields: list[Option]
-    epic_links: list[Option]
-
-
-@dataclass
-class IssueTracker:
-    """Issue tracker. Only supports Jira at the moment."""
-
-    url: URL
-    api_version: str
-    issue_parameters: IssueParameters
-    credentials: IssueTrackerCredentials = field(default_factory=IssueTrackerCredentials)
-
+    @override
     def __post_init__(self) -> None:
-        """Clean up the parameters.
-
-        - Strip any trailing slash from the URL so we can add paths without worrying about double slashes.
-        - Remove the v from the API version.
-        """
+        """Extend to remove the v from the API version."""
+        super().__post_init__()
         self.api_version = self.api_version.lstrip("v")
-        self.url = URL(str(self.url).rstrip("/"))
 
+    @override
     def create_issue(self, summary: str, description: str = "") -> tuple[str, str]:
         """Create a new issue and return its key or an error message if creating the issue failed."""
         project_key = self.issue_parameters.project_key
         issue_type = self.issue_parameters.issue_type
         labels = self.issue_parameters.issue_labels
-        for attribute, name in [(self.url, "URL"), (project_key, "project key"), (issue_type, "issue type")]:
-            if not attribute:
-                return "", f"Issue tracker has no {name} configured."
+        if configuration_error := self._configuration_error():
+            return "", configuration_error
         options = self.get_options()
         issue_type_option = self.__current_issue_type(options.issue_types)
         if options.issue_types and not issue_type_option:  # pragma: no feature-test-cover
@@ -167,7 +99,7 @@ class IssueTracker:
         if epic_link and epic_link_field_id:  # pragma: no feature-test-cover
             fields[epic_link_field_id] = epic_link
         try:
-            response_json = self.__post_json(self.issue_creation_api, {"fields": fields})
+            response_json = self._post_json(self.issue_creation_api, {"fields": fields})
         except Exception as reason:
             error = self.__error_message(reason)
             logger.warning("Creating a new issue at %s failed: %s", self.issue_creation_api, error)
@@ -186,6 +118,7 @@ class IssueTracker:
             text_nodes.append(node)
         return ADFDocument([ADFParagraph(text_nodes)]).as_dict()
 
+    @override
     def get_options(self) -> Options:
         """Return the possible values for the issue tracker attributes."""
         # See https://developer.atlassian.com/server/jira/platform/jira-rest-api-examples/#creating-an-issue-examples
@@ -198,19 +131,30 @@ class IssueTracker:
         epic_links = self.__get_epic_links(fields)
         return Options(projects, issue_types, fields, mandatory_fields, epic_links)
 
+    @override
     def get_suggestions(self, query: str) -> list[IssueSuggestion]:
         """Get a list of issue id suggestions based on the query string."""
         try:
-            json = cast(JiraIssueSuggestionJSON, self.__get_json(self.suggestions_api(query)))
+            json = cast(JiraIssueSuggestionJSON, self._get_json(self.suggestions_api(query)))
         except Exception as reason:
             message = "Retrieving issue id suggestions from %s failed: %s"
             logger.warning(message, self.suggestions_api("<query redacted>"), reason)
             return []
         return self._parse_suggestions(json)  # pragma: no feature-test-cover
 
+    @override
     def browse_url(self, issue_key: str) -> URL:
         """Return a URL to a human readable version of the issue."""
         return URL(f"{self.url}/browse/{issue_key}")  # pragma: no feature-test-cover
+
+    @override
+    def format_link(self, text: str, url: str) -> str:
+        """Return the link in Jira wiki syntax.
+
+        See https://jira.atlassian.com/secure/WikiRendererHelpAction.jspa?section=links for the text formatting
+        notation used by Jira API version 2. For API version 3, the links are converted to ADF on issue creation.
+        """
+        return f"[{text}|{url}]"
 
     def __current_issue_type(self, issue_types: list[Option]) -> Option | None:
         """Return the issue type option that matches the configured issue type, if any.
@@ -261,7 +205,7 @@ class IssueTracker:
         """Return the issue tracker projects options, given the current credentials."""
         projects: list[dict] = []
         try:
-            projects = cast(JiraProjectsJSON, self.__get_json(self.project_api))
+            projects = cast(JiraProjectsJSON, self._get_json(self.project_api))
         except Exception as reason:
             logger.warning("Getting issue tracker project options at %s failed: %s", self.project_api, reason)
         return [Option(str(project["key"]), str(project["name"])) for project in projects]
@@ -274,7 +218,7 @@ class IssueTracker:
         issue_types = []
         issue_types_json_key = "values" if self.api_version == "2" else "issueTypes"
         try:
-            issue_types = cast(JiraIssueTypesJSON, self.__get_json(self.issue_types_api))[issue_types_json_key]
+            issue_types = cast(JiraIssueTypesJSON, self._get_json(self.issue_types_api))[issue_types_json_key]
         except Exception as reason:
             logger.warning("Getting issue tracker issue type options at %s failed: %s", self.issue_types_api, reason)
         issue_types = [issue_type for issue_type in issue_types if not issue_type["subtask"]]
@@ -289,7 +233,7 @@ class IssueTracker:
         api_url = f"{self.issue_types_api}/{current_issue_type.key}"
         fields_json_key = "values" if self.api_version == "2" else "fields"
         try:
-            fields = cast(JiraFieldsJSON, self.__get_json(api_url))[fields_json_key]
+            fields = cast(JiraFieldsJSON, self._get_json(api_url))[fields_json_key]
         except Exception as reason:
             logger.warning("Getting issue tracker field options at %s failed: %s", api_url, reason)
         return fields
@@ -318,7 +262,7 @@ class IssueTracker:
             return []
         epics = []
         try:
-            epics = cast(JiraEpicsJSON, self.__get_json(self.epics_api))["issues"]
+            epics = cast(JiraEpicsJSON, self._get_json(self.epics_api))["issues"]
         except Exception as reason:
             logger.warning("Getting epics at %s failed: %s", self.epics_api, reason)
         return [
@@ -331,20 +275,6 @@ class IssueTracker:
         """Parse the suggestions from the JSON."""
         issues = json.get("issues", [])
         return [IssueSuggestion(str(issue["key"]), cast(dict, issue["fields"])["summary"]) for issue in issues]
-
-    def __get_json(self, api_url: str) -> JiraJSON:  # pragma: no feature-test-cover
-        """Get a response from the API endpoint and return the response JSON."""
-        auth, headers = self.credentials.basic_auth_credentials(), self.credentials.auth_headers()
-        response = requests.get(api_url, auth=auth, headers=headers, timeout=10)
-        response.raise_for_status()
-        return cast(JiraJSON, response.json())
-
-    def __post_json(self, api_url: str, json) -> dict[str, str]:  # pragma: no feature-test-cover
-        """Post the JSON to the API endpoint and return the response JSON."""
-        auth, headers = self.credentials.basic_auth_credentials(), self.credentials.auth_headers()
-        response = requests.post(api_url, auth=auth, headers=headers, json=json, timeout=10)
-        response.raise_for_status()
-        return cast(dict[str, str], response.json())
 
     @property
     def project_api(self) -> str:

@@ -566,7 +566,7 @@ class MetricTest(MetricTestCase):
         )
 
 
-@patch("model.issue_tracker.requests.post")
+@patch("model.issue_tracker.base.requests.post")
 class MetricIssueTest(DatabaseTestCase):
     """Unit tests for metric issue routes."""
 
@@ -583,7 +583,10 @@ class MetricIssueTest(DatabaseTestCase):
             self.DATA_MODEL,
             {
                 "report_uuid": REPORT_ID,
-                "issue_tracker": {"parameters": {"url": "https://tracker", "project_key": "KEY", "issue_type": "BUG"}},
+                "issue_tracker": {
+                    "type": "jira",
+                    "parameters": {"url": "https://tracker", "project_key": "KEY", "issue_type": "BUG"},
+                },
                 "subjects": {
                     SUBJECT_ID: {
                         "name": "Subject",
@@ -616,7 +619,7 @@ class MetricIssueTest(DatabaseTestCase):
         self.fields_response = Mock()
         self.fields_response.json.return_value = {"values": []}
         self.jira_responses = [project_response, issue_types_response, self.fields_response]
-        requests_get_patcher = patch("model.issue_tracker.requests.get", Mock(side_effect=self.jira_responses))
+        requests_get_patcher = patch("model.issue_tracker.base.requests.get", Mock(side_effect=self.jira_responses))
         self.requests_get = requests_get_patcher.start()
         self.addCleanup(requests_get_patcher.stop)
         self.expected_json: dict[str, dict[str, str | dict[str, str] | list[str]]] = {

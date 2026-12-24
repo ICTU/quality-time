@@ -1,18 +1,18 @@
-"""Unit tests for the issue tracker model class."""
+"""Unit tests for the Jira issue tracker model class."""
 
 import unittest
 from unittest.mock import Mock, patch
 
 import requests
 
-from model.issue_tracker import IssueParameters, IssueSuggestion, IssueTracker, IssueTrackerCredentials
+from model.issue_tracker import IssueParameters, IssueSuggestion, IssueTrackerCredentials, JiraIssueTracker
 from utils.type import URL
 
 from shared_test_code import disable_logging
 
 
-class IssueTrackerTest(unittest.TestCase):
-    """Unit tests for the issue tracker."""
+class JiraIssueTrackerTest(unittest.TestCase):
+    """Unit tests for the Jira issue tracker."""
 
     ISSUE_TRACKER_URL = URL("https://tracker")
     PROJECT_KEY = "KEY"
@@ -28,13 +28,13 @@ class IssueTrackerTest(unittest.TestCase):
         credentials: IssueTrackerCredentials | None = None,
         issue_labels: list[str] | None = None,
         epic_link: str = "",
-    ) -> IssueTracker:
+    ) -> JiraIssueTracker:
         """Create an issue tracker."""
         issue_parameters = IssueParameters(self.PROJECT_KEY, self.ISSUE_TYPE, issue_labels, epic_link)
         url = self.ISSUE_TRACKER_URL if url is None else url
         if credentials:
-            return IssueTracker(url, api_version, issue_parameters, credentials)
-        return IssueTracker(url, api_version, issue_parameters)
+            return JiraIssueTracker(url, issue_parameters, credentials, api_version)
+        return JiraIssueTracker(url, issue_parameters, api_version=api_version)
 
     def jira_responses(self, api_version: str = "2") -> list[Mock]:
         """Return the Jira responses for the project, issue types, and fields endpoints."""
@@ -53,6 +53,22 @@ class IssueTrackerTest(unittest.TestCase):
     def test_url(self):
         """Test the issue tracker url."""
         self.assertEqual(self.ISSUE_TRACKER_URL, self.issue_tracker().url)
+
+    def test_url_trailing_slash(self):
+        """Test that a trailing slash is stripped from the issue tracker url."""
+        self.assertEqual(self.ISSUE_TRACKER_URL, self.issue_tracker(url=URL("https://tracker/")).url)
+
+    def test_api_version(self):
+        """Test that the v is removed from the API version."""
+        self.assertEqual("3", self.issue_tracker(api_version="v3").api_version)
+
+    def test_browse_url(self):
+        """Test the URL of an issue."""
+        self.assertEqual("https://tracker/browse/FOO-42", self.issue_tracker().browse_url("FOO-42"))
+
+    def test_format_link(self):
+        """Test that links are formatted using the Jira wiki syntax."""
+        self.assertEqual("[link|https://example.org]", self.issue_tracker().format_link("link", "https://example.org"))
 
     def test_username_and_password(self):
         """Test the issue tracker credentials."""
@@ -96,8 +112,9 @@ class IssueTrackerTest(unittest.TestCase):
         self.assertEqual(expected_suggestions, self.issue_tracker(api_version="3").get_suggestions("Summ"))
 
     @disable_logging
-    def test_get_suggestions_without_url(self):
-        """Test that an empty list of issue suggestions is returned."""
+    @patch("requests.get", Mock(side_effect=OSError))
+    def test_get_suggestions_with_exception(self):
+        """Test that an empty list of issue suggestions is returned if the suggestions cannot be retrieved."""
         self.assertEqual([], self.issue_tracker().get_suggestions("Query"))
 
     @patch("requests.get")

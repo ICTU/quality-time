@@ -20,6 +20,8 @@ from .plugins.auth_plugin import EDIT_REPORT_PERMISSION
 if TYPE_CHECKING:
     from pymongo.database import Database
 
+    from model.issue_tracker import IssueTracker
+
 
 @bottle.post("/api/internal/metric/new/<subject_uuid>", permissions_required=[EDIT_REPORT_PERMISSION])
 def post_metric_new(subject_uuid: SubjectId, database: Database):
@@ -201,7 +203,7 @@ def add_metric_issue(metric_uuid: MetricId, database: Database):
     last_measurement = latest_measurement(database, metric, skip_measurements_with_error=True)
     measured_value = last_measurement.value() if last_measurement else "missing"
     issue_tracker = report.issue_tracker()
-    issue_key, error = issue_tracker.create_issue(*create_issue_text(metric, measured_value))
+    issue_key, error = issue_tracker.create_issue(*create_issue_text(issue_tracker, metric, measured_value))
     if error:
         return {"ok": False, "error": error}
     else:  # pragma: no feature-test-cover # noqa: RET505
@@ -216,19 +218,18 @@ def add_metric_issue(metric_uuid: MetricId, database: Database):
         return {"ok": True, "issue_url": issue_tracker.browse_url(issue_key)}
 
 
-def create_issue_text(metric: Metric, measured_value: Value) -> tuple[str, str]:
+def create_issue_text(issue_tracker: IssueTracker, metric: Metric, measured_value: Value) -> tuple[str, str]:
     """Create an issue description for the metric."""
     metric_url = cast(dict, bottle.request.json)["metric_url"]
     source_names = ", ".join([source.name or DATA_MODEL.sources[str(source.type)].name for source in metric.sources])
-    # See https://jira.atlassian.com/secure/WikiRendererHelpAction.jspa?section=links
-    # for the text formatting notation used by Jira API version 2.
-    source_urls = [f"[{url}|{url}]" for url in [get_source_url(source) for source in metric.sources] if url]
+    source_urls = [get_source_url(source) for source in metric.sources]
+    source_links = [issue_tracker.format_link(url, url) for url in source_urls if url]
     percentage = "%" if metric.scale() == "percentage" else ""
     unit = metric.unit_for_value(measured_value)
     issue_summary = f"Fix {measured_value}{percentage} {unit} from {source_names}"
-    source_url_str = f"\nPlease go to {', '.join(source_urls)} for more details." if source_urls else ""
+    source_url_str = f"\nPlease go to {', '.join(source_links)} for more details." if source_links else ""
     issue_description = (
-        f"The metric [{metric.name}|{metric_url}] in Quality-time reports "
+        f"The metric {issue_tracker.format_link(str(metric.name), metric_url)} in Quality-time reports "
         f"{measured_value}{percentage} {unit} from {source_names}.{source_url_str}\n"
     )
     return issue_summary, issue_description

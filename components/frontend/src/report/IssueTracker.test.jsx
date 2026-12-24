@@ -42,6 +42,19 @@ function createIssueTracker({
                     jira: {
                         name: "Jira",
                         issue_tracker: true,
+                        issue_tracker_parameters: [
+                            "url",
+                            "username",
+                            "password",
+                            "private_token",
+                            "api_version",
+                            "project_key",
+                            "issue_type",
+                            "epic_link",
+                            "issue_labels",
+                            "story_points_field",
+                        ],
+                        issue_labels_help: "Spaces will be replaced by underscores in Jira",
                         parameters: {
                             private_token: { help_url: helpUrl },
                             api_version: { default_value: "v2", values: ["v2", "v3"] },
@@ -51,6 +64,12 @@ function createIssueTracker({
                                 help_url: storyPointsHelpUrl,
                             },
                         },
+                    },
+                    other_tracker: {
+                        name: "Other tracker",
+                        issue_tracker: true,
+                        issue_tracker_parameters: ["url", "private_token", "project_key", "issue_type", "issue_labels"],
+                        parameters: {},
                     },
                 },
             }}
@@ -119,6 +138,41 @@ it("cannot edit issue tracker fields if the issue tracker type is None", async (
         issue_tracker: { type: "None" },
     })
     expectIssueTrackerFieldsToBeDisabled()
+})
+
+it("shows all fields if the issue tracker supports all fields", async () => {
+    await renderIssueTracker({ report: reportWithIssueTracker })
+    const fields = [
+        /URL/,
+        /Username/,
+        /Password/,
+        /Private token/,
+        /API version/,
+        /Project for new issues/,
+        /Issue type/,
+        /Epic link/,
+        /Labels for new issues/,
+        /Story points field/,
+    ]
+    fields.forEach((field) => expect(screen.getByLabelText(field)).toBeInTheDocument())
+    expectText(/Spaces will be replaced by underscores in Jira/)
+})
+
+it("shows only the fields that the issue tracker supports", async () => {
+    await renderIssueTracker({
+        report: { report_uuid: "report_uuid", title: "Report", issue_tracker: { type: "other_tracker" } },
+    })
+    const supportedFields = [
+        /URL/,
+        /Private token/,
+        /Project for new issues/,
+        /Issue type for new issues/,
+        /Labels for new issues/,
+    ]
+    supportedFields.forEach((field) => expect(screen.getByLabelText(field)).toBeInTheDocument())
+    const unsupportedFields = [/Username/, /Password/, /API version/, /Epic link/, /Story points field/]
+    unsupportedFields.forEach((field) => expect(screen.queryByLabelText(field)).not.toBeInTheDocument())
+    expectNoText(/underscores in Jira/)
 })
 
 it("sets the issue tracker url", async () => {
