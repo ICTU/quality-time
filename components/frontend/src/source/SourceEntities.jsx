@@ -35,7 +35,7 @@ import {
     sourcePropType,
     stringsPropType,
 } from "../sharedPropTypes"
-import { capitalize, getMetricUnit, getSourceTypeName } from "../utils"
+import { capitalize, getMetricScale, getMetricUnit, getSourceTypeName } from "../utils"
 import { IgnoreIcon, ShowIcon } from "../widgets/icons"
 import { LoadingPlaceHolder } from "../widgets/Placeholder"
 import { SortableTableHeaderCell } from "../widgets/TableHeaderCell"
@@ -196,6 +196,10 @@ function entityColumnType(column, entityAttributes) {
 const ROWS_PER_PAGE_OPTIONS = [10, 25, 50, 100]
 const DEFAULT_ROWS_PER_PAGE_OPTION = 1 // Take the second option as default number of rows per page
 
+// Metrics with these scales measure one value instead of counting things, so they have no measurement details to
+// show. Map each scale to the noun to use in the message that explains this.
+const SINGLE_VALUE_SCALES = { float_rating: "rating", version_number: "version number" }
+
 function entityMatchesFilter(entity, entityAttributes, userData, filter) {
     const fields = [SOURCE_ENTITY_STATUS_NAME[userData.status], userData.rationale]
     fields.push(...entityAttributes.map((entityAttribute) => entityAttributeText(entity[entityAttribute.key])))
@@ -286,10 +290,19 @@ export function SourceEntities({ loading, measurements, metric, metricUuid, relo
     const metricEntities = dataModel.sources[source.type]?.entities?.[metric.type]
 
     if (!metricEntities) {
+        const sourceTypeName = getSourceTypeName(source, dataModel)
+        const singleValue = SINGLE_VALUE_SCALES[getMetricScale(metric, dataModel)]
+        if (singleValue) {
+            return (
+                <InfoMessage title="No measurement details">
+                    {`${sourceTypeName} reports a ${singleValue} as a single value, so there are no measurement details to show.`}
+                </InfoMessage>
+            )
+        }
         const unit = getMetricUnit(metric, dataModel) || "entities"
         return (
             <InfoMessage title="Measurement details not supported">
-                {`Showing individual ${unit} is not supported when using ${getSourceTypeName(source, dataModel)} as source.`}
+                {`Showing individual ${unit} is not supported when using ${sourceTypeName} as source.`}
             </InfoMessage>
         )
     }

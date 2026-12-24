@@ -17,6 +17,11 @@ SCALES = {
         name="Count",
         description="Counts of objects (for example, lines of code, violations, complex units).",
     ),
+    "float_rating": Scale(
+        name="Rating",
+        description="Star ratings of sources, as decimal numbers (for example, the Sigrid duplication rating of a "
+        "system, which is a number of stars between 0.5 and 5.5).",
+    ),
     "percentage": Scale(
         name="Percentage",
         description="Percentage of objects (for example, percentage of lines of code not covered by tests, "
