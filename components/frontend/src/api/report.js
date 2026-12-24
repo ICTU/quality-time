@@ -56,7 +56,7 @@ export function getReportIssueTrackerOptions(reportUuid) {
 }
 
 export function getReportIssueTrackerSuggestions(reportUuid, query) {
-    return fetchServerApi("get", `report/${reportUuid}/issue_tracker/suggestions/${query}`)
+    return fetchServerApi("get", `report/${reportUuid}/issue_tracker/suggestions/${encodeURIComponent(query)}`)
 }
 
 export function deleteTag(reportUuid, tag, reload) {

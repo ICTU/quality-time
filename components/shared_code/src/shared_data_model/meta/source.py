@@ -49,6 +49,8 @@ class Source(DescribedModel):
     issue_tracker: bool | None = False
     issue_tracker_parameters: list[str] = Field(default_factory=list)  # Show these in the issue tracker form of reports
     issue_labels_help: str | None = None  # Help text for the issue labels in the issue tracker form of reports
+    private_token_help: str | None = None  # Help text for the private token in the issue tracker form of reports
+    project_key_help: str | None = None  # Explains which projects are listed in the issue tracker form of reports
     supported_versions_description: str | None = None  # The source versions that Quality-time supports, e.g. "≥10.2"
     deprecated: bool | None = False
     deprecation_url: HttpUrl | None = None  # URL to a GitHub issue

@@ -2,11 +2,14 @@
 
 from abc import ABC, abstractmethod
 from dataclasses import asdict, dataclass, field
-from typing import Any, cast
+from typing import Any, cast, TYPE_CHECKING
 
 import requests
 
 from utils.type import URL
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 
 @dataclass
@@ -104,6 +107,10 @@ class IssueTracker(ABC):
     def format_link(self, text: str, url: str) -> str:
         """Return the link in the format that the issue tracker supports in issue descriptions."""
 
+    def normalize_issue_id(self, issue_id: str) -> str:
+        """Return the issue id in the format used to store it. Can be overridden to expand abbreviated issue ids."""
+        return issue_id
+
     def _configuration_error(self) -> str:
         """Return an error message if the configuration needed to create issues is incomplete."""
         for attribute, name in [
@@ -117,14 +124,31 @@ class IssueTracker(ABC):
 
     def _get_json(self, api_url: str) -> Any:  # noqa: ANN401 # pragma: no feature-test-cover
         """Get a response from the API endpoint and return the response JSON."""
+        return self._get(api_url).json()
+
+    def _get(self, api_url: str) -> requests.Response:  # pragma: no feature-test-cover
+        """Get a response from the API endpoint."""
         auth, headers = self.credentials.basic_auth_credentials(), self.credentials.auth_headers()
         response = requests.get(api_url, auth=auth, headers=headers, timeout=10)
         response.raise_for_status()
-        return response.json()
+        return response
 
-    def _post_json(self, api_url: str, json) -> dict[str, str]:  # pragma: no feature-test-cover
+    def _post_json(self, api_url: str, json) -> dict[str, Any]:  # pragma: no feature-test-cover
         """Post the JSON to the API endpoint and return the response JSON."""
         auth, headers = self.credentials.basic_auth_credentials(), self.credentials.auth_headers()
         response = requests.post(api_url, auth=auth, headers=headers, json=json, timeout=10)
         response.raise_for_status()
-        return cast(dict[str, str], response.json())
+        return cast(dict[str, Any], response.json())
+
+    @staticmethod
+    def _error_message(reason: Exception, parse_error_details: Callable[[dict], str]) -> str:
+        """Return the error message for the exception, including the error details returned by the tracker, if any."""
+        error = str(reason) or reason.__class__.__name__
+        if not isinstance(reason, requests.HTTPError) or reason.response is None:
+            return error
+        try:  # pragma: no feature-test-cover
+            json = reason.response.json()
+        except ValueError:  # pragma: no feature-test-cover
+            return error
+        details = parse_error_details(json) if isinstance(json, dict) else ""  # pragma: no feature-test-cover
+        return f"{error} ({details})" if details else error  # pragma: no feature-test-cover

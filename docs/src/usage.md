@@ -524,13 +524,29 @@ As the CSV contains no source credentials, the “Export as CSV” button is ava
 
 ## Issue tracker
 
-To track work being done on metrics, for example to resolve technical debt, it's possible to add (identifiers of) issues to metrics. *Quality-time* uses these issue identifiers to check the status of the issue with an issue tracker. For this to work, an issue tracker needs to be added to the report. Expand the report header and configure the issue tracker in the issue tracker tab. Currently, only Jira can be used as issue tracker. Please consider submitting a pull request if you need support for other issue trackers such as Azure DevOps Server or GitLab.
+To track work being done on metrics, for example to resolve technical debt, it's possible to add (identifiers of) issues to metrics. *Quality-time* uses these issue identifiers to check the status of the issue with an issue tracker. For this to work, an issue tracker needs to be added to the report. Expand the report header and configure the issue tracker in the issue tracker tab. Currently, Jira and GitLab can be used as issue tracker. Please consider submitting a pull request if you need support for other issue trackers such as Azure DevOps Server.
 
 Multiple issues can be linked to one metric. At most one issue tracker can be configured per report.
 
-The popup over an issue shows details of the issue, such as its creation date, due date, release, sprint, and story points. Use the “Visible issue details” section of the settings menu to also show these details in the issue cards. *Quality-time* reads the story points from the Jira field named “Story Points” by default. If your Jira uses a different field for story points, such as “Story point estimate” in team-managed Jira Cloud projects, enter its name or id in the “Story points field” of the issue tracker tab.
+The popup over an issue shows details of the issue, such as its creation date, due date, release, sprint, and story points. Use the “Visible issue details” section of the settings menu to also show these details in the issue cards.
 
-*Quality-time* fills the summary, description, labels, and epic link of new issues, but no other fields. Creating issues fails if the issue type for new issues has other mandatory fields. If Jira reports such fields as mandatory for the selected issue type, *Quality-time* shows a warning in the issue tracker tab, listing the mandatory fields. Fields can also be made mandatory in ways that Jira doesn't report, for example by a workflow validator. *Quality-time* can't warn about those fields, but if creating an issue fails, the error message lists the missing fields. In both cases, select an issue type without mandatory fields.
+### Using Jira as issue tracker
+
+*Quality-time* reads the story points from the Jira field named “Story Points” by default. If your Jira uses a different field for story points, such as “Story point estimate” in team-managed Jira Cloud projects, enter its name or id in the “Story points field” of the issue tracker tab.
+
+*Quality-time* fills the summary, description, labels, and epic link of new Jira issues, but no other fields. Creating issues fails if the issue type for new issues has other mandatory fields. If Jira reports such fields as mandatory for the selected issue type, *Quality-time* shows a warning in the issue tracker tab, listing the mandatory fields. Fields can also be made mandatory in ways that Jira doesn't report, for example by a workflow validator. *Quality-time* can't warn about those fields, but if creating an issue fails, the error message lists the missing fields. In both cases, select an issue type without mandatory fields.
+
+### Using GitLab as issue tracker
+
+To use GitLab as issue tracker, enter the URL of the GitLab instance and a [personal access token](https://docs.gitlab.com/user/profile/personal_access_tokens/) in the issue tracker tab. Creating issues requires a token with the `api` scope. A token with the `read_api` scope is sufficient if you only want to link existing issues to metrics and see their status.
+
+The “Project for new issues” field lists the projects that the user of the token is a member of, that have issues enabled, and that are not archived. If no projects match, *Quality-time* shows a warning.
+
+GitLab issues are identified by their full reference, for example `my-group/my-project#42`. This makes it possible to link issues from different projects to the metrics in one report. If you enter just the number of an issue, for example `42` or `#42`, *Quality-time* adds the project selected as “Project for new issues”. The issue identifier field only suggests issues from that project. If an issue is moved to another project, GitLab gives it a new reference. *Quality-time* doesn't follow the move, so you need to change the issue identifier manually.
+
+GitLab issues are either opened or closed. *Quality-time* considers opened issues to be “to do” and closed issues to be “done”. *Quality-time* shows the milestone of the issue as release. If your GitLab instance has a Premium or Ultimate license, *Quality-time* also shows the iteration of the issue as sprint and the weight of the issue as story points.
+
+*Quality-time* fills the title, description, type, and labels of new GitLab issues. Labels that don't exist yet are created by GitLab.
 
 ```{index} DORA metrics
 ```

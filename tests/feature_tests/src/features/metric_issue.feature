@@ -72,6 +72,26 @@ Feature: metric issues
     And the client opens a new issue
     Then the new issue response error is 'Failed to resolve'
 
+  Scenario: creating a new issue in an incompletely configured GitLab
+    When the client changes the report tracker_type to "gitlab"
+    And the client changes the report tracker_url to "https://gitlab.invalid"
+    And the client opens a new issue
+    Then the new issue response error is 'Issue tracker has no project key configured.'
+
+  Scenario: creating a new issue in a fully configured GitLab
+    When the client changes the report tracker_type to "gitlab"
+    And the client changes the report tracker_url to "https://gitlab.invalid"
+    And the client changes the report tracker_project_key to "group/project"
+    And the client changes the report tracker_issue_type to "issue"
+    And the client opens a new issue
+    Then the new issue response error is 'Failed to resolve'
+
+  Scenario: GitLab issue identifiers without project are expanded to full references
+    When the client changes the report tracker_type to "gitlab"
+    And the client changes the report tracker_project_key to "group/project"
+    And the client changes the metric issue_ids to "42, other/project#1"
+    Then the metric issue_ids is "group/project#42, other/project#1"
+
   Scenario: completing all issues ignores the accepted technical debt, adding a new issue unignores it
     When the client changes the metric accept_debt to "True"
     And the client changes the metric debt_target to "100"

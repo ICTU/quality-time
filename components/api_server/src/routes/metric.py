@@ -138,6 +138,10 @@ def post_metric_attribute(metric_uuid: MetricId, metric_attribute: str, database
         old_value, new_value = move_metric_to_index(subject, metric, int(new_value))
     else:
         old_value = metric.get(metric_attribute) or ""
+        if metric_attribute == "issue_ids":
+            issue_tracker = report.issue_tracker()
+            # Use a dict to remove duplicates while keeping the order of the issue ids
+            new_value = list(dict.fromkeys(issue_tracker.normalize_issue_id(issue_id) for issue_id in new_value or []))
     if old_value == new_value:
         return {"ok": True}  # Nothing to do
     if metric_attribute == "type":

@@ -69,6 +69,8 @@ function createIssueTracker({
                         name: "Other tracker",
                         issue_tracker: true,
                         issue_tracker_parameters: ["url", "private_token", "project_key", "issue_type", "issue_labels"],
+                        private_token_help: "Creating issues requires a token with the api scope.",
+                        project_key_help: "Only projects with issues enabled can be selected.",
                         parameters: {},
                     },
                 },
@@ -173,6 +175,7 @@ it("shows only the fields that the issue tracker supports", async () => {
     const unsupportedFields = [/Username/, /Password/, /API version/, /Epic link/, /Story points field/]
     unsupportedFields.forEach((field) => expect(screen.queryByLabelText(field)).not.toBeInTheDocument())
     expectNoText(/underscores in Jira/)
+    expectText(/Creating issues requires a token with the api scope/)
 })
 
 it("sets the issue tracker url", async () => {
@@ -322,6 +325,50 @@ it("shows the issue type stored by name", async () => {
     await renderIssueTracker({ report: reportWithIssueType("Bug") })
     expect(screen.getByLabelText(/Issue type/)).toHaveTextContent("Bug")
     expect(screen.getByDisplayValue("10001")).toBeValid()
+})
+
+function mockNoProjects() {
+    reportApi.getReportIssueTrackerOptions.mockImplementation(() =>
+        Promise.resolve({ projects: [], issue_types: [], fields: [], mandatory_fields: [], epic_links: [] }),
+    )
+}
+
+function reportWithTrackerUrl(type) {
+    return {
+        report_uuid: "report_uuid",
+        title: "Report",
+        issue_tracker: { type: type, parameters: { url: "https://tracker.example.org" } },
+    }
+}
+
+it("shows a warning if there are no projects", async () => {
+    mockNoProjects()
+    await renderIssueTracker({ report: reportWithTrackerUrl("jira") })
+    expectText(/No projects matched the configured URL and credentials/)
+    expectNoText(/undefined/)
+})
+
+it("explains which projects can be selected if there are no projects", async () => {
+    mockNoProjects()
+    await renderIssueTracker({ report: reportWithTrackerUrl("other_tracker") })
+    expectText(/Only projects with issues enabled can be selected/)
+})
+
+it("does not show the no projects warning if there are projects", async () => {
+    await renderIssueTracker({ report: reportWithTrackerUrl("jira") })
+    expectNoText(/No projects matched/)
+})
+
+it("does not show the no projects warning without issue tracker url", async () => {
+    mockNoProjects()
+    await renderIssueTracker({ report: reportWithIssueTracker })
+    expectNoText(/No projects matched/)
+})
+
+it("does not show the no projects warning while the projects are being fetched", async () => {
+    reportApi.getReportIssueTrackerOptions.mockImplementation(() => new Promise(() => {}))
+    await renderIssueTracker({ report: reportWithTrackerUrl("jira") })
+    expectNoText(/No projects matched/)
 })
 
 it("shows an error if the issue type is not available", async () => {

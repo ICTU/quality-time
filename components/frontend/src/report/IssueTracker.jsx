@@ -24,6 +24,7 @@ const NONE_OPTION = {
 // Fetch the issue tracker options for new issues from the API server
 function useIssueTrackerOptions(report, reportUuid) {
     const showMessageRef = useRef(useContext(SnackbarContext))
+    const [optionsReport, setOptionsReport] = useState(null) // The report that the current options were fetched for
     const [projectOptions, setProjectOptions] = useState([]) // Possible projects for new issues
     const [projectValid, setProjectValid] = useState(true) // Is the current project a possible project?
     const [issueTypeOptions, setIssueTypeOptions] = useState([]) // Possible issue types for new issues in the current project
@@ -37,6 +38,7 @@ function useIssueTrackerOptions(report, reportUuid) {
         getReportIssueTrackerOptions(reportUuid)
             .then(function (json) {
                 if (!didCancel) {
+                    setOptionsReport(report)
                     // For projects, use the project key as value to store because that's what users entered when this wasn't a single choice option yet
                     setProjectOptions(json.projects.map(({ key, name }) => ({ key: key, value: key, text: name })))
                     setProjectValid(
@@ -81,6 +83,7 @@ function useIssueTrackerOptions(report, reportUuid) {
         issueTypeValid,
         labelFieldSupported,
         mandatoryFields,
+        optionsLoaded: optionsReport === report,
         projectOptions,
         projectValid,
     }
@@ -98,6 +101,7 @@ export function IssueTracker({ report, reload }) {
         issueTypeValid,
         labelFieldSupported,
         mandatoryFields,
+        optionsLoaded,
         projectOptions,
         projectValid,
     } = useIssueTrackerOptions(report, reportUuid)
@@ -109,15 +113,15 @@ export function IssueTracker({ report, reload }) {
         })
         .map(([sourceName, sourceType]) => sourceTypeOption(sourceName, sourceType))
     trackerSources.push(NONE_OPTION)
-    let privateTokenHelp = ""
-    if (report.issue_tracker) {
-        const helpUrl = dataModel.sources[report.issue_tracker?.type]?.parameters?.private_token?.help_url
-        if (helpUrl) {
-            privateTokenHelp = <HyperLink url={helpUrl}>How to configure a private token</HyperLink>
-        }
-    }
-    // Only show the fields that the issue tracker supports. Show all fields, disabled, if there is no issue tracker.
     const trackerSource = dataModel.sources[report.issue_tracker?.type]
+    const privateTokenHelpUrl = trackerSource?.parameters?.private_token?.help_url
+    const privateTokenHelp = (trackerSource?.private_token_help || privateTokenHelpUrl) && (
+        <>
+            {trackerSource?.private_token_help}{" "}
+            {privateTokenHelpUrl && <HyperLink url={privateTokenHelpUrl}>How to configure a private token</HyperLink>}
+        </>
+    )
+    // Only show the fields that the issue tracker supports. Show all fields, disabled, if there is no issue tracker.
     const showField = (key) => !trackerSource || trackerSource.issue_tracker_parameters?.includes(key)
     const projectKey = report.issue_tracker?.parameters?.project_key
     const issueType = report.issue_tracker?.parameters?.issue_type
@@ -233,24 +237,37 @@ export function IssueTracker({ report, reload }) {
             )}
             {showField("project_key") && (
                 <Grid size={{ xs: 1, sm: 1, md: 1 }}>
-                    <TextField
-                        disabled={issueTrackerFieldDisabled}
-                        error={!!report.issue_tracker?.type && projectKey && !projectValid}
-                        helperText="The projects available for new issues are determined by the configured credentials"
-                        id="tracker-project-key"
-                        label="Project for new issues"
-                        required={!!report.issue_tracker?.type}
-                        placeholder="None"
-                        onChange={save("project_key")}
-                        select
-                        value={projectKey}
-                    >
-                        {projectOptions.map((option) => (
-                            <MenuItem key={option.key} value={option.value}>
-                                {option.text}
-                            </MenuItem>
-                        ))}
-                    </TextField>
+                    <Stack spacing={2}>
+                        <TextField
+                            disabled={issueTrackerFieldDisabled}
+                            error={!!report.issue_tracker?.type && projectKey && !projectValid}
+                            helperText="The projects available for new issues are determined by the configured credentials"
+                            id="tracker-project-key"
+                            label="Project for new issues"
+                            required={!!report.issue_tracker?.type}
+                            placeholder="None"
+                            onChange={save("project_key")}
+                            select
+                            value={projectKey}
+                        >
+                            {projectOptions.map((option) => (
+                                <MenuItem key={option.key} value={option.value}>
+                                    {option.text}
+                                </MenuItem>
+                            ))}
+                        </TextField>
+                        <WarningMessage
+                            showIf={Boolean(
+                                trackerSource &&
+                                report.issue_tracker?.parameters?.url &&
+                                optionsLoaded &&
+                                projectOptions.length === 0,
+                            )}
+                            title="No projects found"
+                        >
+                            {`No projects matched the configured URL and credentials, so no project for new issues can be selected. ${trackerSource?.project_key_help ?? ""}`}
+                        </WarningMessage>
+                    </Stack>
                 </Grid>
             )}
             {showField("issue_type") && (

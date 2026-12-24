@@ -93,11 +93,18 @@ PIPELINE_DURATION_ENTITY = Entity(
 
 GITLAB_BRANCH_HELP_URL = HttpUrl("https://docs.gitlab.com/user/project/repository/branches/")
 
+ISSUE_TRACKER_SCOPE_HELP = "Creating issues requires the api scope, the read_api scope only allows for reading issues."
+
 GITLAB = Source(
     name="GitLab",
     description="GitLab provides Git-repositories, wiki's, issue-tracking and continuous integration/continuous "
     "deployment pipelines.",
     url=HttpUrl("https://about.gitlab.com/"),
+    issue_tracker=True,
+    issue_tracker_parameters=["url", "private_token", "project_key", "issue_type", "issue_labels"],
+    private_token_help=ISSUE_TRACKER_SCOPE_HELP,
+    project_key_help="Only projects that the user of the private token is a member of, that have issues enabled, and "
+    "that are not archived can be selected.",
     documentation={
         "generic": """```{note}
 Some metric sources are documents in JSON, XML, CSV, or HTML format. Examples include JUnit XML reports, JaCoCo XML
@@ -172,6 +179,7 @@ ref=<branch>`
         "private_token": PrivateToken(
             name="Private token (with read_api scope)",
             help_url=HttpUrl("https://docs.gitlab.com/user/profile/personal_access_tokens/"),
+            validation_path="api/v4/user",
             metrics=ALL_GITLAB_METRICS,
         ),
         "file_path": StringParameter(

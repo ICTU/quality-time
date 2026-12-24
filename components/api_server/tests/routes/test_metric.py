@@ -738,3 +738,39 @@ class MetricIssueTest(DatabaseTestCase):
         response.raise_for_status.side_effect = requests.HTTPError("Oops")
         requests_post.return_value = response
         self.assertEqual({"ok": False, "error": "Oops"}, add_metric_issue(METRIC_ID, self.database))
+
+    @patch("bottle.request", Mock(json={"metric_url": METRIC_URL}))
+    def test_add_metric_issue_to_gitlab(self, requests_post):
+        """Test that an issue can be added to GitLab, with links in Markdown format."""
+        parameters = {"url": "https://gitlab", "project_key": "group/project", "issue_type": "issue"}
+        self.report["issue_tracker"] = {"type": "gitlab", "parameters": parameters}
+        requests_post.return_value = Mock(json=Mock(return_value={"references": {"full": "group/project#42"}}))
+        self.assertEqual(
+            {"ok": True, "issue_url": "https://gitlab/group/project/-/issues/42"},
+            add_metric_issue(METRIC_ID, self.database),
+        )
+        self.assertEqual(
+            "The metric [name](https://quality_time/metric42) in Quality-time reports 42 violations from Source.\n"
+            "Please go to [https://zap](https://zap) for more details.\n",
+            requests_post.call_args.kwargs["json"]["description"],
+        )
+
+    @patch("bottle.request", Mock(json={"issue_ids": None}))
+    def test_empty_issue_ids(self, _requests_post):
+        """Test that missing issue ids are saved as empty list."""
+        self.report["subjects"][SUBJECT_ID]["metrics"][METRIC_ID]["issue_ids"] = ["FOO-42"]
+        self.database.measurements.find_one.return_value = None
+        self.assertEqual({"ok": True}, post_metric_attribute(METRIC_ID, "issue_ids", self.database))
+        inserted_report = self.database.reports.insert_one.call_args_list[0][0][0]
+        self.assertEqual([], inserted_report["subjects"][SUBJECT_ID]["metrics"][METRIC_ID]["issue_ids"])
+
+    @patch("bottle.request", Mock(json={"issue_ids": ["42", "#42", "other/project#1"]}))
+    def test_expand_gitlab_issue_ids(self, _requests_post):
+        """Test that GitLab issue ids without project are expanded and that duplicates are removed."""
+        parameters = {"url": "https://gitlab", "project_key": "group/project"}
+        self.report["issue_tracker"] = {"type": "gitlab", "parameters": parameters}
+        self.database.measurements.find_one.return_value = None
+        self.assertEqual({"ok": True}, post_metric_attribute(METRIC_ID, "issue_ids", self.database))
+        inserted_report = self.database.reports.insert_one.call_args_list[0][0][0]
+        inserted_metric = inserted_report["subjects"][SUBJECT_ID]["metrics"][METRIC_ID]
+        self.assertEqual(["group/project#42", "other/project#1"], inserted_metric["issue_ids"])

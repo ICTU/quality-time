@@ -6,6 +6,7 @@ from shared.model.report import Report as SharedReport
 from shared.utils.date_time import now
 
 from .issue_tracker import (
+    GitLabIssueTracker,
     IssueParameters,
     IssueTracker,
     IssueTrackerCredentials,
@@ -20,22 +21,26 @@ class Report(SharedReport):
     def issue_tracker(self) -> IssueTracker:
         """Return the issue tracker of the report."""
         issue_tracker_data = self.get("issue_tracker", {})
-        if issue_tracker_data.get("type") != "jira":
+        issue_tracker_type = issue_tracker_data.get("type")
+        if issue_tracker_type not in ("gitlab", "jira"):
             return NullIssueTracker()
         parameters = issue_tracker_data.get("parameters", {})
         url = parameters.get("url", "")
-        api_version = parameters.get("api_version", "v2")
         issue_parameters = IssueParameters(
             parameters.get("project_key", ""),
             parameters.get("issue_type", ""),
             parameters.get("issue_labels", []),
             parameters.get("epic_link", ""),
         )
+        private_token = parameters.get("private_token", "")
+        if issue_tracker_type == "gitlab":
+            # Ignore the username and password that may be left over from a previously configured issue tracker, because
+            # basic authentication would take precedence over the private token
+            return GitLabIssueTracker(url, issue_parameters, IssueTrackerCredentials(private_token=private_token))
         credentials = IssueTrackerCredentials(
-            parameters.get("username", ""),
-            parameters.get("password", ""),
-            parameters.get("private_token", ""),
+            parameters.get("username", ""), parameters.get("password", ""), private_token
         )
+        api_version = parameters.get("api_version", "v2")
         return JiraIssueTracker(url, issue_parameters, credentials, api_version)
 
     def deadline(self, status: str) -> str | None:
