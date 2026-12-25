@@ -16,7 +16,7 @@ dependencies = [
     "gevent==26.9.0",
     "ldap3==2.9.1",
     "lxml==6.2.1",
-    "lxml-html-clean==0.4.7",
+    "lxml-html-clean==0.4.8",
     "pymongo==4.20.3",
     "python-dateutil==4.0.0",
     "requests==2.34.2",
@@ -35,7 +35,7 @@ dev = [
 
 [tool.uv]
 override-dependencies = [
-    "lxml-html-clean==0.4.7", # GHSA-5gvf-7wqf-r4cv, GHSA-vfhw-gfwp-vxfj in v0.4.6
+    "lxml-html-clean==0.4.8", # GHSA-5gvf-7wqf-r4cv, GHSA-vfhw-gfwp-vxfj in v0.4.6
 ]
 sources.shared-code = { path = "../shared_code", package = true }
 sources.shared-test-code = { path = "../../tests/shared_test_code", package = true }
