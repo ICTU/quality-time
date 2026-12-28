@@ -556,11 +556,11 @@ wheels = [
 
 [[package]]
 name = "node-semver"
-version = "0.9.1"
+version = "0.9.2"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/80/46/83d4ff2e6ee95a2395c9695f92b83c7aec16a8341cf4b50be08d67f59deb/node_semver-0.9.1.tar.gz", hash = "sha256:f052dbdcbc42dd5a0c04b22829a3af98c1f29e4675cc6d88db24250a3f7f8ec7", size = 12828, upload-time = "2026-06-23T03:06:50.862Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/da/40/3251b3b58d6b6b672bcbcd528d2424430fd8eaaf9131d87a5880a588f465/node_semver-0.9.2.tar.gz", hash = "sha256:46f12d239f0f255adb8ac17f95112a4670317aad80e91db53ce6e9e9385490ae", size = 21566, upload-time = "2026-12-08T08:43:00.675Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/05/82/aee31be77e4539deb4b1305f2b42ed5f92a2ff7b8057ada67a0c3ba12187/node_semver-0.9.1-py3-none-any.whl", hash = "sha256:47669dc0f7e104cc482f69fda53c04fbe34ce9b7c9d6990e43c99a028d1628bd", size = 12051, upload-time = "2026-06-23T03:06:49.633Z" },
+    { url = "https://files.pythonhosted.org/packages/29/8a/b4744d59185c63971038f88e28693af1694a7bb5f848887e15eeca5e0102/node_semver-0.9.2-py3-none-any.whl", hash = "sha256:c52e4ab52c530ea58bc38fc1db44e35e86734196dae24ba2187abd7bdd52c829", size = 12547, upload-time = "2026-12-08T08:42:59.865Z" },
 ]
 
 [[package]]
@@ -673,7 +673,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "compose-lint", specifier = "==1.12.0" },
-    { name = "update-time", specifier = "==0.0.69" },
+    { name = "update-time", specifier = "==0.0.71" },
     { name = "yamllint", specifier = "==1.38.0" },
     { name = "zizmor", specifier = "==1.33.1" },
 ]
@@ -1096,7 +1096,7 @@ wheels = [
 
 [[package]]
 name = "update-time"
-version = "0.0.69"
+version = "0.0.71"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cvss" },
@@ -1107,9 +1107,9 @@ dependencies = [
     { name = "rich" },
     { name = "tomlkit" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/bc/f8/69e30f7650ded871459dad6a2485b6fd904aa99cb1cdc870c29cdb5596c5/update_time-0.0.69.tar.gz", hash = "sha256:b0c348a87a52a81e9d20cf1c734c225dbf808d9b8eb507894b7a988fdf23aaff", size = 308085, upload-time = "2026-12-17T09:55:52.205Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/14/e5/ce2cc2c39d9b7796623f9bd2617e587950f07a84fe76afa180b60cfa481d/update_time-0.0.71.tar.gz", hash = "sha256:92eae11874ebd95467e95c49d42a2cb473d2eee6e35dae82d907e44bdcc846b5", size = 320574, upload-time = "2026-12-20T17:45:15.833Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ed/db/5b968e3f4c83f53730071a157caf55451f174654a51fbd2131fada2a7e55/update_time-0.0.69-py3-none-any.whl", hash = "sha256:d19ba8742b11c9c8a7ecf1ce6baac6d955d9c50c63bdfeaeff94a5abe1c62d87", size = 345585, upload-time = "2026-12-17T09:55:50.682Z" },
+    { url = "https://files.pythonhosted.org/packages/13/d3/0cc3b16fb2db6d47141cd1ecf48f1993ca2d97054b26e11899e7f2b23e0c/update_time-0.0.71-py3-none-any.whl", hash = "sha256:dca4504f1644601a1e16e7afbb371f29a21ef744ef87c4b998c4202f2bfeed8e", size = 363237, upload-time = "2026-12-20T17:45:14.157Z" },
 ]
 
 [[package]]
