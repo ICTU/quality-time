@@ -82,7 +82,7 @@ dev = [
     { name = "pydantic", specifier = "==2.14.4" },
     { name = "shared-test-code", directory = "../../tests/shared_test_code" },
     { name = "tools", virtual = "../../tools/third_party" },
-    { name = "types-ldap3", specifier = "==2.9.13.20261122" },
+    { name = "types-ldap3", specifier = "==2.9.13.20261220" },
     { name = "types-python-dateutil", specifier = "==2.9.0.20261217" },
     { name = "types-requests", specifier = "==2.33.0.20261030" },
 ]
@@ -1396,14 +1396,14 @@ wheels = [
 
 [[package]]
 name = "types-ldap3"
-version = "2.9.13.20261122"
+version = "2.9.13.20261220"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "types-pyasn1" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/74/61/544bb94cfdb60030ed253a6e03311f62cd81d37f50744ba6d7261a875801/types_ldap3-2.9.13.20261122.tar.gz", hash = "sha256:0dc949a0039012fcc6680f4f81075c269d59f4e5ed6c798663b0f3a3ef710b66", size = 34763, upload-time = "2026-11-22T09:00:34.378Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/9c/31/e46788983c3c2a2ee5f8ee9a8978c4bcbe8b5958dcc1b6416e424a2b440c/types_ldap3-2.9.13.20261220.tar.gz", hash = "sha256:c436ce8ad790ad56a7d680b56c3646f6204e46c76de4199e2917cfcca530a89a", size = 35242, upload-time = "2026-12-20T07:18:16.484Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/60/ae/ceff733eececbb899090d39564f3c566e387627650a68f3896f46a41b65f/types_ldap3-2.9.13.20261122-py3-none-any.whl", hash = "sha256:fd901bd78dd7f8a92de8a2d2cd750e5815a0a0e5cb671a5ae5b46f739a4f2e16", size = 57470, upload-time = "2026-11-22T09:00:33.312Z" },
+    { url = "https://files.pythonhosted.org/packages/45/76/993bd8aef92e9777741b608f44adb990f1f79b624de9c807379f089cb628/types_ldap3-2.9.13.20261220-py3-none-any.whl", hash = "sha256:83613ad79bfbeed52ab8635d534680a9a20a7577a231d1a8560ee33b9deb44f7", size = 58021, upload-time = "2026-12-20T07:18:15.394Z" },
 ]
 
 [[package]]
