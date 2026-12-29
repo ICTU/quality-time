@@ -26,11 +26,11 @@ wheels = [
 
 [[package]]
 name = "archunitpython"
-version = "1.8.1"
+version = "1.9.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/83/1f/db731b666894f2e924568ae449b83bff6944ce5bc065a213ff7cbade86f7/archunitpython-1.8.1.tar.gz", hash = "sha256:2d391317c8f0c637064665267bbdcd95ce0dfa164b2d0f6b6019076c124017e8", size = 413235, upload-time = "2026-10-06T11:44:49.692Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/0c/de/f5c3b75a726dfb435c8a1a0427ff91490b0f81e96f9363ff6c395cf17a70/archunitpython-1.9.0.tar.gz", hash = "sha256:1f00d13f062d360541d931b94469245f84652a6e08f9463979bb87d4d7ce2cb3", size = 447566, upload-time = "2026-12-21T15:48:04.28Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/cb/46/94ff161352061328e0b47df058813f8d1e496218e6a9c8a7e36061ece079/archunitpython-1.8.1-py3-none-any.whl", hash = "sha256:f8bc5f2cb8d662d4b0ea352bebaba99a2c07e03244b7e9792570814937812c2f", size = 88355, upload-time = "2026-10-06T11:44:48.399Z" },
+    { url = "https://files.pythonhosted.org/packages/be/2f/7a5f3422243d06bc3e82ae59004b778630b9fc7406a388c3726852e9862c/archunitpython-1.9.0-py3-none-any.whl", hash = "sha256:480bdb6124ca6dcdd1c344ea47e8d0fdd137a744ca6778916cbd569f4c418d36", size = 108996, upload-time = "2026-12-21T15:48:03.216Z" },
 ]
 
 [[package]]
@@ -940,7 +940,7 @@ uv = [
 
 [package.metadata]
 requires-dist = [
-    { name = "archunitpython", specifier = "==1.8.1" },
+    { name = "archunitpython", specifier = "==1.9.0" },
     { name = "bandit", specifier = "==1.9.4" },
     { name = "codespell", specifier = "==2.4.3" },
     { name = "coverage", specifier = "==7.18.0" },
