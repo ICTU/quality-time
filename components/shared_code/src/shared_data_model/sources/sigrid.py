@@ -9,7 +9,7 @@ from shared_data_model.parameters import (
     StringParameter,
 )
 
-ALL_SIGRID_METRICS = ["duplication_rating"]
+ALL_SIGRID_METRICS = ["duplication_rating", "maintainability_rating"]
 
 SIGRID_TOKEN_HELP_URL = HttpUrl("https://docs.sigrid-says.com/organization-integration/authentication-tokens.html")
 
@@ -28,6 +28,17 @@ Sigrid rates each system property between 0.5 and 5.5 stars. System properties t
 because the property does not apply to the system, are reported with a rating of 0 stars. Quality-time treats these
 as not rated and reports an error, instead of reporting a rating of 0 stars that would wrongly suggest that the
 system property was rated as bad as possible.
+""",
+        "maintainability_rating": """Quality-time reports the maintainability rating that Sigrid assigns to the
+system, as reported by the `/maintainability/{customer}/{system}` endpoint of the [Sigrid REST API](\
+https://docs.sigrid-says.com/integrations/sigrid-api-documentation.html). Sigrid rates the maintainability of a
+system by rating system properties such as the duplication and the unit size of its source code, and combining
+those ratings into one overall rating.
+
+Sigrid rates maintainability between 0.5 and 5.5 stars. Systems that Sigrid did not rate, for example because it
+has not analyzed the system yet, are reported with a rating of 0 stars. Quality-time treats these as not rated and
+reports an error, instead of reporting a rating of 0 stars that would wrongly suggest that the maintainability of
+the system was rated as bad as possible.
 """,
     },
     parameters={

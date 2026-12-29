@@ -101,6 +101,7 @@ SUBJECTS = {
                     "issues",
                     "loc",
                     "long_units",
+                    "maintainability_rating",
                     "many_parameters",
                     "remediation_effort",
                     "software_version",
