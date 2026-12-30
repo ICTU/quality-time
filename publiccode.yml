@@ -1,5 +1,5 @@
 ---
-publiccodeYmlVersion: 0.5.0
+publiccodeYmlVersion: 0.8.0
 name: Quality-time
 url: https://github.com/ICTU/quality-time.git
 landingURL: https://github.com/ICTU/quality-time
@@ -22,8 +22,6 @@ organisation:
 fundedBy:
   - name: ICTU
     uri: https://www.ictu.nl
-usedBy:
-  - ICTU
 developmentStatus: stable
 softwareType: standalone/web
 description:
@@ -32,7 +30,7 @@ description:
       development and maintenance.
     longDescription: >
       *Quality-time* is a quality monitoring application for software
-      development and maintenance *Quality-time* collects measurement data
+      development and maintenance. *Quality-time* collects measurement data
       from sources such as GitLab, SonarQube, Jira, Azure DevOps, and OWASP
       Dependency-Check, to provide an overview of the quality of software
       products, processes, and projects. It does so by comparing measurement
@@ -73,18 +71,15 @@ description:
       - Notifications of events, such as metrics turning red, to Microsoft
         Teams.
       - Side-by-side comparison of measurements at different points in time.
-      - Integration with issue tracker (Jira only at the moment) to manage
-        actions and technical debt.
+      - Integration with issue trackers (Jira and GitLab) to manage actions and
+        technical debt.
       - Dark and light UI mode.
     screenshots:
-      - screenshots/projects_dashboard_dark.png
-      - screenshots/projects_dashboard.png
+      - docs/src/screenshots/projects_dashboard_dark.png
+      - docs/src/screenshots/projects_dashboard.png
 legal:
   license: Apache-2.0
   mainCopyrightOwner: ICTU
-dependsOn:
-  open:
-    - name: A container platform such as Docker or Kubernetes
 maintenance:
   type: community
   contacts:
