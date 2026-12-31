@@ -95,9 +95,11 @@ export function TrendGraph({ metric, measurements, loading }) {
                         }}
                         // Firing the selection drag in jsdom makes Victory's selection container render a preview
                         // rectangle whose component path resolves to undefined, so this handler can't be reached
-                        // from a unit test:
-                        /* v8 ignore next -- @preserve */
+                        // from a unit test. Use start/stop because "ignore next" needs the comment to survive the JSX
+                        // transform, and comments between JSX attributes don't:
+                        /* v8 ignore start -- @preserve */
                         onSelection={(_points, bounds) => setVisibleDomain(bounds)}
+                        /* v8 ignore stop */
                         responsive={true}
                         selectionDimension="x"
                         style={{ cursor: "zoom-in" }}
