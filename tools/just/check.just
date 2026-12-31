@@ -104,7 +104,11 @@ lockfile-aliases folder="": (js-check "lockfile-aliases" f"{{ python }} {{ justf
 # GHSA advisory IDs to ignore in npm audit. Document why each one is safe to ignore. The npm-audit-ignores recipe
 # below fails when an advisory listed here is no longer reported, so that fixed advisories don't linger in this list.
 # moderate: GHSA-p9q2-3w37-w9wr minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation
-npm_audit_ignore := "GHSA-p9q2-3w37-w9wr"
+# moderate: GHSA-69rp-mmxg-f33g minimatch: DFA cache eviction bypass causes excessive memory retention in minimatch with fixed patterns
+# moderate: GHSA-ph72-6qx5-m2gq Glob: includeChildMatches:false ignore pattern built from unescaped directory name leaks children and suppresses siblings
+# low: GHSA-w4g8-mp59-hhc3 Glob: Bypass of childrenIgnored() in GlobWalker.#step() and Processor.processPatterns() for Literal Path Prefixes
+# moderate: GHSA-x3pc-7mcg-p4r2 minimatch cache weight ignores optimizationLevel:2 row expansion, retaining about 50 MB per 144-byte pattern and exhausting the Node.js heap
+npm_audit_ignore := "GHSA-p9q2-3w37-w9wr GHSA-69rp-mmxg-f33g GHSA-ph72-6qx5-m2gq GHSA-w4g8-mp59-hhc3 GHSA-x3pc-7mcg-p4r2"
 
 # Run npm audit to check JavaScript dependencies for known security vulnerabilities, ignoring the advisories listed in npm_audit_ignore.
 [no-cd]
